@@ -22,6 +22,7 @@ import {
   Plus,
 } from 'lucide-react';
 import GoldenNumberBadge from './GoldenNumberBadge';
+import JawamiQuranCard from './JawamiQuranCard';
 import categories from '../data/other_categories.json';
 import rulesData from '../data/rules_etiquette.json';
 
@@ -308,7 +309,22 @@ export default function OtherAdhkarView({
 
         {/* Vertical List of Adhkar */}
         <div className="space-y-3.5">
-          {subItems.map((item, idx) => (
+          {subItems.map((item, idx) =>
+            item.is_quran_card ? (
+              <JawamiQuranCard
+                key={item.id}
+                item={item}
+                indexNumber={idx + 1}
+                riwayah={settings.quranRiwayah || 'warsh'}
+                onChangeRiwayah={(next) =>
+                  onUpdateSettings({ ...settings, quranRiwayah: next })
+                }
+                language={language}
+                t={t}
+                settings={settings}
+                currentTarget={item.count || 1}
+              />
+            ) : (
             <article
               key={item.id}
               className="rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col gap-4"
@@ -407,7 +423,8 @@ export default function OtherAdhkarView({
                 </p>
               </div>
             </article>
-          ))}
+            )
+          )}
         </div>
       </div>
     );

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -112,7 +112,9 @@ export default function SurahMulkReader({
   embedded = false,
 }) {
   const isRtl = language === 'ar';
-  const [riwayah, setRiwayah] = useState('warsh'); // 'warsh' | 'hafs'
+  const riwayah = settings.quranRiwayah || 'warsh';
+  const setRiwayah = (next) =>
+    onUpdateSettings({ ...settings, quranRiwayah: next });
   const showMeaning = language !== 'ar' && settings.showSurahTranslation;
 
   const content = (

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import CircularCounter from './CircularCounter';
 import GoldenNumberBadge from './GoldenNumberBadge';
+import JawamiQuranCard from './JawamiQuranCard';
 import SurahMulkReader from './SurahMulkReader';
 import { triggerCompleteHaptic, triggerTapHaptic } from '../utils/haptics';
 import rulesData from '../data/rules_etiquette.json';
@@ -581,7 +582,38 @@ export default function DhikrReader({
             </div>
           )}
 
-          {currentItem && !currentItem.isSurahMulk && (
+          {currentItem && !currentItem.isSurahMulk && currentItem.is_quran_card && (
+            <div onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+              <JawamiQuranCard
+                item={currentItem}
+                indexNumber={currentIndex + 1}
+                riwayah={settings.quranRiwayah || 'warsh'}
+                onChangeRiwayah={(next) =>
+                  onUpdateSettings({ ...settings, quranRiwayah: next })
+                }
+                language={language}
+                t={t}
+                settings={settings}
+                showCounter={showCounter}
+                currentCount={currentCount}
+                currentTarget={currentTarget}
+                isCurrentDone={isCurrentDone}
+                pulseKey={pulseKey}
+                onCardTap={handleCardTap}
+                onResetItem={handleResetItem}
+                onSwitchTarget={() => {
+                  const nextTarget =
+                    currentTarget === currentItem.count
+                      ? currentItem.alt_count
+                      : currentItem.count;
+                  onToggleCustomTarget(currentItem.id, nextTarget);
+                }}
+                subGroupLabel={subGroupLabel}
+              />
+            </div>
+          )}
+
+          {currentItem && !currentItem.isSurahMulk && !currentItem.is_quran_card && (
             <div
               role={showCounter ? 'button' : undefined}
               tabIndex={0}

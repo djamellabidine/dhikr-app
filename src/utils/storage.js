@@ -17,6 +17,7 @@ export const DEFAULT_SETTINGS = {
   language: 'ar',
   themeMode: 'system', // 'light' | 'dark' | 'system'
   periodicCardTheme: 'classic', // 'classic' | 'emerald' | 'midnight' | 'ivory' | 'obsidian'
+  quranRiwayah: 'warsh', // 'warsh' | 'hafs'
   floatingOverlayEnabled: true,
   permissionsCompleted: false,
   fontSize: 22,
