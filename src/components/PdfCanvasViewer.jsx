@@ -1,187 +1,130 @@
 import React, { useEffect, useRef, useState } from 'react';
-import * as pdfjsLib from 'pdfjs-dist';
-import * as pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs';
-import { Loader2, ZoomIn, ZoomOut, AlertCircle } from 'lucide-react';
+import { ZoomIn, ZoomOut } from 'lucide-react';
 
-// Bind the worker handler in-bundle so Android WebView, iOS, and offline PWA never fail loading external .mjs workers
-if (typeof globalThis !== 'undefined' && !globalThis.pdfjsWorker) {
-  globalThis.pdfjsWorker = pdfjsWorker;
-}
+const TOTAL_PAGES = 50;
+const CDN_PAGES_BASE =
+  'https://cdn.jsdelivr.net/gh/djamellabidine/dhikr-app@main/public/jawami-pages';
 
-function PdfPageCanvas({ pdfDoc, pageNum, scale, containerWidth }) {
-  const hostRef = useRef(null);
-  const canvasRef = useRef(null);
-  const [rendered, setRendered] = useState(false);
-  const [shouldRender, setShouldRender] = useState(
-    () => pageNum <= 3 || typeof IntersectionObserver === 'undefined'
-  );
+const PAGE_NUMBERS = Array.from({ length: TOTAL_PAGES }, (_, index) => index + 1);
+
+/**
+ * Renders a single pre-rendered page image from jawami-al-dua.pdf with
+ * exact aspect ratio preservation and CDN fallback on load error.
+ */
+function JawamiPageImage({ pageNum, scale, onVisible }) {
+  const pageCode = String(pageNum).padStart(2, '0');
+  const localSrc = `/jawami-pages/page-${pageCode}.webp`;
+  const cdnSrc = `${CDN_PAGES_BASE}/page-${pageCode}.webp`;
+  const [src, setSrc] = useState(localSrc);
+  const [loaded, setLoaded] = useState(false);
+  const containerRef = useRef(null);
 
   useEffect(() => {
-    const el = hostRef.current;
-    if (!el || shouldRender || typeof IntersectionObserver === 'undefined') return;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setShouldRender(true);
-          observer.disconnect();
+        if (entries.some((entry) => entry.isIntersecting)) {
+          onVisible?.(pageNum);
         }
       },
-      { rootMargin: '500px 0px' }
+      { threshold: 0.45 }
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [shouldRender]);
+  }, [pageNum, onVisible]);
 
-  useEffect(() => {
-    if (!shouldRender || !pdfDoc) return;
-    let cancelled = false;
-    let renderTask = null;
-
-    pdfDoc
-      .getPage(pageNum)
-      .then((page) => {
-        if (cancelled) return;
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const baseViewport = page.getViewport({ scale: 1 });
-        const targetWidth = Math.max(containerWidth - 16, 280);
-        const fitScale = (targetWidth / baseViewport.width) * scale;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const viewport = page.getViewport({ scale: fitScale });
-
-        canvas.width = Math.floor(viewport.width * dpr);
-        canvas.height = Math.floor(viewport.height * dpr);
-        canvas.style.width = `${Math.floor(viewport.width)}px`;
-        canvas.style.height = `${Math.floor(viewport.height)}px`;
-
-        const ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        renderTask = page.render({ canvasContext: ctx, viewport });
-        return renderTask.promise;
-      })
-      .then(() => {
-        if (!cancelled) setRendered(true);
-      })
-      .catch(() => {
-        // Ignore cancelled render errors
-      });
-
-    return () => {
-      cancelled = true;
-      if (renderTask?.cancel) {
-        try {
-          renderTask.cancel();
-        } catch {
-          // Ignore cancel errors
-        }
-      }
-    };
-  }, [shouldRender, pdfDoc, pageNum, scale, containerWidth]);
+  const handleError = () => {
+    if (src !== cdnSrc) {
+      setSrc(cdnSrc);
+    }
+  };
 
   return (
     <div
-      ref={hostRef}
-      className="w-full flex flex-col items-center py-1.5"
+      ref={containerRef}
+      data-page-number={pageNum}
+      className="mx-auto rounded-lg overflow-hidden shadow-md bg-white relative"
+      style={{
+        width: `${Math.round(scale * 100)}%`,
+        minWidth: '280px',
+        aspectRatio: '576 / 720',
+        border: '1px solid rgba(0, 0, 0, 0.08)',
+      }}
     >
-      <div
-        className="rounded-2xl overflow-hidden shadow-sm border bg-white relative flex items-center justify-center"
-        style={{
-          borderColor: 'var(--border-color)',
-          minHeight: rendered ? undefined : '340px',
-          minWidth: rendered ? undefined : '280px',
-        }}
-      >
-        <canvas ref={canvasRef} className="block max-w-full h-auto" />
-        {!rendered && (
-          <div className="absolute inset-0 flex items-center justify-center text-slate-400">
-            <Loader2 className="w-6 h-6 animate-spin" />
-          </div>
-        )}
-      </div>
-      <span className="text-[11px] font-bold mt-1.5" style={{ color: 'var(--text-muted)' }}>
-        {pageNum}
-      </span>
+      {!loaded && (
+        <div
+          className="absolute inset-0 flex items-center justify-center text-xs font-bold animate-pulse"
+          style={{ color: '#6b7280', backgroundColor: '#ffffff' }}
+        >
+          صفحة {pageNum}
+        </div>
+      )}
+      <img
+        src={src}
+        alt={`من جوامع الدعاء - صفحة ${pageNum}`}
+        loading={pageNum <= 3 ? 'eager' : 'lazy'}
+        decoding="async"
+        draggable={false}
+        onLoad={() => setLoaded(true)}
+        onError={handleError}
+        className="w-full h-full object-contain block select-none"
+      />
     </div>
   );
 }
 
-export default function PdfCanvasViewer({ url = '/jawami-al-dua.pdf', fallbackUrl }) {
-  const scrollContainerRef = useRef(null);
-  const [pdfDoc, setPdfDoc] = useState(null);
-  const [numPages, setNumPages] = useState(0);
+/**
+ * High-fidelity viewer for /jawami-al-dua.pdf using lossless-precision
+ * PDFium-rendered page images so Arabic calligraphy & diacritics display
+ * identically across Web, Android WebView, and iOS Safari.
+ */
+export default function PdfCanvasViewer() {
   const [scale, setScale] = useState(1);
-  const [containerWidth, setContainerWidth] = useState(360);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const scrollContainerRef = useRef(null);
 
-  useEffect(() => {
-    const updateWidth = () => {
-      if (scrollContainerRef.current) {
-        setContainerWidth(scrollContainerRef.current.clientWidth || window.innerWidth);
-      }
-    };
-    updateWidth();
-    window.addEventListener('resize', updateWidth);
-    return () => window.removeEventListener('resize', updateWidth);
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    const fetchPdfBytes = async (targetUrl) => {
-      const res = await fetch(targetUrl);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const contentType = res.headers.get('content-type') || '';
-      if (contentType.includes('text/html')) {
-        throw new Error('Unexpected HTML response');
-      }
-      return new Uint8Array(await res.arrayBuffer());
-    };
-
-    const loadPdf = async () => {
-      try {
-        let data;
-        try {
-          data = await fetchPdfBytes(url);
-        } catch {
-          if (!fallbackUrl) throw new Error('Failed to load PDF');
-          data = await fetchPdfBytes(fallbackUrl);
-        }
-        const doc = await pdfjsLib.getDocument({ data }).promise;
-        if (!cancelled) {
-          setPdfDoc(doc);
-          setNumPages(doc.numPages);
-          setLoading(false);
-        }
-      } catch {
-        if (!cancelled) {
-          setError(true);
-          setLoading(false);
-        }
-      }
-    };
-    loadPdf();
-    return () => {
-      cancelled = true;
-    };
-  }, [url, fallbackUrl]);
+  const handleJumpToPage = (targetPage) => {
+    const num = Math.min(TOTAL_PAGES, Math.max(1, targetPage));
+    const el = scrollContainerRef.current?.querySelector(`[data-page-number="${num}"]`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setCurrentPage(num);
+    }
+  };
 
   return (
-    <div
-      ref={scrollContainerRef}
-      className="w-full h-full flex flex-col overflow-hidden"
-    >
-      {/* Zoom & Page Count Toolbar */}
+    <div className="w-full h-full flex flex-col" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+      {/* Viewer Controls Bar */}
       <div
-        className="flex items-center justify-between px-3 py-2 border-b shrink-0"
+        className="flex items-center justify-between px-3 py-2 border-b shrink-0 gap-2"
         style={{
           backgroundColor: 'var(--bg-evidence)',
           borderColor: 'var(--border-color)',
         }}
       >
-        <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
-          {numPages > 0 ? `${numPages} صفحة` : '...'}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-bold tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+            {currentPage} / {TOTAL_PAGES} صفحة
+          </span>
+          <select
+            aria-label="الانتقال إلى صفحة"
+            value={currentPage}
+            onChange={(e) => handleJumpToPage(Number(e.target.value))}
+            className="text-xs font-bold rounded-lg px-2 py-1 border cursor-pointer"
+            style={{
+              backgroundColor: 'var(--bg-card)',
+              color: 'var(--text-primary)',
+              borderColor: 'var(--border-color)',
+            }}
+          >
+            {PAGE_NUMBERS.map((num) => (
+              <option key={num} value={num}>
+                ص {num}
+              </option>
+            ))}
+          </select>
+        </div>
 
         <div className="flex items-center gap-1.5">
           <button
@@ -208,36 +151,16 @@ export default function PdfCanvasViewer({ url = '/jawami-al-dua.pdf', fallbackUr
         </div>
       </div>
 
-      {/* Scrollable PDF Pages */}
-      <div className="flex-1 overflow-y-auto px-2 py-3 space-y-3">
-        {loading && (
-          <div className="flex flex-col items-center justify-center py-16 gap-3" style={{ color: 'var(--text-muted)' }}>
-            <Loader2 className="w-8 h-8 animate-spin" style={{ color: 'var(--accent-gold)' }} />
-            <span className="text-xs font-bold">جاري تحميل كتاب جوامع الدعاء...</span>
-          </div>
-        )}
-
-        {error && (
-          <div className="flex flex-col items-center justify-center py-16 px-4 text-center gap-3">
-            <AlertCircle className="w-8 h-8 text-amber-500" />
-            <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
-              تعذر عرض الملف داخلياً. يمكنك تحميله أو فتحه بالزر أعلاه.
-            </p>
-          </div>
-        )}
-
-        {!loading &&
-          !error &&
-          pdfDoc &&
-          Array.from({ length: numPages }, (_, idx) => (
-            <PdfPageCanvas
-              key={idx + 1}
-              pdfDoc={pdfDoc}
-              pageNum={idx + 1}
-              scale={scale}
-              containerWidth={containerWidth}
-            />
-          ))}
+      {/* Scrollable High-Fidelity PDF Pages */}
+      <div ref={scrollContainerRef} className="flex-1 overflow-auto px-2 py-3 space-y-3">
+        {PAGE_NUMBERS.map((pageNum) => (
+          <JawamiPageImage
+            key={pageNum}
+            pageNum={pageNum}
+            scale={scale}
+            onVisible={setCurrentPage}
+          />
+        ))}
       </div>
     </div>
   );

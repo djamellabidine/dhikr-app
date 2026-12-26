@@ -2,7 +2,22 @@ import React from 'react';
 import { Repeat, RotateCcw } from 'lucide-react';
 import CircularCounter from './CircularCounter';
 
-const JAWAMI_PALETTE = ['#111827', '#B91C1C', '#0F1F8A', '#0F682A'];
+const JAWAMI_PALETTE = [
+  'var(--jawami-ink-1)',
+  'var(--jawami-ink-2)',
+  'var(--jawami-ink-3)',
+  'var(--jawami-ink-4)',
+];
+
+function isStopOrAyahMarker(token) {
+  return (
+    token === '۝' ||
+    token.startsWith('۝') ||
+    token === 'ۚ' ||
+    token === 'ۖ' ||
+    token === 'ۗ'
+  );
+}
 
 function renderColoredQuranText(text) {
   if (!text) return null;
@@ -14,6 +29,7 @@ function renderColoredQuranText(text) {
     if (
       trimmed.startsWith('أَعُوذُ بِاللَّهِ') ||
       trimmed.startsWith('بِسْمِ اللَّهِ') ||
+      trimmed.startsWith('بِسۡمِ') ||
       trimmed.startsWith('سورة ')
     ) {
       return (
@@ -22,10 +38,10 @@ function renderColoredQuranText(text) {
           className="text-center font-arabic-script font-bold mb-2"
           style={{
             color: trimmed.startsWith('سورة ')
-              ? '#8B0000'
-              : trimmed.startsWith('بِسْمِ')
-              ? '#0F682A'
-              : '#0F1F8A',
+              ? 'var(--jawami-ink-2)'
+              : trimmed.startsWith('بِسْمِ') || trimmed.startsWith('بِسۡمِ')
+              ? 'var(--jawami-ink-4)'
+              : 'var(--jawami-ink-3)',
             fontSize: '0.82em',
           }}
         >
@@ -35,14 +51,15 @@ function renderColoredQuranText(text) {
     }
 
     const words = trimmed.split(' ');
-    // Color rhythmic 2-word/3-word phrase groups smoothly using the Jawami PDF palette
+    // Color rhythmic 2-word/3-word phrase groups smoothly using theme-aware Jawami palette
     const groups = [];
     let current = [];
     let colorIndex = 0;
 
     for (let i = 0; i < words.length; i += 1) {
       const w = words[i];
-      if (w === '۝' || w === 'ۚ' || w === 'ۖ' || w === 'ۗ') {
+      if (!w) continue;
+      if (isStopOrAyahMarker(w)) {
         if (current.length > 0) {
           groups.push({
             text: current.join(' '),
@@ -51,7 +68,7 @@ function renderColoredQuranText(text) {
           current = [];
           colorIndex += 1;
         }
-        groups.push({ text: w, color: '#0F1F8A', isSymbol: true });
+        groups.push({ text: w, color: 'var(--jawami-ink-3)', isSymbol: true });
         continue;
       }
 
@@ -96,7 +113,7 @@ export default function JawamiQuranCard({
   language = 'ar',
   t,
   settings,
-  // Interactive counter props (optional — present in DhikrReader, omitted in OtherAdhkarView)
+  // Interactive counter props (optional — present in DhikrReader, omitted in OtherAdhkarView / SurahMulkReader)
   showCounter = false,
   currentCount = 0,
   currentTarget = 1,
@@ -130,32 +147,34 @@ export default function JawamiQuranCard({
             }
           : undefined
       }
-      className={`rounded-3xl p-4 sm:p-6 shadow-md flex flex-col gap-4 transition-transform ${
+      className={`rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col gap-4 transition-all ${
         showCounter ? 'select-none cursor-pointer active:scale-[0.992]' : ''
       }`}
       style={{
-        backgroundColor: '#FFFFFF',
-        color: '#111827',
-        border: isCurrentDone ? '2.5px solid #C5A059' : '2px solid #991B1B',
+        backgroundColor: 'var(--bg-card)',
+        color: 'var(--text-primary)',
+        border: isCurrentDone
+          ? '1.5px solid var(--accent-gold)'
+          : '1px solid var(--border-color)',
       }}
     >
-      {/* Top Jawami PDF-Style Header Bar + Number Circle + Riwayah Toggle */}
+      {/* Top Jawami Header Bar + Number Circle + Riwayah Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         {/* Crimson Pill & Circle Badge */}
         <div className="inline-flex items-center">
           <div
             className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center font-extrabold text-sm sm:text-base shrink-0 z-10 shadow-xs"
             style={{
-              backgroundColor: '#DCEFF4',
-              border: '2.5px solid #991B1B',
-              color: '#111827',
+              backgroundColor: 'var(--jawami-badge-bg)',
+              border: '2px solid var(--jawami-accent)',
+              color: 'var(--jawami-badge-text)',
             }}
           >
             {indexNumber}
           </div>
           <div
             className="px-4 py-1.5 rounded-full font-bold text-xs sm:text-sm text-white -ms-3 ps-5 shadow-xs"
-            style={{ backgroundColor: '#8B0000' }}
+            style={{ backgroundColor: 'var(--jawami-accent)' }}
           >
             {displayTitle}
           </div>
@@ -169,8 +188,8 @@ export default function JawamiQuranCard({
           <div
             className="inline-flex rounded-xl p-0.5 gap-0.5"
             style={{
-              backgroundColor: '#F3F4F6',
-              border: '1px solid #E5E7EB',
+              backgroundColor: 'var(--bg-subtle)',
+              border: '1px solid var(--border-color)',
             }}
           >
             <button
@@ -178,8 +197,8 @@ export default function JawamiQuranCard({
               onClick={() => onChangeRiwayah?.('warsh')}
               className="px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors"
               style={{
-                backgroundColor: riwayah === 'warsh' ? '#8B0000' : 'transparent',
-                color: riwayah === 'warsh' ? '#FFFFFF' : '#374151',
+                backgroundColor: riwayah === 'warsh' ? 'var(--jawami-accent)' : 'transparent',
+                color: riwayah === 'warsh' ? '#FFFFFF' : 'var(--text-secondary)',
               }}
             >
               {language === 'ar' ? 'ورش' : 'Warsh'}
@@ -189,8 +208,8 @@ export default function JawamiQuranCard({
               onClick={() => onChangeRiwayah?.('hafs')}
               className="px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors"
               style={{
-                backgroundColor: riwayah === 'hafs' ? '#8B0000' : 'transparent',
-                color: riwayah === 'hafs' ? '#FFFFFF' : '#374151',
+                backgroundColor: riwayah === 'hafs' ? 'var(--jawami-accent)' : 'transparent',
+                color: riwayah === 'hafs' ? '#FFFFFF' : 'var(--text-secondary)',
               }}
             >
               {language === 'ar' ? 'حفص' : 'Hafs'}
@@ -201,9 +220,9 @@ export default function JawamiQuranCard({
             <span
               className="text-[11px] font-bold px-2.5 py-1 rounded-full"
               style={{
-                backgroundColor: '#FEF2F2',
-                color: '#991B1B',
-                border: '1px solid #FECACA',
+                backgroundColor: 'var(--accent-gold-soft)',
+                color: 'var(--accent-gold)',
+                border: '1px solid var(--border-color)',
               }}
             >
               {currentTarget} {currentTarget === 1 ? t.reader.time : t.reader.times}
@@ -213,7 +232,10 @@ export default function JawamiQuranCard({
           {subGroupLabel && (
             <span
               className="text-[11px] font-semibold px-2.5 py-1 rounded-full"
-              style={{ backgroundColor: '#F3F4F6', color: '#4B5563' }}
+              style={{
+                backgroundColor: 'var(--bg-subtle)',
+                color: 'var(--text-secondary)',
+              }}
             >
               {subGroupLabel}
             </span>
@@ -224,7 +246,10 @@ export default function JawamiQuranCard({
               type="button"
               onClick={onSwitchTarget}
               className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-1 rounded-full cursor-pointer"
-              style={{ backgroundColor: '#FEF3C7', color: '#92400E' }}
+              style={{
+                backgroundColor: 'var(--accent-gold-soft)',
+                color: 'var(--accent-gold)',
+              }}
             >
               <Repeat className="w-3 h-3" />
               <span>
@@ -240,7 +265,10 @@ export default function JawamiQuranCard({
               aria-label={t.reader.resetCounter}
               title={t.reader.resetCounter}
               className="p-1.5 rounded-full cursor-pointer"
-              style={{ backgroundColor: '#F3F4F6', color: '#6B7280' }}
+              style={{
+                backgroundColor: 'var(--bg-subtle)',
+                color: 'var(--text-muted)',
+              }}
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -248,7 +276,7 @@ export default function JawamiQuranCard({
         </div>
       </div>
 
-      {/* Main Bold Colored Arabic Verse Body (Jawami PDF Style) */}
+      {/* Main Bold Colored Arabic Verse Body (Jawami Style, Theme-Reactive) */}
       <div
         dir="rtl"
         className="py-2 sm:py-3 px-1"
@@ -260,12 +288,20 @@ export default function JawamiQuranCard({
       </div>
 
       {/* Non-Arabic Translation & Transliteration */}
-      {language !== 'ar' && (
-        <div className="space-y-1.5 pt-2 border-t border-slate-200 text-start">
+      {language !== 'ar' && item.translations && (
+        <div
+          className="space-y-1.5 pt-2 border-t text-start"
+          style={{ borderColor: 'var(--border-color)' }}
+        >
           {settings.showTransliteration && item.transliteration && (
-            <p className="text-xs italic text-slate-600">{item.transliteration}</p>
+            <p className="text-xs italic" style={{ color: 'var(--text-muted)' }}>
+              {item.transliteration}
+            </p>
           )}
-          <p className="text-sm text-slate-800 leading-relaxed whitespace-pre-line">
+          <p
+            className="text-sm leading-relaxed whitespace-pre-line"
+            style={{ color: 'var(--text-secondary)' }}
+          >
             {item.translations?.[language] || item.translations?.en}
           </p>
         </div>
@@ -280,32 +316,32 @@ export default function JawamiQuranCard({
             isCompleted={isCurrentDone}
             pulseKey={pulseKey}
           />
-          <span className="text-xs font-medium text-slate-500">
+          <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
             {isCurrentDone ? t.reader.completed : t.reader.tapToCount}
           </span>
         </div>
       )}
 
-      {/* Bottom Crimson Rounded Evidence Box (Jawami PDF Footer Style) */}
+      {/* Bottom Theme-Adaptive Evidence Box (Jawami Footer Style) */}
       {evidenceText && (
         <div
           className="rounded-2xl px-4 py-3 flex items-center justify-between gap-3"
           style={{
-            backgroundColor: '#FFFFFF',
-            border: '2px solid #991B1B',
+            backgroundColor: 'var(--bg-evidence)',
+            border: '1.5px solid var(--jawami-border)',
           }}
         >
           <p
             dir={language === 'ar' ? 'rtl' : 'ltr'}
             className="text-xs sm:text-sm font-bold leading-relaxed flex-1 text-center"
-            style={{ color: '#111827' }}
+            style={{ color: 'var(--text-primary)' }}
           >
             {evidenceText}
           </p>
           <div
             className="px-2 py-1.5 rounded-lg text-[10px] font-extrabold shrink-0"
             style={{
-              backgroundColor: '#8B0000',
+              backgroundColor: 'var(--jawami-accent)',
               color: '#FDE68A',
             }}
           >
