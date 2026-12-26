@@ -348,15 +348,16 @@ export default function App() {
     <div className="min-h-screen flex flex-col overflow-x-hidden">
       {/* Persistent Top Navbar */}
       <header
-        className="sticky top-0 z-30 backdrop-blur-md"
+        className="sticky top-0 z-30 backdrop-blur-md pt-3 pb-1 sm:py-0"
         style={{
           backgroundColor: isDark
             ? 'rgba(15, 23, 42, 0.9)'
             : 'rgba(250, 249, 246, 0.92)',
           borderBottom: '1px solid var(--border-color)',
+          paddingTop: 'max(env(safe-area-inset-top, 0px), 12px)',
         }}
       >
-        <div className="max-w-3xl mx-auto px-3.5 sm:px-4 h-16 flex items-center justify-between gap-2">
+        <div className="max-w-3xl mx-auto px-3.5 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => {
@@ -521,9 +522,11 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setIsPermissionsGateOpen(true)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 text-[#FAF7F0] hover:bg-white/15 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 text-[#FAF7F0] hover:bg-white/15 cursor-pointer"
                     >
-                      <ShieldCheck className="w-3 h-3 text-[#D4AF6A]" />
+                      <span className="w-5 h-5 rounded-full bg-[#D4AF6A]/20 flex items-center justify-center shrink-0">
+                        <ShieldCheck className="w-3 h-3 text-[#D4AF6A]" />
+                      </span>
                       <span>{t.permissionsGate.title}</span>
                     </button>
                   </div>
