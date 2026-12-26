@@ -22,14 +22,18 @@ import periodicAdhkar from './data/periodic_adhkar.json';
 import { SUPPORTED_LANGUAGES, translations } from './i18n/translations';
 import { getPeriodicCardTheme } from './utils/cardThemes';
 import {
+  dismissNativeCornerReminder,
   showFloatingPiPCard,
+  showNativeCornerReminder,
   supportsDocumentPiP,
   syncNativeOverlayConfig,
   triggerNativeOverlayNow,
 } from './utils/overlayBridge';
 import {
+  dismissCornerReminderToday,
   getTodayDateKey,
   loadDailyProgress,
+  loadDismissedCornerReminders,
   loadLastPositions,
   loadSettings,
   saveDailyProgress,
@@ -49,6 +53,7 @@ import PeriodicBanner from './components/PeriodicBanner';
 import GreetingSplash from './components/GreetingSplash';
 import PermissionsGateModal from './components/PermissionsGateModal';
 import ShareSection from './components/ShareSection';
+import CornerAdhkarReminder from './components/CornerAdhkarReminder';
 
 export default function App() {
   const [settings, setSettings] = useState(() => loadSettings());
@@ -67,6 +72,10 @@ export default function App() {
   const [isPermissionsGateOpen, setIsPermissionsGateOpen] = useState(false);
   const [exitToast, setExitToast] = useState(false);
   const [updateInfo, setUpdateInfo] = useState(null);
+  const [dismissedCornerKeys, setDismissedCornerKeys] = useState(
+    () => loadDismissedCornerReminders().keys
+  );
+  const [nowHour, setNowHour] = useState(() => new Date().getHours());
   const langMenuRef = useRef(null);
   const lastBackPressRef = useRef(0);
   const isPopNavigatingRef = useRef(false);
@@ -290,14 +299,28 @@ export default function App() {
     }
   }, [isDark, language, isRtl]);
 
-  // Auto-rollover daily progress at midnight
+  // Listen for native Android corner badge tap -> open section
+  useEffect(() => {
+    const handler = (e) => {
+      const sec = e?.detail;
+      if (sec === 'morning' || sec === 'evening' || sec === 'sleep') {
+        setView(sec);
+      }
+    };
+    window.addEventListener('dhikr:openSection', handler);
+    return () => window.removeEventListener('dhikr:openSection', handler);
+  }, []);
+
+  // Auto-rollover daily progress & update active time period
   useEffect(() => {
     const checkDate = () => {
+      setNowHour(new Date().getHours());
       const today = getTodayDateKey();
       setProgress((prev) => {
         if (prev.date !== today) {
           const fresh = { date: today, counts: {}, customTargets: {}, mulkRead: false };
           saveDailyProgress(fresh);
+          setDismissedCornerKeys([]);
           return fresh;
         }
         return prev;
@@ -493,6 +516,51 @@ export default function App() {
   const morningDone = countCompleted(morningItems);
   const eveningDone = countCompleted(eveningItems);
   const sleepDone = countCompleted(sleepItems);
+
+  // Persistent corner-of-screen reminder (Morning / Evening / Sleep) until user removes it
+  const activeCornerReminder = useMemo(() => {
+    let key = null;
+    if (nowHour >= 5 && nowHour < 12 && morningDone < morningItems.length) {
+      key = 'morning';
+    } else if (nowHour >= 15 && nowHour < 20 && eveningDone < eveningItems.length) {
+      key = 'evening';
+    } else if (
+      (nowHour >= 20 || nowHour < 5) &&
+      sleepDone + (progress.mulkRead ? 1 : 0) < sleepItems.length + 1
+    ) {
+      key = 'sleep';
+    }
+    if (!key || dismissedCornerKeys.includes(key)) return null;
+    return {
+      key,
+      label: t.sections[key]?.title,
+    };
+  }, [
+    nowHour,
+    morningDone,
+    morningItems.length,
+    eveningDone,
+    eveningItems.length,
+    sleepDone,
+    progress.mulkRead,
+    sleepItems.length,
+    dismissedCornerKeys,
+    t.sections,
+  ]);
+
+  useEffect(() => {
+    if (activeCornerReminder) {
+      showNativeCornerReminder(activeCornerReminder.key, activeCornerReminder.label);
+    } else {
+      dismissNativeCornerReminder();
+    }
+  }, [activeCornerReminder]);
+
+  const handleDismissCornerReminder = useCallback((sectionKey) => {
+    const updated = dismissCornerReminderToday(sectionKey);
+    setDismissedCornerKeys([...updated]);
+    dismissNativeCornerReminder();
+  }, []);
 
   const quickToggleTheme = () => {
     updateSettings({
@@ -959,7 +1027,7 @@ export default function App() {
         t={t}
       />
 
-      {/* Periodic / Scheduled Reminder Floating Card */}
+      {/* Periodic Floating Card (no logo inside) */}
       <PeriodicBanner
         key={activeReminder ? `${activeReminder.id}-${activeReminder.label}` : 'none'}
         reminder={activeReminder}
@@ -968,6 +1036,16 @@ export default function App() {
         t={t}
         onDismiss={() => setActiveReminder(null)}
       />
+
+      {/* Persistent Corner-of-Screen App-Logo Reminder (Morning / Evening / Sleep) */}
+      {activeCornerReminder && view !== activeCornerReminder.key && !showSplash && (
+        <CornerAdhkarReminder
+          sectionKey={activeCornerReminder.key}
+          label={activeCornerReminder.label}
+          onOpenSection={(sec) => setView(sec)}
+          onDismiss={handleDismissCornerReminder}
+        />
+      )}
 
       {/* Exit Confirmation Toast on Home */}
       {exitToast && (

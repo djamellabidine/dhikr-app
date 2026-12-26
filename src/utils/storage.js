@@ -3,7 +3,34 @@ const STORAGE_KEYS = {
   PROGRESS: 'dhikr_app_progress_v1',
   POSITIONS: 'dhikr_app_positions_v1',
   FIRED_REMINDERS: 'dhikr_app_fired_reminders_v1',
+  DISMISSED_CORNER: 'dhikr_app_dismissed_corner_v1',
 };
+
+export function loadDismissedCornerReminders() {
+  const today = getTodayDateKey();
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.DISMISSED_CORNER);
+    if (!raw) return { date: today, keys: [] };
+    const parsed = JSON.parse(raw);
+    if (parsed.date !== today) return { date: today, keys: [] };
+    return { date: today, keys: Array.isArray(parsed.keys) ? parsed.keys : [] };
+  } catch {
+    return { date: today, keys: [] };
+  }
+}
+
+export function dismissCornerReminderToday(key) {
+  const data = loadDismissedCornerReminders();
+  if (!data.keys.includes(key)) {
+    data.keys.push(key);
+    try {
+      localStorage.setItem(STORAGE_KEYS.DISMISSED_CORNER, JSON.stringify(data));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  return data.keys;
+}
 
 export function getTodayDateKey() {
   const now = new Date();

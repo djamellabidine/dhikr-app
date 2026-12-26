@@ -229,4 +229,26 @@ export async function triggerNativeOverlayNow() {
   }
 }
 
+export async function showNativeCornerReminder(sectionKey, title) {
+  const native = getNativeOverlayPlugin();
+  if (!native?.showCornerReminder) return false;
+  try {
+    await native.showCornerReminder({ sectionKey, title });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function dismissNativeCornerReminder() {
+  const native = getNativeOverlayPlugin();
+  if (!native?.dismissCornerReminder) return false;
+  try {
+    await native.dismissCornerReminder();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export { PERIODIC_CARD_THEMES };

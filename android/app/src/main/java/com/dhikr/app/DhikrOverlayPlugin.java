@@ -192,4 +192,34 @@ public class DhikrOverlayPlugin extends Plugin {
         }
         call.resolve();
     }
+
+    @PluginMethod
+    public void showCornerReminder(PluginCall call) {
+        Context ctx = getContext();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(ctx)) {
+            call.resolve();
+            return;
+        }
+        String sectionKey = call.getString("sectionKey", "morning");
+        String title = call.getString("title", "أذكار الصباح");
+        Intent intent = new Intent(ctx, FloatingDhikrService.class);
+        intent.setAction(FloatingDhikrService.ACTION_SHOW_CORNER_BADGE);
+        intent.putExtra("sectionKey", sectionKey);
+        intent.putExtra("title", title);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            ctx.startForegroundService(intent);
+        } else {
+            ctx.startService(intent);
+        }
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void dismissCornerReminder(PluginCall call) {
+        Context ctx = getContext();
+        Intent intent = new Intent(ctx, FloatingDhikrService.class);
+        intent.setAction(FloatingDhikrService.ACTION_DISMISS_CORNER_BADGE);
+        ctx.startService(intent);
+        call.resolve();
+    }
 }

@@ -30,12 +30,15 @@ import java.util.Random;
 
 public class FloatingDhikrService extends Service {
     public static final String ACTION_SHOW_NOW = "com.dhikr.app.SHOW_DHIKR_OVERLAY";
+    public static final String ACTION_SHOW_CORNER_BADGE = "com.dhikr.app.SHOW_CORNER_BADGE";
+    public static final String ACTION_DISMISS_CORNER_BADGE = "com.dhikr.app.DISMISS_CORNER_BADGE";
     private static final String CHANNEL_ID = "dhikr_overlay_channel";
     private static final int NOTIF_ID = 1044;
     private static final long AUTO_DISMISS_MS = 6_000L;
 
     private WindowManager windowManager;
     private View overlayView;
+    private View cornerBadgeView;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Random random = new Random();
     private boolean isDismissing = false;
@@ -70,10 +73,18 @@ public class FloatingDhikrService extends Service {
 
         if (intent != null && ACTION_SHOW_NOW.equals(intent.getAction())) {
             showFloatingCard();
+        } else if (intent != null && ACTION_SHOW_CORNER_BADGE.equals(intent.getAction())) {
+            String sectionKey = intent.getStringExtra("sectionKey");
+            String title = intent.getStringExtra("title");
+            showCornerBadge(sectionKey != null ? sectionKey : "morning", title != null ? title : "أذكار الصباح");
+        } else if (intent != null && ACTION_DISMISS_CORNER_BADGE.equals(intent.getAction())) {
+            removeCornerBadge();
         }
 
-        if (prefs.getBoolean("enabled", true)) {
-            handler.postDelayed(periodicRunnable, intervalMin * 60L * 1000L);
+        if (prefs.getBoolean("enabled", true) || cornerBadgeView != null) {
+            if (prefs.getBoolean("enabled", true)) {
+                handler.postDelayed(periodicRunnable, intervalMin * 60L * 1000L);
+            }
         } else {
             stopSelf();
         }
@@ -159,10 +170,9 @@ public class FloatingDhikrService extends Service {
         }
 
         LinearLayout container = new LinearLayout(this);
-        container.setOrientation(LinearLayout.HORIZONTAL);
-        container.setGravity(Gravity.CENTER_VERTICAL);
+        container.setOrientation(LinearLayout.VERTICAL);
         container.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        container.setPadding(dp(16), dp(12), dp(16), dp(12));
+        container.setPadding(dp(22), dp(14), dp(22), dp(14));
 
         GradientDrawable shape = new GradientDrawable(
             GradientDrawable.Orientation.TL_BR,
@@ -175,38 +185,25 @@ public class FloatingDhikrService extends Service {
             container.setElevation(dp(8));
         }
 
-        // App Logo icon on the side of the floating dhikr card
-        ImageView logoView = new ImageView(this);
-        logoView.setImageResource(R.mipmap.ic_launcher_round);
-        logoView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(dp(36), dp(36));
-        logoLp.setMarginEnd(dp(10));
-        container.addView(logoView, logoLp);
-
-        LinearLayout textBox = new LinearLayout(this);
-        textBox.setOrientation(LinearLayout.VERTICAL);
-
         TextView dhikrTv = new TextView(this);
         dhikrTv.setText(arabicText);
-        dhikrTv.setTextSize(18);
+        dhikrTv.setTextSize(19);
         dhikrTv.setTypeface(null, Typeface.BOLD);
         dhikrTv.setTextColor(textColor);
         dhikrTv.setTextDirection(View.TEXT_DIRECTION_RTL);
-        dhikrTv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        dhikrTv.setGravity(Gravity.CENTER);
         dhikrTv.setLineSpacing(dp(4), 1.15f);
-        textBox.addView(dhikrTv);
+        container.addView(dhikrTv);
 
         if (!transText.isEmpty()) {
             TextView trTv = new TextView(this);
             trTv.setText(transText);
             trTv.setTextSize(12);
             trTv.setTextColor(subColor);
-            trTv.setGravity(Gravity.START);
+            trTv.setGravity(Gravity.CENTER);
             trTv.setPadding(0, dp(4), 0, 0);
-            textBox.addView(trTv);
+            container.addView(trTv);
         }
-
-        container.addView(textBox);
 
         // Tap or horizontal swipe immediately dismisses the floating card
         container.setOnTouchListener(new View.OnTouchListener() {
@@ -255,7 +252,7 @@ public class FloatingDhikrService extends Service {
         params.x = dp(12);
         params.y = dp(92);
         if (maxWidth > 0) {
-            dhikrTv.setMaxWidth(maxWidth - dp(84));
+            dhikrTv.setMaxWidth(maxWidth - dp(44));
         }
 
         overlayView = container;
@@ -295,6 +292,86 @@ public class FloatingDhikrService extends Service {
                 windowManager.removeView(overlayView);
             } catch (Exception ignored) {}
             overlayView = null;
+        }
+    }
+
+    // Persistent Corner-of-Screen App-Logo Reminder (Morning / Evening / Sleep) until user removes it
+    private void showCornerBadge(final String sectionKey, String title) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) {
+            return;
+        }
+        removeCornerBadge();
+
+        LinearLayout pill = new LinearLayout(this);
+        pill.setOrientation(LinearLayout.HORIZONTAL);
+        pill.setGravity(Gravity.CENTER_VERTICAL);
+        pill.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        pill.setPadding(dp(8), dp(6), dp(12), dp(6));
+
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(Color.parseColor("#FFFFFF"));
+        bg.setCornerRadius(dp(999));
+        bg.setStroke(dp(2), Color.parseColor("#E2BD4A"));
+        pill.setBackground(bg);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            pill.setElevation(dp(10));
+        }
+
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.mipmap.ic_launcher_round);
+        logo.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(dp(34), dp(34));
+        logoLp.setMarginEnd(dp(8));
+        pill.addView(logo, logoLp);
+
+        TextView label = new TextView(this);
+        label.setText(title);
+        label.setTextSize(13);
+        label.setTypeface(null, Typeface.BOLD);
+        label.setTextColor(Color.parseColor("#0E3B33"));
+        pill.addView(label);
+
+        TextView closeBtn = new TextView(this);
+        closeBtn.setText("✕");
+        closeBtn.setTextSize(12);
+        closeBtn.setTypeface(null, Typeface.BOLD);
+        closeBtn.setTextColor(Color.parseColor("#475569"));
+        closeBtn.setPadding(dp(10), dp(4), dp(4), dp(4));
+        closeBtn.setOnClickListener(v -> removeCornerBadge());
+        pill.addView(closeBtn);
+
+        pill.setOnClickListener(v -> {
+            Intent openIntent = new Intent(FloatingDhikrService.this, MainActivity.class);
+            openIntent.putExtra("openSection", sectionKey);
+            openIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(openIntent);
+        });
+
+        int layoutFlag = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+            ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+            : WindowManager.LayoutParams.TYPE_PHONE;
+
+        WindowManager.LayoutParams params = new WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            layoutFlag,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            PixelFormat.TRANSLUCENT
+        );
+        params.gravity = Gravity.BOTTOM | Gravity.RIGHT;
+        params.x = dp(14);
+        params.y = dp(76);
+
+        cornerBadgeView = pill;
+        windowManager.addView(cornerBadgeView, params);
+    }
+
+    private void removeCornerBadge() {
+        if (cornerBadgeView != null && windowManager != null) {
+            try {
+                windowManager.removeView(cornerBadgeView);
+            } catch (Exception ignored) {}
+            cornerBadgeView = null;
         }
     }
 

@@ -60,6 +60,22 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
                 showNotification(context, 5000 + reqCode, title, body);
             }
 
+            // Show persistent Corner Logo Reminder over screen for Morning, Evening, and Sleep Adhkar until user dismisses
+            if ("morning".equals(key) || "evening".equals(key) || "sleep".equals(key)) {
+                boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
+                if (overlayGranted) {
+                    Intent badgeSvc = new Intent(context, FloatingDhikrService.class);
+                    badgeSvc.setAction(FloatingDhikrService.ACTION_SHOW_CORNER_BADGE);
+                    badgeSvc.putExtra("sectionKey", key);
+                    badgeSvc.putExtra("title", title != null ? title : key);
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        context.startForegroundService(badgeSvc);
+                    } else {
+                        context.startService(badgeSvc);
+                    }
+                }
+            }
+
             // Reschedule for tomorrow
             if (key != null && timeStr != null) {
                 scheduleDailyReminder(context, key, title, body, timeStr, reqCode, true);
