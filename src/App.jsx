@@ -62,7 +62,9 @@ export default function App() {
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
   const [isPermissionsGateOpen, setIsPermissionsGateOpen] = useState(false);
+  const [exitToast, setExitToast] = useState(false);
   const langMenuRef = useRef(null);
+  const lastBackPressRef = useRef(0);
 
   // Renewing dhikr card on Home
   const [featuredDhikr, setFeaturedDhikr] = useState(() => periodicAdhkar[0]);
@@ -90,6 +92,66 @@ export default function App() {
       setIsPermissionsGateOpen(true);
     }
   }, [settings.permissionsCompleted]);
+
+  // Scroll to top whenever entering a section or subcategory
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+  }, [view, otherSubCategory, showRulesPage]);
+
+  // Navigation Back Stack: sync with browser/system back gesture & Capacitor backButton
+  useEffect(() => {
+    const isAtHome = view === 'home' && !otherSubCategory && !showRulesPage && !isSettingsOpen;
+    if (!isAtHome) {
+      window.history.pushState(
+        { view, otherSubCategory, showRulesPage, isSettingsOpen },
+        ''
+      );
+    }
+  }, [view, otherSubCategory, showRulesPage, isSettingsOpen]);
+
+  useEffect(() => {
+    const handlePop = () => {
+      if (isSettingsOpen) {
+        setIsSettingsOpen(false);
+        return;
+      }
+      if (otherSubCategory) {
+        setOtherSubCategory(null);
+        return;
+      }
+      if (showRulesPage) {
+        setShowRulesPage(false);
+        return;
+      }
+      if (view !== 'home') {
+        setView('home');
+        return;
+      }
+      const now = Date.now();
+      if (now - lastBackPressRef.current < 2000) {
+        if (window.Capacitor?.Plugins?.App?.exitApp) {
+          window.Capacitor.Plugins.App.exitApp();
+        }
+      } else {
+        lastBackPressRef.current = now;
+        setExitToast(true);
+        setTimeout(() => setExitToast(false), 2000);
+        window.history.pushState({ view: 'home' }, '');
+      }
+    };
+
+    window.addEventListener('popstate', handlePop);
+    const capApp = window.Capacitor?.Plugins?.App;
+    let capListener = null;
+    if (capApp?.addListener) {
+      capListener = capApp.addListener('backButton', handlePop);
+    }
+    return () => {
+      window.removeEventListener('popstate', handlePop);
+      if (capListener?.remove) capListener.remove();
+    };
+  }, [view, otherSubCategory, showRulesPage, isSettingsOpen]);
 
   // Close language dropdown on outside click or Escape
   useEffect(() => {
@@ -222,9 +284,15 @@ export default function App() {
 
   const handleUpdateCount = useCallback((id, nextCount) => {
     setProgress((prev) => {
+      const nextCounts = { ...prev.counts, [id]: nextCount };
+      // Shared daily 100x Tahlil counter between Morning (morning-20) and Evening (evening-18)
+      if (id === 'morning-20' || id === 'evening-18') {
+        nextCounts['morning-20'] = nextCount;
+        nextCounts['evening-18'] = nextCount;
+      }
       const next = {
         ...prev,
-        counts: { ...prev.counts, [id]: nextCount },
+        counts: nextCounts,
       };
       saveDailyProgress(next);
       return next;
@@ -315,9 +383,18 @@ export default function App() {
     () => adhkarData.filter((x) => x.category === 'morning'),
     []
   );
+  const tahlilDoneCount = Math.max(
+    progress.counts?.['morning-20'] || 0,
+    progress.counts?.['evening-18'] || 0
+  );
   const eveningItems = useMemo(
-    () => adhkarData.filter((x) => x.category === 'evening'),
-    []
+    () =>
+      adhkarData.filter(
+        (x) =>
+          x.category === 'evening' &&
+          !(x.id === 'evening-18' && tahlilDoneCount >= 100)
+      ),
+    [tahlilDoneCount]
   );
   const sleepItems = useMemo(
     () => adhkarData.filter((x) => x.category === 'sleep'),
@@ -774,6 +851,23 @@ export default function App() {
         t={t}
         onDismiss={() => setActiveReminder(null)}
       />
+
+      {/* Exit Confirmation Toast on Home */}
+      {exitToast && (
+        <div
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] px-4 py-2 rounded-full text-xs font-bold shadow-lg"
+          style={{
+            backgroundColor: 'var(--accent-primary)',
+            color: '#FFFFFF',
+          }}
+        >
+          {language === 'ar'
+            ? 'اضغط مرة أخرى للخروج'
+            : language === 'fr'
+            ? 'Appuyez encore pour quitter'
+            : 'Press back again to exit'}
+        </div>
+      )}
 
       {/* Opening Islamic Greeting Splash Screen */}
       {showSplash && <GreetingSplash onComplete={handleSplashFinish} t={t} />}

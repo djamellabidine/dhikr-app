@@ -272,24 +272,6 @@
     }
   },
   {
-    "id": "evening-18",
-    "category": "evening",
-    "sub_category": "evening",
-    "count": 100,
-    "alt_count": 10,
-    "arabic_text": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
-    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu, wa huwa ʿalā kulli shayʾin qadīr.",
-    "translations": {
-      "en": "None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise, and He is over all things omnipotent.",
-      "fr": "Il n'y a de divinité qu'Allah Seul, sans associé ; à Lui la royauté et à Lui la louange, et Il est Omnipotent sur toute chose."
-    },
-    "evidence": {
-      "ar": "«من قالها في يوم مائة مرة كانت له عدل عشر رقاب، وكتبت له مائة حسنة، ومحيت عنه مائة سيئة، وكانت له حرزاً من الشيطان يومه ذلك حتى يمسي» (متفق عليه).",
-      "en": "\"Whoever says it one hundred times in a day will have a reward equal to freeing ten slaves, one hundred good deeds written, one hundred bad deeds erased, and protection from Satan.\" (Agreed upon).",
-      "fr": "« Quiconque le dit cent fois par jour aura la récompense équivalente à l'affranchissement de dix esclaves, cent bonnes actions inscrites, cent mauvaises effacées, et une protection contre le diable. » (Al-Boukhari et Mouslim)."
-    }
-  },
-  {
     "id": "evening-19",
     "category": "evening",
     "sub_category": "evening",
@@ -304,6 +286,23 @@
       "ar": "قال ﷺ: «من قال حين يصبح وحين يمسي: سبحان الله وبحمده مائة مرة لم يأت أحد يوم القيامة بأفضل مما جاء به إلا أحد قال مثلما قال أو زاد عليه» (رواه مسلم).",
       "en": "He ﷺ said: \"Whoever says in the morning and evening: 'Subhanallahi wa bihamdihi' one hundred times, none will come on the Day of Resurrection with anything better than what he brought, except someone who said the same or more.\" (Muslim).",
       "fr": "Il ﷺ a dit : « Quiconque dit matin et soir : 'Soubhanallahi wa bihamdihi' cent fois, nul n'apportera le Jour de la Résurrection quelque chose de meilleur que lui, sauf celui qui aura dit autant ou davantage. » (Mouslim)."
+    }
+  },
+  {
+    "id": "evening-18",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 100,
+    "arabic_text": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu, wa huwa ʿalā kulli shayʾin qadīr.",
+    "translations": {
+      "en": "None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise, and He is over all things omnipotent.",
+      "fr": "Il n'y a de divinité qu'Allah Seul, sans associé ; à Lui la royauté et à Lui la louange, et Il est Omnipotent sur toute chose."
+    },
+    "evidence": {
+      "ar": "«من قالها في يوم مائة مرة كانت له عدل عشر رقاب، وكتبت له مائة حسنة، ومحيت عنه مائة سيئة، وكانت له حرزاً من الشيطان يومه ذلك حتى يمسي» (متفق عليه).",
+      "en": "\"Whoever says it one hundred times in a day will have a reward equal to freeing ten slaves, one hundred good deeds written, one hundred bad deeds erased, and protection from Satan.\" (Agreed upon).",
+      "fr": "« Quiconque le dit cent fois par jour aura la récompense équivalente à l'affranchissement de dix esclaves, cent bonnes actions inscrites, cent mauvaises effacées, et une protection contre le diable. » (Al-Boukhari et Mouslim)."
     }
   }
 ]
