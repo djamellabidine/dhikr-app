@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { App as CapApp } from '@capacitor/app';
 import {
   Sun,
   Moon,
@@ -56,6 +57,7 @@ export default function App() {
 
   // Navigation state: 'home' | 'morning' | 'evening' | 'sleep' | 'other'
   const [view, setView] = useState('home');
+  const [sleepTab, setSleepTab] = useState('adhkar');
   const [otherSubCategory, setOtherSubCategory] = useState(null);
   const [showRulesPage, setShowRulesPage] = useState(false);
   const [showJawamiPdf, setShowJawamiPdf] = useState(false);
@@ -95,7 +97,7 @@ export default function App() {
 
   // Check remote version.json silently for future APK / app updates
   useEffect(() => {
-    const CURRENT_BUILD = 120;
+    const CURRENT_BUILD = 130;
     const controller = new AbortController();
     fetch('https://dhikr-app-ten.vercel.app/version.json', {
       cache: 'no-store',
@@ -127,7 +129,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
-  }, [view, otherSubCategory, showRulesPage, showJawamiPdf]);
+  }, [view, sleepTab, otherSubCategory, showRulesPage, showJawamiPdf]);
 
   // Seed initial base + guard state so Swipe Back / popstate on Home shows exit confirmation
   useEffect(() => {
@@ -139,6 +141,7 @@ export default function App() {
   useEffect(() => {
     const depth =
       (view !== 'home' ? 1 : 0) +
+      (view === 'sleep' && sleepTab !== 'adhkar' ? 1 : 0) +
       (otherSubCategory || showRulesPage || showJawamiPdf ? 1 : 0) +
       (isSettingsOpen ? 1 : 0);
 
@@ -150,45 +153,70 @@ export default function App() {
 
     if (depth > prevDepthRef.current) {
       window.history.pushState(
-        { view, otherSubCategory, showRulesPage, showJawamiPdf, isSettingsOpen },
+        { view, sleepTab, otherSubCategory, showRulesPage, showJawamiPdf, isSettingsOpen },
         ''
       );
     }
     prevDepthRef.current = depth;
-  }, [view, otherSubCategory, showRulesPage, showJawamiPdf, isSettingsOpen]);
+  }, [view, sleepTab, otherSubCategory, showRulesPage, showJawamiPdf, isSettingsOpen]);
+
+  const navStateRef = useRef({
+    view,
+    sleepTab,
+    otherSubCategory,
+    showRulesPage,
+    showJawamiPdf,
+    isSettingsOpen,
+  });
 
   useEffect(() => {
-    const handlePop = () => {
-      if (isSettingsOpen) {
+    navStateRef.current = {
+      view,
+      sleepTab,
+      otherSubCategory,
+      showRulesPage,
+      showJawamiPdf,
+      isSettingsOpen,
+    };
+  }, [view, sleepTab, otherSubCategory, showRulesPage, showJawamiPdf, isSettingsOpen]);
+
+  useEffect(() => {
+    const handleStepBack = () => {
+      const s = navStateRef.current;
+      if (s.isSettingsOpen) {
         isPopNavigatingRef.current = true;
         setIsSettingsOpen(false);
         return;
       }
-      if (showJawamiPdf) {
+      if (s.showJawamiPdf) {
         isPopNavigatingRef.current = true;
         setShowJawamiPdf(false);
         return;
       }
-      if (otherSubCategory) {
+      if (s.otherSubCategory) {
         isPopNavigatingRef.current = true;
         setOtherSubCategory(null);
         return;
       }
-      if (showRulesPage) {
+      if (s.showRulesPage) {
         isPopNavigatingRef.current = true;
         setShowRulesPage(false);
         return;
       }
-      if (view !== 'home') {
+      if (s.view === 'sleep' && s.sleepTab !== 'adhkar') {
         isPopNavigatingRef.current = true;
+        setSleepTab('adhkar');
+        return;
+      }
+      if (s.view !== 'home') {
+        isPopNavigatingRef.current = true;
+        setSleepTab('adhkar');
         setView('home');
         return;
       }
       const now = Date.now();
       if (now - lastBackPressRef.current < 2000) {
-        if (window.Capacitor?.Plugins?.App?.exitApp) {
-          window.Capacitor.Plugins.App.exitApp();
-        }
+        CapApp.exitApp().catch(() => {});
       } else {
         lastBackPressRef.current = now;
         setExitToast(true);
@@ -197,17 +225,19 @@ export default function App() {
       }
     };
 
-    window.addEventListener('popstate', handlePop);
-    const capApp = window.Capacitor?.Plugins?.App;
-    let capListener = null;
-    if (capApp?.addListener) {
-      capListener = capApp.addListener('backButton', handlePop);
-    }
+    window.addEventListener('popstate', handleStepBack);
+    let capHandle = null;
+    CapApp.addListener('backButton', handleStepBack)
+      .then((h) => {
+        capHandle = h;
+      })
+      .catch(() => {});
+
     return () => {
-      window.removeEventListener('popstate', handlePop);
-      if (capListener?.remove) capListener.remove();
+      window.removeEventListener('popstate', handleStepBack);
+      if (capHandle?.remove) capHandle.remove();
     };
-  }, [view, otherSubCategory, showRulesPage, showJawamiPdf, isSettingsOpen]);
+  }, []);
 
   // Close language dropdown on outside click or Escape
   useEffect(() => {
@@ -304,12 +334,8 @@ export default function App() {
         return;
       }
       const pick = getRandomPeriodicDhikr();
-      const body =
-        language === 'ar'
-          ? pick.arabic_text
-          : `${pick.arabic_text}\n${pick.translations?.[language] || pick.translations?.en || ''}`;
-
-      dispatchLocalNotification(t.periodicBanner.title, body);
+      // Periodic Dhikr shows only the floating rectangular card on the right (no system notification)
+      triggerNativeOverlayNow();
       setActiveReminder({ ...pick, label: t.periodicBanner.title });
     }, ms);
 
@@ -406,14 +432,10 @@ export default function App() {
 
   const handleTriggerTestNotification = useCallback(() => {
     const pick = getRandomPeriodicDhikr();
-    const body =
-      language === 'ar'
-        ? pick.arabic_text
-        : `${pick.arabic_text}\n${pick.translations?.[language] || pick.translations?.en || ''}`;
-    dispatchLocalNotification(t.periodicBanner.title, body);
+    // Periodic Dhikr uses the floating rectangular card on the right (no system notification)
     triggerNativeOverlayNow();
     setActiveReminder({ ...pick, label: t.periodicBanner.title });
-  }, [language, t.periodicBanner.title]);
+  }, [t.periodicBanner.title]);
 
   const handlePopOutFloatingCard = useCallback(async () => {
     const shownNative = await triggerNativeOverlayNow();
@@ -497,6 +519,7 @@ export default function App() {
             type="button"
             onClick={() => {
               setView('home');
+              setSleepTab('adhkar');
               setOtherSubCategory(null);
               setShowRulesPage(false);
               setShowJawamiPdf(false);
@@ -816,7 +839,7 @@ export default function App() {
                 }}
               >
                 <span className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>
-                  {t.settingsModal.appUpdateAvailable} (v{updateInfo.version})
+                  {t.settingsModal.appUpdateAvailable} • v{updateInfo.version}
                 </span>
                 <a
                   href={updateInfo.url}
@@ -895,6 +918,8 @@ export default function App() {
             isSleepSection
             mulkRead={progress.mulkRead}
             onToggleMulkRead={handleToggleMulkRead}
+            sleepTab={sleepTab}
+            onChangeSleepTab={setSleepTab}
           />
         )}
 

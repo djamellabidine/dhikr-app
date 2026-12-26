@@ -4,13 +4,13 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.media.AudioAttributes;
 import android.net.Uri;
 import android.os.Build;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
 import android.provider.Settings;
+import android.view.HapticFeedbackConstants;
 import androidx.core.app.NotificationManagerCompat;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
@@ -38,6 +38,18 @@ public class DhikrOverlayPlugin extends Plugin {
         Context ctx = getContext();
         String mode = call.getString("mode", "tap");
         try {
+            if (getBridge() != null && getBridge().getWebView() != null) {
+                getBridge().getWebView().post(() -> {
+                    int feedbackType = "complete".equals(mode)
+                        ? HapticFeedbackConstants.LONG_PRESS
+                        : HapticFeedbackConstants.VIRTUAL_KEY;
+                    getBridge().getWebView().performHapticFeedback(
+                        feedbackType,
+                        HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING
+                    );
+                });
+            }
+
             Vibrator vibrator = null;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 VibratorManager vm = (VibratorManager) ctx.getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
@@ -48,26 +60,22 @@ public class DhikrOverlayPlugin extends Plugin {
 
             if (vibrator != null && vibrator.hasVibrator()) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    AudioAttributes attrs = new AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .build();
                     if ("complete".equals(mode)) {
                         VibrationEffect effect = VibrationEffect.createWaveform(
-                            new long[] { 0, 35, 50, 55 },
-                            new int[] { 0, 180, 0, 255 },
+                            new long[] { 0, 45, 55, 65 },
+                            new int[] { 0, 220, 0, 255 },
                             -1
                         );
-                        vibrator.vibrate(effect, attrs);
+                        vibrator.vibrate(effect);
                     } else {
-                        VibrationEffect effect = VibrationEffect.createOneShot(24, VibrationEffect.DEFAULT_AMPLITUDE);
-                        vibrator.vibrate(effect, attrs);
+                        VibrationEffect effect = VibrationEffect.createOneShot(38, 220);
+                        vibrator.vibrate(effect);
                     }
                 } else {
                     if ("complete".equals(mode)) {
-                        vibrator.vibrate(new long[] { 0, 35, 50, 55 }, -1);
+                        vibrator.vibrate(new long[] { 0, 45, 55, 65 }, -1);
                     } else {
-                        vibrator.vibrate(24);
+                        vibrator.vibrate(38);
                     }
                 }
             }

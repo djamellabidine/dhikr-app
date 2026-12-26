@@ -50,7 +50,7 @@ export default function PeriodicBanner({
   };
 
   return (
-    <div className="fixed top-20 end-3 sm:end-5 z-[60] max-w-[88vw] sm:max-w-sm pointer-events-none">
+    <div className="fixed top-20 right-3 sm:right-5 z-[60] max-w-[88vw] sm:max-w-sm pointer-events-none">
       <div
         role="button"
         tabIndex={0}

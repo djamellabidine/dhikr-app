@@ -446,7 +446,6 @@ export default function SettingsModal({
                 {[
                   { key: 'morning', label: t.settingsModal.morningTime },
                   { key: 'duha10', label: t.settingsModal.duha10Time },
-                  { key: 'duha11', label: t.settingsModal.duha11Time },
                   { key: 'dailyWird', label: t.settingsModal.dailyWirdTime },
                   { key: 'evening', label: t.settingsModal.eveningTime },
                   { key: 'mulk', label: t.settingsModal.mulkTime },
@@ -505,7 +504,7 @@ export default function SettingsModal({
             >
               <div className="text-xs">
                 <div className="font-bold" style={{ color: 'var(--text-primary)' }}>
-                  {t.settingsModal.appUpdateAvailable} (v{updateInfo.version})
+                  {t.settingsModal.appUpdateAvailable} • v{updateInfo.version}
                 </div>
               </div>
               <a

@@ -30,7 +30,6 @@ export const DEFAULT_SETTINGS = {
   dailySchedules: {
     morning: { enabled: true, time: '06:00' },
     duha10: { enabled: true, time: '10:00' },
-    duha11: { enabled: true, time: '11:00' },
     dailyWird: { enabled: true, time: '14:00' },
     evening: { enabled: true, time: '17:30' },
     mulk: { enabled: true, time: '21:30' },

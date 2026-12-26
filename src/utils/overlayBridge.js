@@ -115,15 +115,8 @@ export async function syncNativeOverlayConfig(settings, t) {
         key: 'duha10',
         enabled: Boolean(schedules.duha10?.enabled),
         time: schedules.duha10?.time || '10:00',
-        title: t?.settingsModal?.duha10Time || 'تذكير صلاة الضحى',
+        title: t?.settingsModal?.duha10Time || 'صلاة الضحى',
         body: t?.settingsModal?.duhaReminderBody || 'لا تنسَ صلاة الضحى — صلاة الأوابين.',
-      },
-      {
-        key: 'duha11',
-        enabled: Boolean(schedules.duha11?.enabled),
-        time: schedules.duha11?.time || '11:00',
-        title: t?.settingsModal?.duha11Time || 'تذكير صلاة الضحى',
-        body: t?.settingsModal?.duhaReminderBody || 'تذكير بصلاة الضحى قبل الظهر.',
       },
       {
         key: 'dailyWird',

@@ -99,11 +99,6 @@ export function buildDailyReminderEntries(t) {
       body: t.settingsModal.duhaReminderBody,
     },
     {
-      key: 'duha11',
-      title: t.settingsModal.duha11Time,
-      body: t.settingsModal.duhaReminderBody,
-    },
-    {
       key: 'dailyWird',
       title: t.settingsModal.dailyWirdTime,
       body: t.settingsModal.dailyWirdReminderBody,

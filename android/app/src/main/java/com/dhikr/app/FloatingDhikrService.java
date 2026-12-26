@@ -236,7 +236,7 @@ public class FloatingDhikrService extends Service {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
         );
-        params.gravity = Gravity.TOP | Gravity.END;
+        params.gravity = Gravity.TOP | Gravity.RIGHT;
         params.x = dp(12);
         params.y = dp(92);
         if (maxWidth > 0) {

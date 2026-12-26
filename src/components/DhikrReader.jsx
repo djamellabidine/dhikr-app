@@ -36,6 +36,8 @@ export default function DhikrReader({
   showCounter = true,
   mulkRead = false,
   onToggleMulkRead,
+  sleepTab: controlledSleepTab,
+  onChangeSleepTab,
 }) {
   const effectiveItems = useMemo(() => {
     if (!isSleepSection) return items;
@@ -56,7 +58,9 @@ export default function DhikrReader({
   const [rawIndex, setCurrentIndex] = useState(safeInitial);
   const [pulseKey, setPulseKey] = useState(0);
   // Sleep section tabs: 'adhkar' | 'mulk' | 'etiquette'
-  const [sleepTab, setSleepTab] = useState('adhkar');
+  const [internalSleepTab, setInternalSleepTab] = useState('adhkar');
+  const sleepTab = controlledSleepTab ?? internalSleepTab;
+  const setSleepTab = onChangeSleepTab ?? setInternalSleepTab;
   const autoAdvanceTimerRef = useRef(null);
   const touchStartRef = useRef(null);
 

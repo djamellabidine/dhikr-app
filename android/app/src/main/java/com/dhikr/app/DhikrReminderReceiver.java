@@ -71,10 +71,6 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
             int intervalMin = Math.max(1, prefs.getInt("intervalMinutes", 60));
 
             if (enabled && !isInQuietHours(prefs)) {
-                String dhikrText = pickRandomDhikr(prefs);
-                String title = getPeriodicTitle(prefs.getString("language", "ar"));
-                showNotification(context, 4900, title, dhikrText);
-
                 boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
                 if (overlayGranted) {
                     Intent svc = new Intent(context, FloatingDhikrService.class);
