@@ -20,6 +20,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.animation.DecelerateInterpolator;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.json.JSONArray;
@@ -158,9 +159,10 @@ public class FloatingDhikrService extends Service {
         }
 
         LinearLayout container = new LinearLayout(this);
-        container.setOrientation(LinearLayout.VERTICAL);
+        container.setOrientation(LinearLayout.HORIZONTAL);
+        container.setGravity(Gravity.CENTER_VERTICAL);
         container.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        container.setPadding(dp(22), dp(14), dp(22), dp(14));
+        container.setPadding(dp(16), dp(12), dp(16), dp(12));
 
         GradientDrawable shape = new GradientDrawable(
             GradientDrawable.Orientation.TL_BR,
@@ -173,25 +175,38 @@ public class FloatingDhikrService extends Service {
             container.setElevation(dp(8));
         }
 
+        // App Logo icon on the side of the floating dhikr card
+        ImageView logoView = new ImageView(this);
+        logoView.setImageResource(R.mipmap.ic_launcher_round);
+        logoView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(dp(36), dp(36));
+        logoLp.setMarginEnd(dp(10));
+        container.addView(logoView, logoLp);
+
+        LinearLayout textBox = new LinearLayout(this);
+        textBox.setOrientation(LinearLayout.VERTICAL);
+
         TextView dhikrTv = new TextView(this);
         dhikrTv.setText(arabicText);
-        dhikrTv.setTextSize(19);
+        dhikrTv.setTextSize(18);
         dhikrTv.setTypeface(null, Typeface.BOLD);
         dhikrTv.setTextColor(textColor);
         dhikrTv.setTextDirection(View.TEXT_DIRECTION_RTL);
-        dhikrTv.setGravity(Gravity.CENTER);
+        dhikrTv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         dhikrTv.setLineSpacing(dp(4), 1.15f);
-        container.addView(dhikrTv);
+        textBox.addView(dhikrTv);
 
         if (!transText.isEmpty()) {
             TextView trTv = new TextView(this);
             trTv.setText(transText);
             trTv.setTextSize(12);
             trTv.setTextColor(subColor);
-            trTv.setGravity(Gravity.CENTER);
+            trTv.setGravity(Gravity.START);
             trTv.setPadding(0, dp(4), 0, 0);
-            container.addView(trTv);
+            textBox.addView(trTv);
         }
+
+        container.addView(textBox);
 
         // Tap or horizontal swipe immediately dismisses the floating card
         container.setOnTouchListener(new View.OnTouchListener() {
@@ -240,7 +255,7 @@ public class FloatingDhikrService extends Service {
         params.x = dp(12);
         params.y = dp(92);
         if (maxWidth > 0) {
-            dhikrTv.setMaxWidth(maxWidth - dp(44));
+            dhikrTv.setMaxWidth(maxWidth - dp(84));
         }
 
         overlayView = container;

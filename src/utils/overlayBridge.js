@@ -133,13 +133,6 @@ export async function syncNativeOverlayConfig(settings, t) {
         body: t?.settingsModal?.eveningReminderBody || 'حان وقت قراءة أذكار المساء.',
       },
       {
-        key: 'mulk',
-        enabled: Boolean(schedules.mulk?.enabled),
-        time: schedules.mulk?.time || '21:30',
-        title: t?.sections?.mulk?.title || 'سورة الملك',
-        body: t?.settingsModal?.mulkReminderBody || 'تذكير بقراءة سورة الملك قبل النوم.',
-      },
-      {
         key: 'sleep',
         enabled: Boolean(schedules.sleep?.enabled),
         time: schedules.sleep?.time || '22:00',

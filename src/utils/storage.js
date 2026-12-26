@@ -32,7 +32,6 @@ export const DEFAULT_SETTINGS = {
     duha10: { enabled: true, time: '10:00' },
     dailyWird: { enabled: true, time: '14:00' },
     evening: { enabled: true, time: '17:30' },
-    mulk: { enabled: true, time: '21:30' },
     sleep: { enabled: true, time: '22:00' },
   },
 };

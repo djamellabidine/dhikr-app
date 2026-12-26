@@ -64,7 +64,7 @@ export default function PeriodicBanner({
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         aria-label={t.periodicBanner.dismiss}
-        className={`pointer-events-auto cursor-pointer select-none rounded-2xl px-5 py-3.5 transition-all duration-250 ${
+        className={`pointer-events-auto cursor-pointer select-none rounded-2xl px-4 py-3 flex items-center gap-3 transition-all duration-250 ${
           isExiting ? 'opacity-0 translate-x-6' : 'floating-card-enter'
         }`}
         style={{
@@ -74,21 +74,29 @@ export default function PeriodicBanner({
           boxShadow: '0 10px 28px rgba(0, 0, 0, 0.14)',
         }}
       >
-        <p
-          dir="rtl"
-          className="font-arabic-script font-bold text-base sm:text-lg leading-relaxed text-center"
-          style={{ color: theme.textColor }}
-        >
-          {reminder.arabic_text}
-        </p>
-        {language !== 'ar' && reminder.translations?.[language] && (
+        <img
+          src="/logo.jpg?v=2"
+          alt={t.appName}
+          className="w-9 h-9 rounded-xl object-cover shrink-0 shadow-xs"
+          style={{ border: `1.5px solid ${theme.borderColor}` }}
+        />
+        <div className="min-w-0 flex-1">
           <p
-            className="text-xs mt-1 leading-relaxed text-center"
-            style={{ color: theme.subtextColor }}
+            dir="rtl"
+            className="font-arabic-script font-bold text-base sm:text-lg leading-relaxed text-right"
+            style={{ color: theme.textColor }}
           >
-            {reminder.translations[language]}
+            {reminder.arabic_text}
           </p>
-        )}
+          {language !== 'ar' && reminder.translations?.[language] && (
+            <p
+              className="text-xs mt-1 leading-relaxed text-right"
+              style={{ color: theme.subtextColor }}
+            >
+              {reminder.translations[language]}
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

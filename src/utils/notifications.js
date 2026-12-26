@@ -109,11 +109,6 @@ export function buildDailyReminderEntries(t) {
       body: t.settingsModal.eveningReminderBody,
     },
     {
-      key: 'mulk',
-      title: t.sections.mulk.title,
-      body: t.settingsModal.mulkReminderBody,
-    },
-    {
       key: 'sleep',
       title: t.sections.sleep.title,
       body: t.settingsModal.sleepReminderBody,

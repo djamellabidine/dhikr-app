@@ -448,7 +448,6 @@ export default function SettingsModal({
                   { key: 'duha10', label: t.settingsModal.duha10Time },
                   { key: 'dailyWird', label: t.settingsModal.dailyWirdTime },
                   { key: 'evening', label: t.settingsModal.eveningTime },
-                  { key: 'mulk', label: t.settingsModal.mulkTime },
                   { key: 'sleep', label: t.settingsModal.sleepTime },
                 ].map((item) => {
                   const sched = settings.dailySchedules[item.key] || {
