@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
+import * as pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs';
 import { Loader2, ZoomIn, ZoomOut, AlertCircle } from 'lucide-react';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-  'pdfjs-dist/build/pdf.worker.min.mjs',
-  import.meta.url
-).toString();
+// Bind the worker handler in-bundle so Android WebView, iOS, and offline PWA never fail loading external .mjs workers
+if (typeof globalThis !== 'undefined' && !globalThis.pdfjsWorker) {
+  globalThis.pdfjsWorker = pdfjsWorker;
+}
 
 function PdfPageCanvas({ pdfDoc, pageNum, scale, containerWidth }) {
   const hostRef = useRef(null);
@@ -127,25 +128,30 @@ export default function PdfCanvasViewer({ url = '/jawami-al-dua.pdf', fallbackUr
 
   useEffect(() => {
     let cancelled = false;
+    const fetchPdfBytes = async (targetUrl) => {
+      const res = await fetch(targetUrl);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const contentType = res.headers.get('content-type') || '';
+      if (contentType.includes('text/html')) {
+        throw new Error('Unexpected HTML response');
+      }
+      return new Uint8Array(await res.arrayBuffer());
+    };
+
     const loadPdf = async () => {
       try {
-        let task = pdfjsLib.getDocument(url);
+        let data;
         try {
-          const doc = await task.promise;
-          if (!cancelled) {
-            setPdfDoc(doc);
-            setNumPages(doc.numPages);
-            setLoading(false);
-          }
+          data = await fetchPdfBytes(url);
         } catch {
           if (!fallbackUrl) throw new Error('Failed to load PDF');
-          task = pdfjsLib.getDocument(fallbackUrl);
-          const doc = await task.promise;
-          if (!cancelled) {
-            setPdfDoc(doc);
-            setNumPages(doc.numPages);
-            setLoading(false);
-          }
+          data = await fetchPdfBytes(fallbackUrl);
+        }
+        const doc = await pdfjsLib.getDocument({ data }).promise;
+        if (!cancelled) {
+          setPdfDoc(doc);
+          setNumPages(doc.numPages);
+          setLoading(false);
         }
       } catch {
         if (!cancelled) {
