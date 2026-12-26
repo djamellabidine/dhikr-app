@@ -103,9 +103,10 @@ export default function App() {
     document.body.scrollTop = 0;
   }, [view, otherSubCategory, showRulesPage, showJawamiPdf]);
 
-  // Seed initial base state so Swipe Back / popstate on Home does not exit immediately
+  // Seed initial base + guard state so Swipe Back / popstate on Home shows exit confirmation
   useEffect(() => {
-    window.history.replaceState({ dhikrBase: true }, '');
+    window.history.replaceState({ dhikrRoot: true }, '');
+    window.history.pushState({ dhikrBase: true }, '');
   }, []);
 
   // Navigation Back Stack: push only on forward transitions (never when popping back)
