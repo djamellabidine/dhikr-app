@@ -79,7 +79,7 @@ public class DhikrOverlayPlugin extends Plugin {
         SharedPreferences.Editor editor = prefs.edit();
         editor.putBoolean("enabled", call.getBoolean("enabled", true));
         editor.putInt("intervalMinutes", call.getInt("intervalMinutes", 60));
-        editor.putString("themeKey", call.getString("themeKey", "emerald"));
+        editor.putString("themeKey", call.getString("themeKey", "classic"));
         editor.putString("language", call.getString("language", "ar"));
         editor.putBoolean("quietHoursEnabled", call.getBoolean("quietHoursEnabled", true));
         editor.putString("quietStart", call.getString("quietStart", "23:00"));
@@ -91,13 +91,16 @@ public class DhikrOverlayPlugin extends Plugin {
         editor.apply();
 
         boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(ctx);
-        if (call.getBoolean("enabled", true) && overlayGranted) {
-            Intent serviceIntent = new Intent(ctx, FloatingDhikrService.class);
+        boolean enabled = call.getBoolean("enabled", true);
+        Intent serviceIntent = new Intent(ctx, FloatingDhikrService.class);
+        if (enabled && overlayGranted) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 ctx.startForegroundService(serviceIntent);
             } else {
                 ctx.startService(serviceIntent);
             }
+        } else {
+            ctx.stopService(serviceIntent);
         }
         call.resolve();
     }

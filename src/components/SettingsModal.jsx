@@ -304,7 +304,7 @@ export default function SettingsModal({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {Object.values(PERIODIC_CARD_THEMES).map((themeObj) => {
-                  const active = (settings.periodicCardTheme || 'emerald') === themeObj.id;
+                  const active = (settings.periodicCardTheme || 'classic') === themeObj.id;
                   return (
                     <button
                       key={themeObj.id}
@@ -333,6 +333,25 @@ export default function SettingsModal({
                 })}
               </div>
             </div>
+
+            {/* Floating Overlay Toggle */}
+            <label className="flex items-center justify-between gap-3 py-1 cursor-pointer">
+              <span className="text-sm flex items-center gap-2 font-medium" style={{ color: 'var(--text-secondary)' }}>
+                <Layers className="w-4 h-4" style={{ color: 'var(--accent-gold)' }} />
+                {t.settingsModal.floatingOverlayToggle}
+              </span>
+              <input
+                type="checkbox"
+                checked={settings.floatingOverlayEnabled !== false}
+                onChange={(e) =>
+                  onUpdateSettings({
+                    ...settings,
+                    floatingOverlayEnabled: e.target.checked,
+                  })
+                }
+                className="w-4 h-4 accent-[#C5A059] cursor-pointer"
+              />
+            </label>
 
             {/* Periodic Interval */}
             <div className="space-y-2">

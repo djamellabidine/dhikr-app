@@ -1,70 +1,94 @@
-import React from 'react';
-import { Bell, X } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { getPeriodicCardTheme } from '../utils/cardThemes';
 
 export default function PeriodicBanner({
   reminder,
   language,
-  cardThemeKey = 'emerald',
+  cardThemeKey = 'classic',
   t,
   onDismiss,
 }) {
+  const [isExiting, setIsExiting] = useState(false);
+  const touchStartXRef = useRef(null);
+  const dismissTimerRef = useRef(null);
+
+  const triggerDismiss = useCallback(() => {
+    setIsExiting(true);
+    if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
+    dismissTimerRef.current = setTimeout(() => {
+      setIsExiting(false);
+      onDismiss();
+    }, 260);
+  }, [onDismiss]);
+
+  useEffect(() => {
+    if (!reminder) return;
+    const autoTimer = setTimeout(() => {
+      triggerDismiss();
+    }, 6000);
+    return () => {
+      clearTimeout(autoTimer);
+      if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
+    };
+  }, [reminder, triggerDismiss]);
+
   if (!reminder) return null;
 
   const theme = getPeriodicCardTheme(cardThemeKey);
 
+  const handleTouchStart = (e) => {
+    touchStartXRef.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartXRef.current === null) return;
+    const dx = Math.abs(e.changedTouches[0].clientX - touchStartXRef.current);
+    touchStartXRef.current = null;
+    if (dx > 36) {
+      triggerDismiss();
+    }
+  };
+
   return (
-    <div className="fixed bottom-5 inset-x-4 z-[60] flex justify-center pointer-events-none">
-      {/* Mobile: Circular Notification Orb | Desktop (sm+): Rounded Card */}
+    <div className="fixed top-20 end-3 sm:end-5 z-[60] max-w-[88vw] sm:max-w-sm pointer-events-none">
       <div
-        className="pointer-events-auto relative w-64 h-64 sm:w-full sm:max-w-md sm:h-auto rounded-full sm:rounded-2xl p-5 sm:p-4 shadow-2xl flex flex-col sm:flex-row items-center sm:items-start justify-center sm:justify-start text-center sm:text-start gap-2.5 sm:gap-3 transition-all"
+        role="button"
+        tabIndex={0}
+        onClick={triggerDismiss}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerDismiss();
+          }
+        }}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        aria-label={t.periodicBanner.dismiss}
+        className={`pointer-events-auto cursor-pointer select-none rounded-2xl px-5 py-3.5 transition-all duration-250 ${
+          isExiting ? 'opacity-0 translate-x-6' : 'floating-card-enter'
+        }`}
         style={{
           background: theme.background,
           border: `2px solid ${theme.borderColor}`,
           color: theme.textColor,
-          boxShadow: '0 18px 45px rgba(0, 0, 0, 0.35)',
+          boxShadow: '0 10px 28px rgba(0, 0, 0, 0.14)',
         }}
       >
-        <div
-          className="w-10 h-10 sm:w-9 sm:h-9 rounded-full sm:rounded-xl flex items-center justify-center shrink-0 sm:mt-0.5"
-          style={{
-            backgroundColor: theme.chipBg,
-            color: theme.accentColor,
-          }}
+        <p
+          dir="rtl"
+          className="font-arabic-script font-bold text-base sm:text-lg leading-relaxed text-center"
+          style={{ color: theme.textColor }}
         >
-          <Bell className="w-4 h-4" />
-        </div>
-
-        <div className="flex-1 min-w-0 flex flex-col items-center sm:items-start justify-center">
-          <div className="text-[11px] font-bold mb-1" style={{ color: theme.accentColor }}>
-            {reminder.label || t.periodicBanner.title}
-          </div>
+          {reminder.arabic_text}
+        </p>
+        {language !== 'ar' && reminder.translations?.[language] && (
           <p
-            dir="rtl"
-            className="font-arabic-script text-sm sm:text-base leading-relaxed text-center sm:text-right line-clamp-4 sm:line-clamp-none px-1 sm:px-0"
-            style={{ color: theme.textColor }}
+            className="text-xs mt-1 leading-relaxed text-center"
+            style={{ color: theme.subtextColor }}
           >
-            {reminder.arabic_text}
+            {reminder.translations[language]}
           </p>
-          {language !== 'ar' && reminder.translations?.[language] && (
-            <p className="text-[11px] sm:text-xs mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none" style={{ color: theme.subtextColor }}>
-              {reminder.translations[language]}
-            </p>
-          )}
-        </div>
-
-        <button
-          type="button"
-          onClick={onDismiss}
-          aria-label={t.periodicBanner.dismiss}
-          className="w-7 h-7 sm:w-auto sm:h-auto p-1.5 rounded-full sm:rounded-lg shrink-0 cursor-pointer flex items-center justify-center"
-          style={{
-            backgroundColor: theme.buttonBg,
-            color: theme.subtextColor,
-          }}
-        >
-          <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-        </button>
+        )}
       </div>
     </div>
   );

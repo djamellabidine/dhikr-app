@@ -58,6 +58,7 @@ export default function App() {
   const [view, setView] = useState('home');
   const [otherSubCategory, setOtherSubCategory] = useState(null);
   const [showRulesPage, setShowRulesPage] = useState(false);
+  const [showJawamiPdf, setShowJawamiPdf] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
@@ -65,6 +66,8 @@ export default function App() {
   const [exitToast, setExitToast] = useState(false);
   const langMenuRef = useRef(null);
   const lastBackPressRef = useRef(0);
+  const isPopNavigatingRef = useRef(false);
+  const prevDepthRef = useRef(0);
 
   // Renewing dhikr card on Home
   const [featuredDhikr, setFeaturedDhikr] = useState(() => periodicAdhkar[0]);
@@ -97,34 +100,60 @@ export default function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.documentElement.scrollTop = 0;
-  }, [view, otherSubCategory, showRulesPage]);
+    document.body.scrollTop = 0;
+  }, [view, otherSubCategory, showRulesPage, showJawamiPdf]);
 
-  // Navigation Back Stack: sync with browser/system back gesture & Capacitor backButton
+  // Seed initial base state so Swipe Back / popstate on Home does not exit immediately
   useEffect(() => {
-    const isAtHome = view === 'home' && !otherSubCategory && !showRulesPage && !isSettingsOpen;
-    if (!isAtHome) {
+    window.history.replaceState({ dhikrBase: true }, '');
+  }, []);
+
+  // Navigation Back Stack: push only on forward transitions (never when popping back)
+  useEffect(() => {
+    const depth =
+      (view !== 'home' ? 1 : 0) +
+      (otherSubCategory || showRulesPage || showJawamiPdf ? 1 : 0) +
+      (isSettingsOpen ? 1 : 0);
+
+    if (isPopNavigatingRef.current) {
+      isPopNavigatingRef.current = false;
+      prevDepthRef.current = depth;
+      return;
+    }
+
+    if (depth > prevDepthRef.current) {
       window.history.pushState(
-        { view, otherSubCategory, showRulesPage, isSettingsOpen },
+        { view, otherSubCategory, showRulesPage, showJawamiPdf, isSettingsOpen },
         ''
       );
     }
-  }, [view, otherSubCategory, showRulesPage, isSettingsOpen]);
+    prevDepthRef.current = depth;
+  }, [view, otherSubCategory, showRulesPage, showJawamiPdf, isSettingsOpen]);
 
   useEffect(() => {
     const handlePop = () => {
       if (isSettingsOpen) {
+        isPopNavigatingRef.current = true;
         setIsSettingsOpen(false);
         return;
       }
+      if (showJawamiPdf) {
+        isPopNavigatingRef.current = true;
+        setShowJawamiPdf(false);
+        return;
+      }
       if (otherSubCategory) {
+        isPopNavigatingRef.current = true;
         setOtherSubCategory(null);
         return;
       }
       if (showRulesPage) {
+        isPopNavigatingRef.current = true;
         setShowRulesPage(false);
         return;
       }
       if (view !== 'home') {
+        isPopNavigatingRef.current = true;
         setView('home');
         return;
       }
@@ -137,7 +166,7 @@ export default function App() {
         lastBackPressRef.current = now;
         setExitToast(true);
         setTimeout(() => setExitToast(false), 2000);
-        window.history.pushState({ view: 'home' }, '');
+        window.history.pushState({ dhikrBase: true }, '');
       }
     };
 
@@ -151,7 +180,7 @@ export default function App() {
       window.removeEventListener('popstate', handlePop);
       if (capListener?.remove) capListener.remove();
     };
-  }, [view, otherSubCategory, showRulesPage, isSettingsOpen]);
+  }, [view, otherSubCategory, showRulesPage, showJawamiPdf, isSettingsOpen]);
 
   // Close language dropdown on outside click or Escape
   useEffect(() => {
@@ -231,6 +260,7 @@ export default function App() {
 
   // Periodic reminder interval timer
   useEffect(() => {
+    if (settings.floatingOverlayEnabled === false) return;
     if (!settings.periodicInterval || settings.periodicInterval <= 0) return;
 
     const ms = settings.periodicInterval * 60 * 1000;
@@ -258,6 +288,7 @@ export default function App() {
 
     return () => clearInterval(id);
   }, [
+    settings.floatingOverlayEnabled,
     settings.periodicInterval,
     settings.quietHoursEnabled,
     settings.quietStart,
@@ -441,6 +472,7 @@ export default function App() {
               setView('home');
               setOtherSubCategory(null);
               setShowRulesPage(false);
+              setShowJawamiPdf(false);
             }}
             className="flex items-center gap-2.5 cursor-pointer text-start min-w-0"
           >
@@ -739,6 +771,7 @@ export default function App() {
                 onClick={() => {
                   setOtherSubCategory(null);
                   setShowRulesPage(false);
+                  setShowJawamiPdf(false);
                   setView('other');
                 }}
               />
@@ -821,10 +854,14 @@ export default function App() {
             onUpdateSettings={updateSettings}
             selectedSubCategory={otherSubCategory}
             showRulesPage={showRulesPage}
+            showJawamiPdf={showJawamiPdf}
             onSelectSubCategory={(catId) => setOtherSubCategory(catId)}
             onOpenRules={() => setShowRulesPage(true)}
+            onOpenJawamiPdf={() => setShowJawamiPdf(true)}
+            onCloseJawamiPdf={() => setShowJawamiPdf(false)}
             onBack={() => {
-              if (otherSubCategory) setOtherSubCategory(null);
+              if (showJawamiPdf) setShowJawamiPdf(false);
+              else if (otherSubCategory) setOtherSubCategory(null);
               else if (showRulesPage) setShowRulesPage(false);
               else setView('home');
             }}
@@ -845,6 +882,7 @@ export default function App() {
 
       {/* Periodic / Scheduled Reminder Floating Card */}
       <PeriodicBanner
+        key={activeReminder ? `${activeReminder.id}-${activeReminder.label}` : 'none'}
         reminder={activeReminder}
         language={language}
         cardThemeKey={settings.periodicCardTheme}

@@ -16,7 +16,7 @@ export function getTodayDateKey() {
 export const DEFAULT_SETTINGS = {
   language: 'ar',
   themeMode: 'system', // 'light' | 'dark' | 'system'
-  periodicCardTheme: 'emerald', // 'emerald' | 'midnight' | 'ivory' | 'obsidian'
+  periodicCardTheme: 'classic', // 'classic' | 'emerald' | 'midnight' | 'ivory' | 'obsidian'
   floatingOverlayEnabled: true,
   permissionsCompleted: false,
   fontSize: 22,

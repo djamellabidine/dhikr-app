@@ -53,7 +53,7 @@ export default function DhikrReader({
     Math.max(initialIndex || 0, 0),
     Math.max(effectiveItems.length - 1, 0)
   );
-  const [currentIndex, setCurrentIndex] = useState(safeInitial);
+  const [rawIndex, setCurrentIndex] = useState(safeInitial);
   const [pulseKey, setPulseKey] = useState(0);
   // Sleep section tabs: 'adhkar' | 'mulk' | 'etiquette'
   const [sleepTab, setSleepTab] = useState('adhkar');
@@ -61,7 +61,12 @@ export default function DhikrReader({
   const touchStartRef = useRef(null);
 
   const isRtl = language === 'ar';
+  const currentIndex = Math.min(rawIndex, Math.max(effectiveItems.length - 1, 0));
   const currentItem = effectiveItems[currentIndex] || effectiveItems[0];
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [sleepTab]);
 
   const getTargetForItem = (item) => {
     if (!item) return 1;

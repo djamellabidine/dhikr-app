@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -48,12 +48,14 @@ export default function OtherAdhkarView({
   onUpdateSettings,
   selectedSubCategory,
   showRulesPage,
+  showJawamiPdf = false,
   onSelectSubCategory,
   onOpenRules,
+  onOpenJawamiPdf,
+  onCloseJawamiPdf,
   onBack,
 }) {
   const isRtl = language === 'ar';
-  const [showJawamiPdf, setShowJawamiPdf] = useState(false);
 
   if (showJawamiPdf) {
     return (
@@ -61,7 +63,7 @@ export default function OtherAdhkarView({
         <div className="flex items-center justify-between gap-2 flex-wrap px-3 sm:px-0 shrink-0">
           <button
             type="button"
-            onClick={() => setShowJawamiPdf(false)}
+            onClick={onCloseJawamiPdf}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer shrink-0"
             style={{
               backgroundColor: 'var(--bg-card)',
@@ -436,11 +438,11 @@ export default function OtherAdhkarView({
       <div
         role="button"
         tabIndex={0}
-        onClick={() => setShowJawamiPdf(true)}
+        onClick={onOpenJawamiPdf}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            setShowJawamiPdf(true);
+            onOpenJawamiPdf?.();
           }
         }}
         className="w-full text-start rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 transition-transform active:scale-[0.995] cursor-pointer"

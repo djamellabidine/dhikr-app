@@ -91,3 +91,18 @@ html[dir="ltr"] body {
 .splash-reveal {
   animation: splashFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+@keyframes floatingSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.floating-card-enter {
+  animation: floatingSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

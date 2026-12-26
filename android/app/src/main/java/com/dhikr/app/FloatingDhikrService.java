@@ -16,8 +16,10 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.provider.Settings;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.json.JSONArray;
@@ -29,13 +31,15 @@ public class FloatingDhikrService extends Service {
     public static final String ACTION_SHOW_NOW = "com.dhikr.app.SHOW_DHIKR_OVERLAY";
     private static final String CHANNEL_ID = "dhikr_overlay_channel";
     private static final int NOTIF_ID = 1044;
+    private static final long AUTO_DISMISS_MS = 6_000L;
 
     private WindowManager windowManager;
     private View overlayView;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Random random = new Random();
+    private boolean isDismissing = false;
 
-    private final Runnable autoDismissRunnable = this::removeOverlay;
+    private final Runnable autoDismissRunnable = this::dismissOverlayAnimated;
     private final Runnable periodicRunnable = new Runnable() {
         @Override
         public void run() {
@@ -98,13 +102,14 @@ public class FloatingDhikrService extends Service {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) {
             return;
         }
-        removeOverlay();
+        removeOverlayImmediate();
+        isDismissing = false;
 
         SharedPreferences prefs = getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, MODE_PRIVATE);
-        String themeKey = prefs.getString("themeKey", "emerald");
+        String themeKey = prefs.getString("themeKey", "classic");
         String language = prefs.getString("language", "ar");
 
-        String arabicText = "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ.";
+        String arabicText = "سبحان الله وبحمده";
         String transText = "";
         try {
             String json = prefs.getString("adhkarJson", "[]");
@@ -119,85 +124,63 @@ public class FloatingDhikrService extends Service {
             }
         } catch (Exception ignored) {}
 
-        int bgStart = Color.parseColor("#0E3B33");
-        int bgEnd = Color.parseColor("#07241F");
-        int border = Color.parseColor("#D4AF6A");
-        int textColor = Color.parseColor("#FAF7F0");
-        int accentColor = Color.parseColor("#E5C687");
-        int subColor = Color.parseColor("#CBE3DC");
+        // Default: Pure white (#FFFFFF) with gold border (#E2BD4A) & dark bold text (#333333)
+        int bgStart = Color.parseColor("#FFFFFF");
+        int bgEnd = Color.parseColor("#FFFFFF");
+        int border = Color.parseColor("#E2BD4A");
+        int textColor = Color.parseColor("#333333");
+        int subColor = Color.parseColor("#555555");
 
-        if ("midnight".equals(themeKey)) {
+        if ("emerald".equals(themeKey)) {
+            bgStart = Color.parseColor("#0E3B33");
+            bgEnd = Color.parseColor("#07241F");
+            border = Color.parseColor("#D4AF6A");
+            textColor = Color.parseColor("#FAF7F0");
+            subColor = Color.parseColor("#CBE3DC");
+        } else if ("midnight".equals(themeKey)) {
             bgStart = Color.parseColor("#1B3B48");
             bgEnd = Color.parseColor("#0E2233");
             border = Color.parseColor("#C5A059");
+            textColor = Color.parseColor("#FFFFFF");
+            subColor = Color.parseColor("#CBD5E1");
         } else if ("ivory".equals(themeKey)) {
             bgStart = Color.parseColor("#FAF9F6");
             bgEnd = Color.parseColor("#F1ECE1");
             border = Color.parseColor("#C5A059");
             textColor = Color.parseColor("#1E293B");
-            accentColor = Color.parseColor("#9A742B");
             subColor = Color.parseColor("#475569");
         } else if ("obsidian".equals(themeKey)) {
             bgStart = Color.parseColor("#111827");
             bgEnd = Color.parseColor("#090D16");
             border = Color.parseColor("#D4AF6A");
+            textColor = Color.parseColor("#F8FAFC");
             subColor = Color.parseColor("#94A3B8");
         }
 
         LinearLayout container = new LinearLayout(this);
         container.setOrientation(LinearLayout.VERTICAL);
-        int pad = dp(16);
-        container.setPadding(pad, dp(14), pad, dp(14));
+        container.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        container.setPadding(dp(22), dp(14), dp(22), dp(14));
 
         GradientDrawable shape = new GradientDrawable(
             GradientDrawable.Orientation.TL_BR,
             new int[] { bgStart, bgEnd }
         );
-        shape.setCornerRadius(dp(20));
+        shape.setCornerRadius(dp(18));
         shape.setStroke(dp(2), border);
         container.setBackground(shape);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            container.setElevation(dp(12));
+            container.setElevation(dp(8));
         }
-
-        LinearLayout header = new LinearLayout(this);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-
-        TextView badge = new TextView(this);
-        badge.setText("ذكر متجدد");
-        badge.setTextSize(12);
-        badge.setTypeface(null, Typeface.BOLD);
-        badge.setTextColor(accentColor);
-        LinearLayout.LayoutParams badgeLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-        header.addView(badge, badgeLp);
-
-        TextView nextBtn = new TextView(this);
-        nextBtn.setText("التالي");
-        nextBtn.setTextSize(12);
-        nextBtn.setTypeface(null, Typeface.BOLD);
-        nextBtn.setTextColor(accentColor);
-        nextBtn.setPadding(dp(10), dp(4), dp(10), dp(4));
-        nextBtn.setOnClickListener(v -> showFloatingCard());
-        header.addView(nextBtn);
-
-        TextView closeBtn = new TextView(this);
-        closeBtn.setText("✕");
-        closeBtn.setTextSize(14);
-        closeBtn.setTypeface(null, Typeface.BOLD);
-        closeBtn.setTextColor(subColor);
-        closeBtn.setPadding(dp(10), dp(4), dp(4), dp(4));
-        closeBtn.setOnClickListener(v -> removeOverlay());
-        header.addView(closeBtn);
-
-        container.addView(header);
 
         TextView dhikrTv = new TextView(this);
         dhikrTv.setText(arabicText);
         dhikrTv.setTextSize(19);
+        dhikrTv.setTypeface(null, Typeface.BOLD);
         dhikrTv.setTextColor(textColor);
+        dhikrTv.setTextDirection(View.TEXT_DIRECTION_RTL);
         dhikrTv.setGravity(Gravity.CENTER);
-        dhikrTv.setPadding(0, dp(10), 0, dp(6));
+        dhikrTv.setLineSpacing(dp(4), 1.15f);
         container.addView(dhikrTv);
 
         if (!transText.isEmpty()) {
@@ -206,32 +189,92 @@ public class FloatingDhikrService extends Service {
             trTv.setTextSize(12);
             trTv.setTextColor(subColor);
             trTv.setGravity(Gravity.CENTER);
+            trTv.setPadding(0, dp(4), 0, 0);
             container.addView(trTv);
         }
+
+        // Tap or horizontal swipe immediately dismisses the floating card
+        container.setOnTouchListener(new View.OnTouchListener() {
+            private float downX;
+            private float downY;
+
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                switch (event.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        downX = event.getRawX();
+                        downY = event.getRawY();
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        float dxMove = event.getRawX() - downX;
+                        if (Math.abs(dxMove) > dp(24)) {
+                            dismissOverlayAnimated();
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                        float dx = Math.abs(event.getRawX() - downX);
+                        float dy = Math.abs(event.getRawY() - downY);
+                        if (dx > dp(20) || (dx < dp(12) && dy < dp(12))) {
+                            dismissOverlayAnimated();
+                        }
+                        return true;
+                    default:
+                        return false;
+                }
+            }
+        });
 
         int layoutFlag = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
             ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
             : WindowManager.LayoutParams.TYPE_PHONE;
 
+        int maxWidth = (int) (getResources().getDisplayMetrics().widthPixels * 0.86);
         WindowManager.LayoutParams params = new WindowManager.LayoutParams(
-            (int) (getResources().getDisplayMetrics().widthPixels * 0.90),
+            WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             layoutFlag,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
         );
-        params.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
-        params.y = dp(48);
+        params.gravity = Gravity.TOP | Gravity.END;
+        params.x = dp(12);
+        params.y = dp(92);
+        if (maxWidth > 0) {
+            dhikrTv.setMaxWidth(maxWidth - dp(44));
+        }
 
         overlayView = container;
+        container.setAlpha(0f);
+        container.setTranslationX(dp(64));
         windowManager.addView(overlayView, params);
 
+        container.animate()
+            .alpha(1f)
+            .translationX(0f)
+            .setDuration(320)
+            .setInterpolator(new DecelerateInterpolator())
+            .start();
+
         handler.removeCallbacks(autoDismissRunnable);
-        handler.postDelayed(autoDismissRunnable, 14_000L);
+        handler.postDelayed(autoDismissRunnable, AUTO_DISMISS_MS);
     }
 
-    private void removeOverlay() {
+    private void dismissOverlayAnimated() {
         handler.removeCallbacks(autoDismissRunnable);
+        if (overlayView == null || isDismissing) return;
+        isDismissing = true;
+        final View viewToRemove = overlayView;
+        viewToRemove.animate()
+            .alpha(0f)
+            .translationX(dp(64))
+            .setDuration(260)
+            .withEndAction(this::removeOverlayImmediate)
+            .start();
+    }
+
+    private void removeOverlayImmediate() {
+        handler.removeCallbacks(autoDismissRunnable);
+        isDismissing = false;
         if (overlayView != null && windowManager != null) {
             try {
                 windowManager.removeView(overlayView);
@@ -269,7 +312,7 @@ public class FloatingDhikrService extends Service {
     @Override
     public void onDestroy() {
         handler.removeCallbacks(periodicRunnable);
-        removeOverlay();
+        removeOverlayImmediate();
         super.onDestroy();
     }
 

@@ -96,9 +96,9 @@ export async function syncNativeOverlayConfig(settings) {
   if (!native) return;
   try {
     await native.configureService({
-      enabled: Boolean(settings.periodicInterval > 0),
+      enabled: Boolean(settings.floatingOverlayEnabled !== false && settings.periodicInterval > 0),
       intervalMinutes: settings.periodicInterval || 60,
-      themeKey: settings.periodicCardTheme || 'emerald',
+      themeKey: settings.periodicCardTheme || 'classic',
       language: settings.language || 'ar',
       quietHoursEnabled: Boolean(settings.quietHoursEnabled),
       quietStart: settings.quietStart || '23:00',

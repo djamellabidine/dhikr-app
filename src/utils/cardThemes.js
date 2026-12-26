@@ -1,4 +1,21 @@
 export const PERIODIC_CARD_THEMES = {
+  classic: {
+    id: 'classic',
+    labels: {
+      ar: 'الأبيض الذهبي',
+      en: 'Classic White Gold',
+      fr: 'Blanc & Or',
+    },
+    background: '#FFFFFF',
+    solidBg: '#FFFFFF',
+    borderColor: '#E2BD4A',
+    textColor: '#333333',
+    subtextColor: '#555555',
+    accentColor: '#9A742B',
+    chipBg: 'rgba(226, 189, 74, 0.16)',
+    buttonBg: 'rgba(226, 189, 74, 0.14)',
+    swatch: '#FFFFFF',
+  },
   emerald: {
     id: 'emerald',
     labels: {
@@ -70,5 +87,5 @@ export const PERIODIC_CARD_THEMES = {
 };
 
 export function getPeriodicCardTheme(themeKey) {
-  return PERIODIC_CARD_THEMES[themeKey] || PERIODIC_CARD_THEMES.emerald;
+  return PERIODIC_CARD_THEMES[themeKey] || PERIODIC_CARD_THEMES.classic;
 }
