@@ -91,10 +91,70 @@ export async function requestSystemNotificationPermission() {
   return await checkOverlayPermissionsStatus();
 }
 
-export async function syncNativeOverlayConfig(settings) {
+export function triggerNativeNotificationNow(title, body) {
+  const native = getNativeOverlayPlugin();
+  if (!native?.showNotificationNow) return false;
+  native.showNotificationNow({ title, body }).catch(() => {});
+  return true;
+}
+
+export async function syncNativeOverlayConfig(settings, t) {
   const native = getNativeOverlayPlugin();
   if (!native) return;
   try {
+    const schedules = settings.dailySchedules || {};
+    const scheduleList = [
+      {
+        key: 'morning',
+        enabled: Boolean(schedules.morning?.enabled),
+        time: schedules.morning?.time || '06:00',
+        title: t?.sections?.morning?.title || 'أذكار الصباح',
+        body: t?.settingsModal?.morningReminderBody || 'حان وقت قراءة أذكار الصباح.',
+      },
+      {
+        key: 'duha10',
+        enabled: Boolean(schedules.duha10?.enabled),
+        time: schedules.duha10?.time || '10:00',
+        title: t?.settingsModal?.duha10Time || 'تذكير صلاة الضحى',
+        body: t?.settingsModal?.duhaReminderBody || 'لا تنسَ صلاة الضحى — صلاة الأوابين.',
+      },
+      {
+        key: 'duha11',
+        enabled: Boolean(schedules.duha11?.enabled),
+        time: schedules.duha11?.time || '11:00',
+        title: t?.settingsModal?.duha11Time || 'تذكير صلاة الضحى',
+        body: t?.settingsModal?.duhaReminderBody || 'تذكير بصلاة الضحى قبل الظهر.',
+      },
+      {
+        key: 'dailyWird',
+        enabled: Boolean(schedules.dailyWird?.enabled),
+        time: schedules.dailyWird?.time || '14:00',
+        title: t?.settingsModal?.dailyWirdTime || 'الورد اليومي من القرآن',
+        body: t?.settingsModal?.dailyWirdReminderBody || 'تذكير بقراءة وردك اليومي من القرآن الكريم.',
+      },
+      {
+        key: 'evening',
+        enabled: Boolean(schedules.evening?.enabled),
+        time: schedules.evening?.time || '17:30',
+        title: t?.sections?.evening?.title || 'أذكار المساء',
+        body: t?.settingsModal?.eveningReminderBody || 'حان وقت قراءة أذكار المساء.',
+      },
+      {
+        key: 'mulk',
+        enabled: Boolean(schedules.mulk?.enabled),
+        time: schedules.mulk?.time || '21:30',
+        title: t?.sections?.mulk?.title || 'سورة الملك',
+        body: t?.settingsModal?.mulkReminderBody || 'تذكير بقراءة سورة الملك قبل النوم.',
+      },
+      {
+        key: 'sleep',
+        enabled: Boolean(schedules.sleep?.enabled),
+        time: schedules.sleep?.time || '22:00',
+        title: t?.sections?.sleep?.title || 'أذكار النوم',
+        body: t?.settingsModal?.sleepReminderBody || 'حان وقت قراءة أذكار النوم.',
+      },
+    ];
+
     await native.configureService({
       enabled: Boolean(settings.floatingOverlayEnabled !== false && settings.periodicInterval > 0),
       intervalMinutes: settings.periodicInterval || 60,
@@ -104,6 +164,7 @@ export async function syncNativeOverlayConfig(settings) {
       quietStart: settings.quietStart || '23:00',
       quietEnd: settings.quietEnd || '05:00',
       adhkarJson: JSON.stringify(periodicAdhkar),
+      schedulesJson: JSON.stringify(scheduleList),
     });
   } catch {
     // Native plugin may be unavailable on web

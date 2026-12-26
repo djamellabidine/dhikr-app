@@ -4,8 +4,12 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.media.AudioAttributes;
 import android.net.Uri;
 import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.os.VibratorManager;
 import android.provider.Settings;
 import androidx.core.app.NotificationManagerCompat;
 import com.getcapacitor.JSObject;
@@ -28,6 +32,58 @@ import com.getcapacitor.annotation.PermissionCallback;
 )
 public class DhikrOverlayPlugin extends Plugin {
     public static final String PREFS_NAME = "dhikr_overlay_prefs";
+
+    @PluginMethod
+    public void vibrate(PluginCall call) {
+        Context ctx = getContext();
+        String mode = call.getString("mode", "tap");
+        try {
+            Vibrator vibrator = null;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                VibratorManager vm = (VibratorManager) ctx.getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+                if (vm != null) vibrator = vm.getDefaultVibrator();
+            } else {
+                vibrator = (Vibrator) ctx.getSystemService(Context.VIBRATOR_SERVICE);
+            }
+
+            if (vibrator != null && vibrator.hasVibrator()) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    AudioAttributes attrs = new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build();
+                    if ("complete".equals(mode)) {
+                        VibrationEffect effect = VibrationEffect.createWaveform(
+                            new long[] { 0, 35, 50, 55 },
+                            new int[] { 0, 180, 0, 255 },
+                            -1
+                        );
+                        vibrator.vibrate(effect, attrs);
+                    } else {
+                        VibrationEffect effect = VibrationEffect.createOneShot(24, VibrationEffect.DEFAULT_AMPLITUDE);
+                        vibrator.vibrate(effect, attrs);
+                    }
+                } else {
+                    if ("complete".equals(mode)) {
+                        vibrator.vibrate(new long[] { 0, 35, 50, 55 }, -1);
+                    } else {
+                        vibrator.vibrate(24);
+                    }
+                }
+            }
+        } catch (Exception ignored) {}
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void showNotificationNow(PluginCall call) {
+        Context ctx = getContext();
+        String title = call.getString("title", "ذكـر");
+        String body = call.getString("body", "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ");
+        int notifId = call.getInt("id", (int) (System.currentTimeMillis() % 100000));
+        DhikrReminderReceiver.showNotification(ctx, notifId, title, body);
+        call.resolve();
+    }
 
     @PluginMethod
     public void checkPermissions(PluginCall call) {
@@ -88,7 +144,14 @@ public class DhikrOverlayPlugin extends Plugin {
         if (adhkarJson != null) {
             editor.putString("adhkarJson", adhkarJson);
         }
+        String schedulesJson = call.getString("schedulesJson");
+        if (schedulesJson != null) {
+            editor.putString("schedulesJson", schedulesJson);
+        }
         editor.apply();
+
+        // Always reschedule native AlarmManager notifications (works even if overlay permission is off)
+        DhikrReminderReceiver.rescheduleAll(ctx);
 
         boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(ctx);
         boolean enabled = call.getBoolean("enabled", true);

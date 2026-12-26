@@ -64,6 +64,7 @@ export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [isPermissionsGateOpen, setIsPermissionsGateOpen] = useState(false);
   const [exitToast, setExitToast] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState(null);
   const langMenuRef = useRef(null);
   const lastBackPressRef = useRef(0);
   const isPopNavigatingRef = useRef(false);
@@ -78,16 +79,41 @@ export default function App() {
   const t = translations[language] || translations.ar;
   const activeCardTheme = getPeriodicCardTheme(settings.periodicCardTheme);
 
-  const updateSettings = useCallback((nextSettings) => {
-    setSettings(nextSettings);
-    saveSettings(nextSettings);
-    syncNativeOverlayConfig(nextSettings);
-  }, []);
+  const updateSettings = useCallback(
+    (nextSettings) => {
+      setSettings(nextSettings);
+      saveSettings(nextSettings);
+      syncNativeOverlayConfig(nextSettings, translations[nextSettings.language || 'ar'] || translations.ar);
+    },
+    []
+  );
 
-  // Keep native overlay service synchronized when settings load
+  // Keep native overlay & AlarmManager schedules synchronized when settings load
   useEffect(() => {
-    syncNativeOverlayConfig(settings);
-  }, [settings]);
+    syncNativeOverlayConfig(settings, t);
+  }, [settings, t]);
+
+  // Check remote version.json silently for future APK / app updates
+  useEffect(() => {
+    const CURRENT_BUILD = 120;
+    const controller = new AbortController();
+    fetch('https://dhikr-app-ten.vercel.app/version.json', {
+      cache: 'no-store',
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && Number(data.build) > CURRENT_BUILD) {
+          const isNative = Boolean(window.Capacitor?.isNativePlatform?.());
+          setUpdateInfo({
+            version: data.version,
+            url: isNative ? data.apkUrl : data.webUrl,
+          });
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   const handleSplashFinish = useCallback(() => {
     setShowSplash(false);
@@ -304,7 +330,7 @@ export default function App() {
       const due = checkDueDailyReminders(settings, t);
       if (due) {
         const pick = getRandomPeriodicDhikr();
-        dispatchLocalNotification(due.title, pick.arabic_text);
+        dispatchLocalNotification(due.title, due.body || pick.arabic_text);
         setActiveReminder({
           ...pick,
           label: due.title,
@@ -780,6 +806,32 @@ export default function App() {
 
             {/* Social Sharing & Website Download Link Section */}
             <ShareSection t={t} />
+
+            {updateInfo && (
+              <div
+                className="rounded-2xl p-3.5 flex items-center justify-between gap-3"
+                style={{
+                  backgroundColor: 'var(--accent-gold-soft)',
+                  border: '1px solid var(--accent-gold)',
+                }}
+              >
+                <span className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>
+                  {t.settingsModal.appUpdateAvailable} (v{updateInfo.version})
+                </span>
+                <a
+                  href={updateInfo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0"
+                  style={{
+                    backgroundColor: 'var(--accent-primary)',
+                    color: '#FFFFFF',
+                  }}
+                >
+                  {t.settingsModal.appUpdateBtn}
+                </a>
+              </div>
+            )}
           </div>
         )}
 
@@ -878,6 +930,7 @@ export default function App() {
         onUpdateSettings={updateSettings}
         onResetAllProgress={handleResetAllProgress}
         onTriggerTestNotification={handleTriggerTestNotification}
+        updateInfo={updateInfo}
         t={t}
       />
 

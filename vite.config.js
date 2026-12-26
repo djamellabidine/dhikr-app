@@ -8,6 +8,9 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         manualChunks(id) {
+          if (id.includes('pdfjs-dist')) {
+            return 'pdfjs';
+          }
           if (id.includes('lucide-react')) {
             return 'icons';
           }

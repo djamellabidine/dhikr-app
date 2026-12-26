@@ -31,6 +31,7 @@ export default function SettingsModal({
   onUpdateSettings,
   onResetAllProgress,
   onTriggerTestNotification,
+  updateInfo,
   t,
 }) {
   const [notifPerm, setNotifPerm] = useState(() => getNotificationPermission());
@@ -444,11 +445,17 @@ export default function SettingsModal({
               <div className="space-y-2">
                 {[
                   { key: 'morning', label: t.settingsModal.morningTime },
+                  { key: 'duha10', label: t.settingsModal.duha10Time },
+                  { key: 'duha11', label: t.settingsModal.duha11Time },
+                  { key: 'dailyWird', label: t.settingsModal.dailyWirdTime },
                   { key: 'evening', label: t.settingsModal.eveningTime },
-                  { key: 'sleep', label: t.settingsModal.sleepTime },
                   { key: 'mulk', label: t.settingsModal.mulkTime },
+                  { key: 'sleep', label: t.settingsModal.sleepTime },
                 ].map((item) => {
-                  const sched = settings.dailySchedules[item.key];
+                  const sched = settings.dailySchedules[item.key] || {
+                    enabled: true,
+                    time: '10:00',
+                  };
                   return (
                     <div
                       key={item.key}
@@ -486,6 +493,35 @@ export default function SettingsModal({
               </div>
             </div>
           </section>
+
+          {/* App Update Banner (when newer release is available) */}
+          {updateInfo && (
+            <section
+              className="rounded-2xl p-3.5 flex items-center justify-between gap-3"
+              style={{
+                backgroundColor: 'var(--accent-gold-soft)',
+                border: '1px solid var(--accent-gold)',
+              }}
+            >
+              <div className="text-xs">
+                <div className="font-bold" style={{ color: 'var(--text-primary)' }}>
+                  {t.settingsModal.appUpdateAvailable} (v{updateInfo.version})
+                </div>
+              </div>
+              <a
+                href={updateInfo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0"
+                style={{
+                  backgroundColor: 'var(--accent-primary)',
+                  color: '#FFFFFF',
+                }}
+              >
+                {t.settingsModal.appUpdateBtn}
+              </a>
+            </section>
+          )}
 
           {/* Reset Daily Progress */}
           <section className="pt-4 border-t" style={{ borderColor: 'var(--border-color)' }}>

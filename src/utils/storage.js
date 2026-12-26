@@ -29,9 +29,12 @@ export const DEFAULT_SETTINGS = {
   quietEnd: '05:00',
   dailySchedules: {
     morning: { enabled: true, time: '06:00' },
+    duha10: { enabled: true, time: '10:00' },
+    duha11: { enabled: true, time: '11:00' },
+    dailyWird: { enabled: true, time: '14:00' },
     evening: { enabled: true, time: '17:30' },
-    sleep: { enabled: true, time: '22:00' },
     mulk: { enabled: true, time: '21:30' },
+    sleep: { enabled: true, time: '22:00' },
   },
 };
 

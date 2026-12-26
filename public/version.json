@@ -1,0 +1,6 @@
+{
+  "version": "1.2.0",
+  "build": 120,
+  "apkUrl": "https://github.com/djamellabidine/dhikr-app/releases/latest/download/dhikr-app.apk",
+  "webUrl": "https://dhikr-app-ten.vercel.app"
+}

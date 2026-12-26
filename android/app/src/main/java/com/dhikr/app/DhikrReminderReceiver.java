@@ -1,0 +1,312 @@
+package com.dhikr.app;
+
+import android.Manifest;
+import android.app.AlarmManager;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.media.RingtoneManager;
+import android.os.Build;
+import android.provider.Settings;
+import androidx.core.app.ActivityCompat;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.util.Calendar;
+import java.util.Random;
+
+public class DhikrReminderReceiver extends BroadcastReceiver {
+    public static final String ACTION_DAILY_REMINDER = "com.dhikr.app.DAILY_REMINDER";
+    public static final String ACTION_PERIODIC_REMINDER = "com.dhikr.app.PERIODIC_REMINDER";
+    public static final String REMINDER_CHANNEL_ID = "dhikr_daily_reminders_v2";
+    private static final int PERIODIC_REQUEST_CODE = 4400;
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        if (intent == null) return;
+        String action = intent.getAction();
+
+        if (Intent.ACTION_BOOT_COMPLETED.equals(action) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
+            rescheduleAll(context);
+            SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
+            boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
+            if (prefs.getBoolean("enabled", true) && overlayGranted) {
+                Intent svc = new Intent(context, FloatingDhikrService.class);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    context.startForegroundService(svc);
+                } else {
+                    context.startService(svc);
+                }
+            }
+            return;
+        }
+
+        if (ACTION_DAILY_REMINDER.equals(action)) {
+            String key = intent.getStringExtra("key");
+            String title = intent.getStringExtra("title");
+            String body = intent.getStringExtra("body");
+            int reqCode = intent.getIntExtra("reqCode", 4100);
+            String timeStr = intent.getStringExtra("time");
+
+            if (title != null && body != null) {
+                showNotification(context, 5000 + reqCode, title, body);
+            }
+
+            // Reschedule for tomorrow
+            if (key != null && timeStr != null) {
+                scheduleDailyReminder(context, key, title, body, timeStr, reqCode, true);
+            }
+            return;
+        }
+
+        if (ACTION_PERIODIC_REMINDER.equals(action)) {
+            SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
+            boolean enabled = prefs.getBoolean("enabled", true);
+            int intervalMin = Math.max(1, prefs.getInt("intervalMinutes", 60));
+
+            if (enabled && !isInQuietHours(prefs)) {
+                String dhikrText = pickRandomDhikr(prefs);
+                String title = getPeriodicTitle(prefs.getString("language", "ar"));
+                showNotification(context, 4900, title, dhikrText);
+
+                boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
+                if (overlayGranted) {
+                    Intent svc = new Intent(context, FloatingDhikrService.class);
+                    svc.setAction(FloatingDhikrService.ACTION_SHOW_NOW);
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        context.startForegroundService(svc);
+                    } else {
+                        context.startService(svc);
+                    }
+                }
+            }
+
+            if (enabled) {
+                schedulePeriodicAlarm(context, intervalMin);
+            }
+        }
+    }
+
+    public static void rescheduleAll(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
+        ensureChannel(context);
+
+        // Cancel existing alarms (up to 12 daily slots)
+        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+
+        for (int i = 0; i < 12; i++) {
+            Intent cancelIntent = new Intent(context, DhikrReminderReceiver.class);
+            cancelIntent.setAction(ACTION_DAILY_REMINDER);
+            PendingIntent pi = PendingIntent.getBroadcast(
+                context, 4100 + i, cancelIntent,
+                PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE
+            );
+            if (pi != null) {
+                am.cancel(pi);
+                pi.cancel();
+            }
+        }
+
+        String schedulesJson = prefs.getString("schedulesJson", "");
+        if (!schedulesJson.isEmpty()) {
+            try {
+                JSONArray arr = new JSONArray(schedulesJson);
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject obj = arr.getJSONObject(i);
+                    if (!obj.optBoolean("enabled", true)) continue;
+                    String key = obj.optString("key", "r" + i);
+                    String time = obj.optString("time", "06:00");
+                    String title = obj.optString("title", "ذكـر");
+                    String body = obj.optString("body", "حان وقت الذكر");
+                    scheduleDailyReminder(context, key, title, body, time, 4100 + i, false);
+                }
+            } catch (Exception ignored) {}
+        }
+
+        // Periodic renewing dhikr alarm
+        Intent pIntent = new Intent(context, DhikrReminderReceiver.class);
+        pIntent.setAction(ACTION_PERIODIC_REMINDER);
+        PendingIntent pPi = PendingIntent.getBroadcast(
+            context, PERIODIC_REQUEST_CODE, pIntent,
+            PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE
+        );
+        if (pPi != null) {
+            am.cancel(pPi);
+            pPi.cancel();
+        }
+
+        boolean enabled = prefs.getBoolean("enabled", true);
+        int intervalMin = prefs.getInt("intervalMinutes", 60);
+        if (enabled && intervalMin > 0) {
+            schedulePeriodicAlarm(context, intervalMin);
+        }
+    }
+
+    private static void scheduleDailyReminder(
+        Context context, String key, String title, String body, String timeStr, int reqCode, boolean forceTomorrow
+    ) {
+        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+
+        int hour = 6;
+        int min = 0;
+        try {
+            String[] parts = timeStr.split(":");
+            hour = Integer.parseInt(parts[0]);
+            min = Integer.parseInt(parts[1]);
+        } catch (Exception ignored) {}
+
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.HOUR_OF_DAY, hour);
+        cal.set(Calendar.MINUTE, min);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+
+        if (forceTomorrow || cal.getTimeInMillis() <= System.currentTimeMillis() + 2000L) {
+            cal.add(Calendar.DAY_OF_YEAR, 1);
+        }
+
+        Intent intent = new Intent(context, DhikrReminderReceiver.class);
+        intent.setAction(ACTION_DAILY_REMINDER);
+        intent.putExtra("key", key);
+        intent.putExtra("title", title);
+        intent.putExtra("body", body);
+        intent.putExtra("time", timeStr);
+        intent.putExtra("reqCode", reqCode);
+
+        PendingIntent pi = PendingIntent.getBroadcast(
+            context, reqCode, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        scheduleCompat(am, cal.getTimeInMillis(), pi);
+    }
+
+    private static void schedulePeriodicAlarm(Context context, int intervalMinutes) {
+        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+
+        long triggerAt = System.currentTimeMillis() + Math.max(1, intervalMinutes) * 60L * 1000L;
+        Intent intent = new Intent(context, DhikrReminderReceiver.class);
+        intent.setAction(ACTION_PERIODIC_REMINDER);
+        PendingIntent pi = PendingIntent.getBroadcast(
+            context, PERIODIC_REQUEST_CODE, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        scheduleCompat(am, triggerAt, pi);
+    }
+
+    private static void scheduleCompat(AlarmManager am, long triggerAtMillis, PendingIntent pi) {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (am.canScheduleExactAlarms()) {
+                    am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
+                } else {
+                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
+                }
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
+            } else {
+                am.setExact(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
+            }
+        } catch (SecurityException e) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
+            } else {
+                am.set(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
+            }
+        }
+    }
+
+    public static void ensureChannel(Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationManager nm = context.getSystemService(NotificationManager.class);
+            if (nm == null) return;
+            NotificationChannel ch = new NotificationChannel(
+                REMINDER_CHANNEL_ID,
+                "تذكير الأذكار والصلوات",
+                NotificationManager.IMPORTANCE_HIGH
+            );
+            ch.setDescription("تنبيهات أذكار الصباح والمساء والنوم وصلاة الضحى والورد اليومي والذكر المتجدد");
+            ch.enableVibration(true);
+            ch.setVibrationPattern(new long[] { 0, 220, 120, 220 });
+            nm.createNotificationChannel(ch);
+        }
+    }
+
+    public static void showNotification(Context context, int notifId, String title, String body) {
+        ensureChannel(context);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
+        }
+
+        Intent openIntent = new Intent(context, MainActivity.class);
+        openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent contentIntent = PendingIntent.getActivity(
+            context, notifId, openIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, REMINDER_CHANNEL_ID)
+            .setSmallIcon(R.mipmap.ic_launcher_round)
+            .setContentTitle(title)
+            .setContentText(body)
+            .setStyle(new NotificationCompat.BigTextStyle().bigText(body))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))
+            .setVibrate(new long[] { 0, 220, 120, 220 })
+            .setAutoCancel(true)
+            .setContentIntent(contentIntent);
+
+        NotificationManagerCompat.from(context).notify(notifId, builder.build());
+    }
+
+    private static boolean isInQuietHours(SharedPreferences prefs) {
+        if (!prefs.getBoolean("quietHoursEnabled", true)) return false;
+        int start = parseHHMM(prefs.getString("quietStart", "23:00"));
+        int end = parseHHMM(prefs.getString("quietEnd", "05:00"));
+        if (start == end) return false;
+        Calendar cal = Calendar.getInstance();
+        int now = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE);
+        return start < end ? (now >= start && now < end) : (now >= start || now < end);
+    }
+
+    private static int parseHHMM(String s) {
+        try {
+            String[] p = s.split(":");
+            return Integer.parseInt(p[0]) * 60 + Integer.parseInt(p[1]);
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private static String pickRandomDhikr(SharedPreferences prefs) {
+        String fallback = "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ";
+        try {
+            String json = prefs.getString("adhkarJson", "[]");
+            JSONArray arr = new JSONArray(json);
+            if (arr.length() > 0) {
+                JSONObject item = arr.getJSONObject(new Random().nextInt(arr.length()));
+                return item.optString("arabic_text", fallback);
+            }
+        } catch (Exception ignored) {}
+        return fallback;
+    }
+
+    private static String getPeriodicTitle(String lang) {
+        if ("fr".equals(lang)) return "Dhikr renouvelé";
+        if ("en".equals(lang)) return "Renewing Dhikr";
+        return "ذكر متجدد";
+    }
+}

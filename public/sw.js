@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dhikr-offline-v4';
+const CACHE_NAME = 'dhikr-offline-v5';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -33,11 +33,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for HTML / navigation so updates take effect immediately when online
+  // Network-first for HTML / navigation / version.json so updates take effect immediately when online
   const isNavigation =
     event.request.mode === 'navigate' ||
     url.pathname === '/' ||
-    url.pathname === '/index.html';
+    url.pathname === '/index.html' ||
+    url.pathname === '/version.json';
 
   if (isNavigation) {
     event.respondWith(

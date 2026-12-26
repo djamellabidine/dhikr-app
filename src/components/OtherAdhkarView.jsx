@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -24,6 +24,44 @@ import {
 import GoldenNumberBadge from './GoldenNumberBadge';
 import categories from '../data/other_categories.json';
 import rulesData from '../data/rules_etiquette.json';
+
+const PdfCanvasViewer = lazy(() => import('./PdfCanvasViewer'));
+
+const REMOTE_PDF_URL =
+  'https://cdn.jsdelivr.net/gh/djamellabidine/dhikr-app@main/public/jawami-al-dua.pdf';
+
+async function handleSaveOrSharePdf(e) {
+  if (e?.stopPropagation) e.stopPropagation();
+  const isCapacitor = typeof window !== 'undefined' && Boolean(window.Capacitor?.isNativePlatform?.());
+  try {
+    const res = await fetch('/jawami-al-dua.pdf');
+    if (res.ok) {
+      const blob = await res.blob();
+      const file = new File([blob], 'jawami-al-dua.pdf', { type: 'application/pdf' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: 'جوامع الدعاء',
+          files: [file],
+        });
+        return;
+      }
+      if (!isCapacitor) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'جوامع-الدعاء.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        return;
+      }
+    }
+  } catch {
+    // Fallback to remote CDN link in browser
+  }
+  window.open(REMOTE_PDF_URL, '_blank', 'noopener,noreferrer');
+}
 
 const ICON_MAP = {
   Sparkles,
@@ -83,10 +121,10 @@ export default function OtherAdhkarView({
           </h1>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <a
-              href="/jawami-al-dua.pdf"
-              download="جوامع-الدعاء.pdf"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold shadow-xs"
+            <button
+              type="button"
+              onClick={handleSaveOrSharePdf}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold shadow-xs cursor-pointer"
               style={{
                 backgroundColor: 'var(--accent-primary)',
                 color: '#FFFFFF',
@@ -94,9 +132,9 @@ export default function OtherAdhkarView({
             >
               <Download className="w-3.5 h-3.5" />
               <span className="hidden xs:inline sm:inline">{t.other.downloadPdfBtn}</span>
-            </a>
+            </button>
             <a
-              href="/jawami-al-dua.pdf"
+              href={REMOTE_PDF_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold"
@@ -120,11 +158,15 @@ export default function OtherAdhkarView({
             borderColor: 'var(--border-color)',
           }}
         >
-          <iframe
-            src="/jawami-al-dua.pdf#view=FitH&toolbar=1&navpanes=0"
-            title={t.other.jawamiDuaTitle}
-            className="w-full h-full border-0 block"
-          />
+          <Suspense
+            fallback={
+              <div className="w-full h-full flex items-center justify-center text-xs font-bold" style={{ color: 'var(--text-muted)' }}>
+                جاري تحميل العارض...
+              </div>
+            }
+          >
+            <PdfCanvasViewer url="/jawami-al-dua.pdf" fallbackUrl={REMOTE_PDF_URL} />
+          </Suspense>
         </div>
       </div>
     );
@@ -480,11 +522,10 @@ export default function OtherAdhkarView({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <a
-            href="/jawami-al-dua.pdf"
-            download="جوامع-الدعاء.pdf"
-            onClick={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold"
+          <button
+            type="button"
+            onClick={handleSaveOrSharePdf}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer"
             style={{
               backgroundColor: 'var(--accent-primary)',
               color: '#FFFFFF',
@@ -492,7 +533,7 @@ export default function OtherAdhkarView({
           >
             <Download className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">{t.other.downloadPdfBtn}</span>
-          </a>
+          </button>
           {isRtl ? (
             <ChevronLeft className="w-5 h-5 shrink-0" style={{ color: 'var(--accent-primary)' }} />
           ) : (

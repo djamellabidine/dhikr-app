@@ -1,5 +1,6 @@
 import periodicAdhkar from '../data/periodic_adhkar.json';
 import { getFiredRemindersToday, markReminderFiredToday } from './storage';
+import { triggerNativeNotificationNow } from './overlayBridge';
 
 function parseHHMM(timeStr) {
   const [h, m] = (timeStr || '00:00').split(':').map(Number);
@@ -16,7 +17,6 @@ export function isWithinQuietHours(now, quietEnabled, startStr, endStr) {
   if (startMinutes < endMinutes) {
     return currentMinutes >= startMinutes && currentMinutes < endMinutes;
   }
-  // Overnight window (e.g., 23:00 to 05:00)
   return currentMinutes >= startMinutes || currentMinutes < endMinutes;
 }
 
@@ -48,30 +48,82 @@ export async function requestNotificationPermission() {
 }
 
 export function dispatchLocalNotification(title, body) {
+  // Prefer native Android system notification when inside Capacitor Android
+  if (triggerNativeNotificationNow(title, body)) return;
+
   if (typeof window === 'undefined' || !('Notification' in window)) return;
   if (Notification.permission !== 'granted') return;
-  try {
-    new Notification(title, {
-      body,
-      icon: '/logo.jpg',
-      badge: '/logo.jpg',
-      tag: 'dhikr-reminder',
-    });
-  } catch {
-    // Some mobile browsers require ServiceWorkerRegistration.showNotification
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.ready
-        .then((reg) =>
-          reg.showNotification(title, {
-            body,
-            icon: '/logo.jpg',
-            badge: '/logo.jpg',
-            tag: 'dhikr-reminder',
-          })
-        )
-        .catch(() => {});
-    }
+
+  const options = {
+    body,
+    icon: '/logo.jpg',
+    badge: '/logo.jpg',
+    tag: `dhikr-reminder-${Date.now()}`,
+  };
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.ready
+      .then((reg) => {
+        if (reg?.showNotification) {
+          return reg.showNotification(title, options);
+        }
+        new Notification(title, options);
+      })
+      .catch(() => {
+        try {
+          new Notification(title, options);
+        } catch {
+          // Ignore unsupported environments
+        }
+      });
+    return;
   }
+
+  try {
+    new Notification(title, options);
+  } catch {
+    // Ignore on unsupported browsers
+  }
+}
+
+export function buildDailyReminderEntries(t) {
+  return [
+    {
+      key: 'morning',
+      title: t.sections.morning.title,
+      body: t.settingsModal.morningReminderBody,
+    },
+    {
+      key: 'duha10',
+      title: t.settingsModal.duha10Time,
+      body: t.settingsModal.duhaReminderBody,
+    },
+    {
+      key: 'duha11',
+      title: t.settingsModal.duha11Time,
+      body: t.settingsModal.duhaReminderBody,
+    },
+    {
+      key: 'dailyWird',
+      title: t.settingsModal.dailyWirdTime,
+      body: t.settingsModal.dailyWirdReminderBody,
+    },
+    {
+      key: 'evening',
+      title: t.sections.evening.title,
+      body: t.settingsModal.eveningReminderBody,
+    },
+    {
+      key: 'mulk',
+      title: t.sections.mulk.title,
+      body: t.settingsModal.mulkReminderBody,
+    },
+    {
+      key: 'sleep',
+      title: t.sections.sleep.title,
+      body: t.settingsModal.sleepReminderBody,
+    },
+  ];
 }
 
 export function checkDueDailyReminders(settings, t) {
@@ -92,12 +144,7 @@ export function checkDueDailyReminders(settings, t) {
   const currentHHMM = `${hh}:${mm}`;
   const fired = getFiredRemindersToday();
 
-  const entries = [
-    { key: 'morning', title: t.sections.morning.title },
-    { key: 'evening', title: t.sections.evening.title },
-    { key: 'sleep', title: t.sections.sleep.title },
-    { key: 'mulk', title: t.sections.mulk.title },
-  ];
+  const entries = buildDailyReminderEntries(t);
 
   for (const entry of entries) {
     const schedule = settings.dailySchedules?.[entry.key];
