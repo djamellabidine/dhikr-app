@@ -42,7 +42,8 @@ export function getTodayDateKey() {
 
 export const DEFAULT_SETTINGS = {
   language: 'ar',
-  themeMode: 'system', // 'light' | 'dark' | 'system'
+  themeMode: 'light', // 'light' | 'dark' | 'system'
+  themeDefaultAppliedV2: true,
   periodicCardTheme: 'classic', // 'classic' | 'emerald' | 'midnight' | 'ivory' | 'obsidian'
   quranRiwayah: 'warsh', // 'warsh' | 'hafs'
   floatingOverlayEnabled: true,
@@ -69,9 +70,12 @@ export function loadSettings() {
     const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
     if (!raw) return DEFAULT_SETTINGS;
     const parsed = JSON.parse(raw);
+    const shouldForceLightDefault = !parsed.themeDefaultAppliedV2;
     return {
       ...DEFAULT_SETTINGS,
       ...parsed,
+      themeMode: shouldForceLightDefault ? 'light' : (parsed.themeMode || 'light'),
+      themeDefaultAppliedV2: true,
       dailySchedules: {
         ...DEFAULT_SETTINGS.dailySchedules,
         ...(parsed.dailySchedules || {}),

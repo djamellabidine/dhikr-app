@@ -14,12 +14,8 @@
   --accent-gold-soft: rgba(197, 160, 89, 0.14);
   --border-color: rgba(14, 59, 51, 0.12);
   --ring-track: rgba(14, 59, 51, 0.12);
-  --jawami-ink-1: #111827;
-  --jawami-ink-2: #B91C1C;
-  --jawami-ink-3: #0F1F8A;
-  --jawami-ink-4: #0F682A;
   --jawami-accent: #8B0000;
-  --jawami-border: rgba(153, 27, 27, 0.65);
+  --jawami-border: rgba(153, 27, 27, 0.55);
   --jawami-badge-bg: #DCEFF4;
   --jawami-badge-text: #111827;
 }
@@ -29,7 +25,7 @@ html.dark {
   --bg-card: #13222A;
   --bg-evidence: #0F1B22;
   --bg-subtle: #1D313B;
-  --text-primary: #F1F5F9;
+  --text-primary: #FFFFFF;
   --text-secondary: #CBD5E1;
   --text-muted: #94A3B8;
   --accent-primary: #D4AF6A;
@@ -38,14 +34,10 @@ html.dark {
   --accent-gold-soft: rgba(212, 175, 106, 0.16);
   --border-color: rgba(212, 175, 106, 0.16);
   --ring-track: rgba(148, 163, 184, 0.2);
-  --jawami-ink-1: #F1F5F9;
-  --jawami-ink-2: #FCA5A5;
-  --jawami-ink-3: #93C5FD;
-  --jawami-ink-4: #86EFAC;
   --jawami-accent: #991B1B;
   --jawami-border: rgba(212, 175, 106, 0.35);
   --jawami-badge-bg: #1D313B;
-  --jawami-badge-text: #F1F5F9;
+  --jawami-badge-text: #FFFFFF;
 }
 
 * {

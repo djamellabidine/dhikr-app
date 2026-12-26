@@ -2,29 +2,13 @@ import React from 'react';
 import { Repeat, RotateCcw } from 'lucide-react';
 import CircularCounter from './CircularCounter';
 
-const JAWAMI_PALETTE = [
-  'var(--jawami-ink-1)',
-  'var(--jawami-ink-2)',
-  'var(--jawami-ink-3)',
-  'var(--jawami-ink-4)',
-];
-
-function isStopOrAyahMarker(token) {
-  return (
-    token === '۝' ||
-    token.startsWith('۝') ||
-    token === 'ۚ' ||
-    token === 'ۖ' ||
-    token === 'ۗ'
-  );
-}
-
 function renderColoredQuranText(text) {
   if (!text) return null;
   const lines = text.split('\n');
 
   return lines.map((line, lineIdx) => {
     const trimmed = line.trim();
+    if (!trimmed) return null;
     // Pre-verse headers like "سورة الإخلاص" or "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" or Ta'awwudh
     if (
       trimmed.startsWith('أَعُوذُ بِاللَّهِ') ||
@@ -37,12 +21,8 @@ function renderColoredQuranText(text) {
           key={`line-${lineIdx}`}
           className="text-center font-arabic-script font-bold mb-2"
           style={{
-            color: trimmed.startsWith('سورة ')
-              ? 'var(--jawami-ink-2)'
-              : trimmed.startsWith('بِسْمِ') || trimmed.startsWith('بِسۡمِ')
-              ? 'var(--jawami-ink-4)'
-              : 'var(--jawami-ink-3)',
-            fontSize: '0.82em',
+            color: 'var(--text-primary)',
+            fontSize: '0.84em',
           }}
         >
           {trimmed}
@@ -50,56 +30,13 @@ function renderColoredQuranText(text) {
       );
     }
 
-    const words = trimmed.split(' ');
-    // Color rhythmic 2-word/3-word phrase groups smoothly using theme-aware Jawami palette
-    const groups = [];
-    let current = [];
-    let colorIndex = 0;
-
-    for (let i = 0; i < words.length; i += 1) {
-      const w = words[i];
-      if (!w) continue;
-      if (isStopOrAyahMarker(w)) {
-        if (current.length > 0) {
-          groups.push({
-            text: current.join(' '),
-            color: JAWAMI_PALETTE[colorIndex % JAWAMI_PALETTE.length],
-          });
-          current = [];
-          colorIndex += 1;
-        }
-        groups.push({ text: w, color: 'var(--jawami-ink-3)', isSymbol: true });
-        continue;
-      }
-
-      current.push(w);
-      if (current.length >= 3) {
-        groups.push({
-          text: current.join(' '),
-          color: JAWAMI_PALETTE[colorIndex % JAWAMI_PALETTE.length],
-        });
-        current = [];
-        colorIndex += 1;
-      }
-    }
-    if (current.length > 0) {
-      groups.push({
-        text: current.join(' '),
-        color: JAWAMI_PALETTE[colorIndex % JAWAMI_PALETTE.length],
-      });
-    }
-
     return (
       <div
         key={`line-${lineIdx}`}
         className="text-center font-arabic-script font-bold leading-[2.1] break-words"
+        style={{ color: 'var(--text-primary)' }}
       >
-        {groups.map((grp, idx) => (
-          <React.Fragment key={`g-${lineIdx}-${idx}`}>
-            {idx > 0 ? ' ' : null}
-            <span style={{ color: grp.color }}>{grp.text}</span>
-          </React.Fragment>
-        ))}
+        {trimmed}
       </div>
     );
   });
