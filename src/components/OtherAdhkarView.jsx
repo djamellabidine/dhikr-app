@@ -57,8 +57,8 @@ export default function OtherAdhkarView({
 
   if (showJawamiPdf) {
     return (
-      <div className="max-w-3xl mx-auto px-3.5 sm:px-4 pb-12 pt-3 flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-2 flex-wrap">
+      <div className="w-full max-w-4xl mx-auto px-0 sm:px-4 pb-0 sm:pb-6 pt-2 flex flex-col gap-2.5 h-[calc(100dvh-4.25rem)]">
+        <div className="flex items-center justify-between gap-2 flex-wrap px-3 sm:px-0 shrink-0">
           <button
             type="button"
             onClick={() => setShowJawamiPdf(false)}
@@ -74,13 +74,13 @@ export default function OtherAdhkarView({
           </button>
 
           <h1
-            className="text-sm sm:text-lg font-bold text-center truncate"
+            className="text-sm sm:text-lg font-bold text-center truncate flex-1 min-w-0"
             style={{ color: 'var(--text-primary)' }}
           >
             {t.other.jawamiDuaTitle}
           </h1>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <a
               href="/jawami-al-dua.pdf"
               download="جوامع-الدعاء.pdf"
@@ -91,13 +91,13 @@ export default function OtherAdhkarView({
               }}
             >
               <Download className="w-3.5 h-3.5" />
-              <span>{t.other.downloadPdfBtn}</span>
+              <span className="hidden xs:inline sm:inline">{t.other.downloadPdfBtn}</span>
             </a>
             <a
               href="/jawami-al-dua.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold"
               style={{
                 backgroundColor: 'var(--bg-card)',
                 color: 'var(--accent-gold)',
@@ -112,16 +112,16 @@ export default function OtherAdhkarView({
         </div>
 
         <div
-          className="rounded-3xl overflow-hidden shadow-sm"
+          className="flex-1 w-full min-h-0 sm:rounded-3xl overflow-hidden shadow-sm border-t sm:border"
           style={{
             backgroundColor: 'var(--bg-card)',
-            border: '1px solid var(--border-color)',
+            borderColor: 'var(--border-color)',
           }}
         >
           <iframe
-            src="/jawami-al-dua.pdf"
+            src="/jawami-al-dua.pdf#view=FitH&toolbar=1&navpanes=0"
             title={t.other.jawamiDuaTitle}
-            className="w-full h-[75vh] min-h-[480px] border-0"
+            className="w-full h-full border-0 block"
           />
         </div>
       </div>
