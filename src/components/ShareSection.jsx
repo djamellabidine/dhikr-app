@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Share2, Copy, Check, ExternalLink, Smartphone, Globe } from 'lucide-react';
+import { Share2, Copy, Check, ExternalLink, Smartphone, Globe, Download } from 'lucide-react';
 
-const FALLBACK_PUBLIC_URL = 'https://dhikr-app.vercel.app';
+const FALLBACK_PUBLIC_URL = 'https://dhikr-app-ten.vercel.app';
+const ANDROID_APK_URL = 'https://github.com/djamellabidine/dhikr-app/releases/latest/download/dhikr-app.apk';
 
 function getPublicDownloadUrl() {
   if (typeof window !== 'undefined') {
@@ -142,6 +143,38 @@ export default function ShareSection({ t }) {
           </a>
         ))}
       </div>
+
+      {/* Android APK & iPhone Shortcut Download Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <a
+          href={ANDROID_APK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold text-white shadow-xs transition-opacity hover:opacity-90"
+          style={{ backgroundColor: 'var(--accent-primary)' }}
+        >
+          <Download className="w-4 h-4 shrink-0" />
+          <span>{t.shareSection.androidApkBtn}</span>
+        </a>
+
+        <a
+          href="/dhikr-ios.mobileconfig"
+          download="dhikr-ios.mobileconfig"
+          className="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold transition-opacity hover:opacity-90"
+          style={{
+            backgroundColor: 'var(--accent-gold-soft)',
+            color: 'var(--accent-gold)',
+            border: '1px solid var(--accent-gold)',
+          }}
+        >
+          <Smartphone className="w-4 h-4 shrink-0" />
+          <span>{t.shareSection.iosShortcutBtn}</span>
+        </a>
+      </div>
+
+      <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+        {t.shareSection.iosHint}
+      </p>
 
       {/* Copy Website Download Link */}
       <div

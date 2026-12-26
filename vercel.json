@@ -18,9 +18,22 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/dhikr-ios.mobileconfig",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-apple-aspen-config"
+        }
+      ]
     }
   ],
   "rewrites": [
+    {
+      "source": "/jawami-al-dua.pdf",
+      "destination": "https://cdn.jsdelivr.net/gh/djamellabidine/dhikr-app@main/public/jawami-al-dua.pdf"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
