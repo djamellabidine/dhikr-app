@@ -1,0 +1,87 @@
+[
+  {
+    "id": "fc-1",
+    "category": "other",
+    "sub_category": "food-clothing",
+    "count": 1,
+    "arabic_text": "بِسْمِ اللَّهِ.\n(وإذا نسي في أوله قال): بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ.",
+    "transliteration": "Bismillāh. (If forgotten at the start): Bismillāhi fī awwalihi wa ākhirih.",
+    "translations": {
+      "en": "Before eating or drinking: In the name of Allah. (If one forgets at the beginning): In the name of Allah at its beginning and its end.",
+      "fr": "Avant de manger ou de boire : Au nom d'Allah. (En cas d'oubli au début) : Au nom d'Allah à son début et à sa fin."
+    },
+    "evidence": {
+      "ar": "قبل الأكل والشراب (متفق عليه وأبو داود والترمذي).",
+      "en": "Before eating and drinking (Agreed upon; Abu Dawud & At-Tirmidhi).",
+      "fr": "Avant de manger et de boire (Al-Boukhari, Mouslim, Abou Dawoud et At-Tirmidhi)."
+    }
+  },
+  {
+    "id": "fc-2",
+    "category": "other",
+    "sub_category": "food-clothing",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَزِدْنَا خَيْرًا مِنْهُ.",
+    "transliteration": "Allāhumma bārik lanā fīmā razaqtanā wa zidnā khayran minh.",
+    "translations": {
+      "en": "O Allah, bless us in what You have provided for us and increase us in something better than it.",
+      "fr": "Ô Allah, bénis-nous ce que Tu nous as accordé et augmente-nous de quelque chose de meilleur."
+    },
+    "evidence": {
+      "ar": "عند الطعام (رواه أبو داود والترمذي).",
+      "en": "When served food (Narrated by Abu Dawud & At-Tirmidhi).",
+      "fr": "Lors du repas (Rapporté par Abou Dawoud et At-Tirmidhi)."
+    }
+  },
+  {
+    "id": "fc-3a",
+    "category": "other",
+    "sub_category": "food-clothing",
+    "count": 1,
+    "arabic_text": "الْحَمْدُ لِلَّهِ.",
+    "transliteration": "Al-ḥamdu lillāh.",
+    "translations": {
+      "en": "After eating or drinking: All praise is due to Allah.",
+      "fr": "Après avoir mangé ou bu : Louange à Allah."
+    },
+    "evidence": {
+      "ar": "عن أنس بن مالك رضي الله عنه قال: قال رسول الله ﷺ: «إن الله ليرضى عن العبد أن يأكل الأكلة فيحمده عليها، أو يشرب الشربة فيحمده عليها» (رواه مسلم).",
+      "en": "Narrated by Anas bin Malik: The Messenger of Allah ﷺ said: \"Allah is pleased with His servant who eats a meal and praises Him for it, or drinks a drink and praises Him for it.\" (Muslim).",
+      "fr": "D'après Anas ibn Malik : Le Messager d'Allah ﷺ a dit : « Allah est certes satisfait du serviteur qui mange une bouchée et Le loue pour cela, ou boit une gorgée et Le loue pour cela. » (Mouslim)."
+    }
+  },
+  {
+    "id": "fc-3b",
+    "category": "other",
+    "sub_category": "food-clothing",
+    "count": 1,
+    "arabic_text": "الْحَمْدُ لِلَّهِ الَّذِي كَفَانَا وَأَرْوَانَا، غَيْرَ مَكْفِيٍّ وَلَا مَكْفُورٍ.\nأو: الْحَمْدُ لِلَّهِ رَبِّنَا غَيْرَ مَكْفِيٍّ وَلَا مُوَدَّعٍ وَلَا مُسْتَغْنًى رَبَّنَا.\nأو: الْحَمْدُ لِلَّهِ كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ، غَيْرَ مَكْفِيٍّ وَلَا مُوَدَّعٍ وَلَا مُسْتَغْنًى عَنْهُ رَبَّنَا.",
+    "transliteration": "Al-ḥamdu lillāhilladhī kafānā wa arwānā, ghayra makfiyyin wa lā makfūr. / Al-ḥamdu lillāhi rabbinā ghayra makfiyyin wa lā muwaddaʿin wa lā mustaghnan rabbanā. / Al-ḥamdu lillāhi kathīran ṭayyiban mubārakan fīh, ghayra makfiyyin wa lā muwaddaʿin wa lā mustaghnan ʿanhu rabbanā.",
+    "translations": {
+      "en": "After finishing food: All praise is for Allah who has sufficed us and quenched our thirst, neither unrequited nor denied. / All praise is for Allah our Lord, neither unrequited, nor forsaken, nor dispensed with, our Lord. / All praise is for Allah, abundant, pure, and blessed praise, neither unrequited, nor forsaken, nor dispensed with, our Lord.",
+      "fr": "Après le repas : Louange à Allah qui nous a suffis et désaltérés, sans jamais être nié ni renié. / Louange à Allah notre Seigneur, dont on ne peut ni se passer ni se détourner, ô notre Seigneur. / Louange abondante, pure et bénie à Allah, dont on ne peut ni se passer ni se détourner, ô notre Seigneur."
+    },
+    "evidence": {
+      "ar": "عن أبي أمامة رضي الله عنه: «أن النبي ﷺ كان إذا فرغ من طعامه - وقال مرة: إذا رفع مائدته - قال: الحمد لله الذي كفانا وأروانا، غير مكفي ولا مكفور، وقال مرة: الحمد لله ربنا، غير مكفي ولا مودع ولا مستغنى ربنا» (رواه البخاري).",
+      "en": "Narrated by Abu Umamah: When the Prophet ﷺ finished his food (or when his table was cleared), he would say these words of praise (Narrated by Al-Bukhari).",
+      "fr": "D'après Abou Oumama : Lorsque le Prophète ﷺ terminait son repas (ou qu'on levait sa table), il prononçait ces paroles de louange (Rapporté par Al-Boukhari)."
+    }
+  },
+  {
+    "id": "fc-4",
+    "category": "other",
+    "sub_category": "food-clothing",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ لَكَ الْحَمْدُ، أَنْتَ كَسَوْتَنِيهِ، أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا صُنِعَ لَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا صُنِعَ لَهُ.",
+    "transliteration": "Allāhumma lakal-ḥamd, anta kasawtanīh, asʾaluka min khayrihi wa khayri mā ṣuniʿa lah, wa aʿūdhu bika min sharrihi wa sharri mā ṣuniʿa lah.",
+    "translations": {
+      "en": "Wearing a new garment: O Allah, to You belongs all praise; You have clothed me with it. I ask You for its goodness and the goodness of what it was made for, and I seek refuge in You from its evil and the evil of what it was made for.",
+      "fr": "En mettant un vêtement neuf : Ô Allah, à Toi la louange ; Tu m'en as vêtu. Je Te demande son bien et le bien pour lequel il a été confectionné, et je cherche refuge auprès de Toi contre son mal et le mal pour lequel il a été confectionné."
+    },
+    "evidence": {
+      "ar": "الثوب الجديد (رواه أبو داود وحسّنه الترمذي).",
+      "en": "When wearing a new garment (Abu Dawud; graded Hasan by At-Tirmidhi).",
+      "fr": "Pour un vêtement neuf (Abou Dawoud ; jugé hassan par At-Tirmidhi)."
+    }
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "tm-2",
+    "category": "other",
+    "sub_category": "travel-market",
+    "count": 1,
+    "arabic_text": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu, yuḥyī wa yumītu wa huwa Ḥayyun lā yamūt, biyadihil-khayru, wa huwa ʿalā kulli shayʾin qadīr.",
+    "translations": {
+      "en": "Entering the market: None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise. He gives life and causes death, and He is Ever-Living and does not die. In His hand is all good, and He is over all things omnipotent.",
+      "fr": "En entrant au marché : Il n'y a de divinité qu'Allah Seul sans associé ; à Lui la royauté et la louange. Il donne la vie et donne la mort, Il est le Vivant qui ne meurt point. Le bien est dans Sa main et Il est Omnipotent sur toute chose."
+    },
+    "evidence": {
+      "ar": "دخول السوق (رواه الترمذي وابن ماجه، وصحّحه بعض المحدثين).",
+      "en": "Entering the market (At-Tirmidhi & Ibn Majah; authenticated by some scholars).",
+      "fr": "En entrant au marché (At-Tirmidhi et Ibn Majah ; authentifié par certains savants)."
+    }
+  },
+  {
+    "id": "tm-3",
+    "category": "other",
+    "sub_category": "travel-market",
+    "count": 1,
+    "arabic_text": "بِسْمِ اللَّهِ، بِسْمِ اللَّهِ، بِسْمِ اللَّهِ، الْحَمْدُ لِلَّهِ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ﴾.",
+    "transliteration": "Bismillāh (3x), Al-ḥamdu lillāh, Subḥānalladhī sakhkhara lanā hādhā wa mā kunnā lahu muqrinīn, wa innā ilā rabbinā lamunqalibūn.",
+    "translations": {
+      "en": "Riding / boarding a vehicle: In the name of Allah (3 times), then: All praise is for Allah. Exalted is He who has subjected this to us, and we could not have [otherwise] subdued it. And indeed we, to our Lord, will surely return.",
+      "fr": "En montant sur une monture / véhicule : Au nom d'Allah (3 fois), puis : Louange à Allah. Gloire à Celui qui a mis ceci à notre service alors que nous n'étions pas capables de le dominer. Et c'est vers notre Seigneur que nous retournerons."
+    },
+    "evidence": {
+      "ar": "ركوب الدابة / الوسيلة (رواه أبو داود والترمذي).",
+      "en": "Mounting a ride or vehicle (Abu Dawud & At-Tirmidhi).",
+      "fr": "En montant sur une monture ou un véhicule (Abou Dawoud et At-Tirmidhi)."
+    }
+  },
+  {
+    "id": "tm-4",
+    "category": "other",
+    "sub_category": "travel-market",
+    "count": 1,
+    "arabic_text": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ﴾، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَٰذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَٰذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ.\n(وإذا رجع قالهن وزاد): آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ.",
+    "transliteration": "Allāhu akbar (3x), Subḥānalladhī sakhkhara lanā hādhā wa mā kunnā lahu muqrinīn, wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nasʾaluka fī safarinā hādhal-birra wat-taqwā, wa minal-ʿamali mā tarḍā, Allāhumma hawwin ʿalaynā safaranā hādhā waṭwi ʿannā buʿdah, Allāhumma antaṣ-ṣāḥibu fis-safar, wal-khalīfatu fil-ahl, Allāhumma innī aʿūdhu bika min waʿthāʾis-safar, wa kaʾābatil-manẓar, wa sūʾil-munqalabi fil-māli wal-ahl. (Upon return add): Āyibūna, tāʾibūna, ʿābidūna, lirabbinā ḥāmidūn.",
+    "translations": {
+      "en": "Travel supplication: Allah is the Greatest (3 times). Exalted is He who has subjected this to us, and we could not have subdued it, and indeed to our Lord we will return. O Allah, we ask You in this journey of ours for righteousness, piety, and deeds pleasing to You. O Allah, ease this journey for us and shorten its distance for us. O Allah, You are the Companion on the journey and the Guardian over the family. O Allah, I seek refuge in You from the hardships of travel, gloomy sights, and an evil return in wealth and family. (Upon returning add): Returning, repenting, worshipping, and praising our Lord.",
+      "fr": "Invocation du voyage : Allah est le Plus Grand (3 fois). Gloire à Celui qui a mis ceci à notre service... Ô Allah, nous Te demandons dans ce voyage la piété, la crainte révérencielle et les œuvres qui Te plaisent. Ô Allah, facilite-nous ce voyage et raccourcis-nous sa distance. Ô Allah, Tu es le Compagnon dans le voyage et le Protecteur de la famille. Je cherche refuge auprès de Toi contre les difficultés du voyage, la tristesse du spectacle et le mauvais retour dans les biens et la famille. (Au retour, ajouter) : De retour, repentants, adorateurs et louant notre Seigneur."
+    },
+    "evidence": {
+      "ar": "دعاء السفر والرجوع منه (رواه مسلم).",
+      "en": "Supplication for travel and returning from it (Narrated by Muslim).",
+      "fr": "Invocation du voyage et du retour (Rapporté par Mouslim)."
+    }
+  },
+  {
+    "id": "tm-5",
+    "category": "other",
+    "sub_category": "travel-market",
+    "count": 1,
+    "arabic_text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
+    "transliteration": "Aʿūdhu bikalimātillāhit-tāmmāti min sharri mā khalaq.",
+    "translations": {
+      "en": "Stopping at a place: I seek refuge in the perfect words of Allah from the evil of what He has created.",
+      "fr": "Lors d'une halte : Je cherche refuge dans les paroles parfaites d'Allah contre le mal de ce qu'Il a créé."
+    },
+    "evidence": {
+      "ar": "نزول منزل: «لم يضره شيء حتى يرتحل من منزله ذلك» (رواه مسلم).",
+      "en": "Stopping at a lodging: \"Nothing will harm him until he departs from that place.\" (Muslim).",
+      "fr": "Lors d'une halte : « Rien ne lui nuira jusqu'à ce qu'il quitte cet endroit. » (Mouslim)."
+    }
+  }
+]

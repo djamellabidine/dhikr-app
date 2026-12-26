@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ssi-1",
+    "category": "other",
+    "sub_category": "sneeze-salam-illness",
+    "count": 1,
+    "arabic_text": "الْحَمْدُ لِلَّهِ.\n(يرد السامع): يَرْحَمُكَ اللَّهُ.\n(فيرد العاطس): يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ.",
+    "transliteration": "Al-ḥamdu lillāh. (Listener): Yarḥamukallāh. (Sneezer): Yahdīkumullāhu wa yuṣliḥu bālakum.",
+    "translations": { "en": "When sneezing: 'Alhamdulillah' (All praise is for Allah). Listener says: 'Yarhamukallah' (May Allah have mercy on you). Sneezer replies: 'Yahdikumullahu wa yuslihu balakum' (May Allah guide you and rectify your affairs).", "fr": "Lors de l'éternuement : « Alhamdoulillah » (Louange à Allah). Celui qui entend dit : « Yarhamoukallah » (Qu'Allah te fasse miséricorde). Celui qui a éternué répond : « Yahdikoumoullahou wa youslihou balakoum » (Qu'Allah vous guide et améliore votre état)." },
+    "evidence": { "ar": "آداب العطسة وتشميت العاطس (رواه البخاري).", "en": "Etiquette of sneezing (Narrated by Al-Bukhari).", "fr": "Bienséance de l'éternuement (Rapporté par Al-Boukhari)." }
+  },
+  {
+    "id": "ssi-2",
+    "category": "other",
+    "sub_category": "sneeze-salam-illness",
+    "count": 1,
+    "arabic_text": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.",
+    "transliteration": "As-salāmu ʿalaykum wa raḥmatullāhi wa barakātuh.",
+    "translations": { "en": "Spreading Salam: Peace be upon you, and the mercy of Allah and His blessings.", "fr": "Propager le Salam : Que la paix soit sur vous, ainsi que la miséricorde d'Allah et Ses bénédictions." },
+    "evidence": { "ar": "إفشاء السلام من الأعمال المحبوبة والأذكار اليومية (متفق عليه ومسلم).", "en": "Spreading peace (Salam) is among the most beloved daily remembrances and deeds (Agreed upon).", "fr": "Répandre le Salam fait partie des œuvres les plus aimées et des évocations quotidiennes (Al-Boukhari et Mouslim)." }
+  },
+  {
+    "id": "ssi-3",
+    "category": "other",
+    "sub_category": "sneeze-salam-illness",
+    "count": 3,
+    "arabic_text": "بِسْمِ اللَّهِ.",
+    "transliteration": "Bismillāh.",
+    "translations": { "en": "Place hand on the site of pain and say (3 times): In the name of Allah.", "fr": "Poser la main sur l'endroit douloureux et dire (3 fois) : Au nom d'Allah." },
+    "evidence": { "ar": "يضع يده على موضع الألم ويقول بسم الله ثلاثاً ثم يعقبها بالاستعاذة سبعاً (رواه مسلم).", "en": "Place hand on the painful area, say Bismillah 3 times, then follow with the supplication 7 times (Muslim).", "fr": "Poser la main sur la douleur, dire Bismillah 3 fois, puis l'invocation suivante 7 fois (Mouslim)." }
+  },
+  {
+    "id": "ssi-4",
+    "category": "other",
+    "sub_category": "sneeze-salam-illness",
+    "count": 7,
+    "arabic_text": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ.",
+    "transliteration": "Aʿūdhu billāhi wa qudratihi min sharri mā ajidu wa uḥādhir.",
+    "translations": { "en": "Say (7 times) with hand on pain: I seek refuge in Allah and His power from the evil of what I find and fear.", "fr": "Dire (7 fois) avec la main sur la douleur : Je cherche refuge auprès d'Allah et de Sa puissance contre le mal de ce que je ressens et de ce que je redoute." },
+    "evidence": { "ar": "رواه مسلم عن عثمان بن أبي العاص رضي الله عنه.", "en": "Narrated by Muslim from Uthman bin Abi al-As.", "fr": "Rapporté par Mouslim d'après Othman ibn Abi al-As." }
+  },
+  {
+    "id": "ssi-5",
+    "category": "other",
+    "sub_category": "sneeze-salam-illness",
+    "count": 1,
+    "arabic_text": "بِسْمِ اللَّهِ، تُرْبَةُ أَرْضِنَا، بِرِيقَةِ بَعْضِنَا، يُشْفَى سَقِيمُنَا بِإِذْنِ رَبِّنَا.",
+    "transliteration": "Bismillāh, turbatu arḍinā, birīqati baʿḍinā, yushfā saqīmunā bi-idhni rabbinā.",
+    "translations": { "en": "Ruqyah for illness: In the name of Allah, the earth of our land with the saliva of one of us; our sick one is healed by the permission of our Lord.", "fr": "Invocation pour la guérison : Au nom d'Allah, la terre de notre sol avec la salive de l'un d'entre nous ; notre malade est guéri par la permission de notre Seigneur." },
+    "evidence": { "ar": "متفق عليه عن عائشة رضي الله عنها.", "en": "Agreed upon from Aishah (may Allah be pleased with her).", "fr": "Al-Boukhari et Mouslim d'après Aïcha (qu'Allah l'agrée)." }
+  }
+]

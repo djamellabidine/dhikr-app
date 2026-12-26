@@ -1,0 +1,309 @@
+[
+  {
+    "id": "evening-1",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 1,
+    "arabic_text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",
+    "transliteration": "Aʿūdhu billāhi minash-shayṭānir-rajīm. Allāhu lā ilāha illā huwal-Ḥayyul-Qayyūm, lā taʾkhudhuhu sinatun wa lā nawm, lahu mā fis-samāwāti wa mā fil-arḍ, man dhalladhī yashfaʿu ʿindahu illā bi-idhnih, yaʿlamu mā bayna aydīhim wa mā khalfahum, wa lā yuḥīṭūna bishayʾin min ʿilmihi illā bimā shāʾ, wasiʿa kursiyyuhus-samāwāti wal-arḍ, wa lā yaʾūduhu ḥifẓuhumā, wa huwal-ʿAliyyul-ʿAẓīm.",
+    "translations": {
+      "en": "I seek refuge in Allah from the accursed Satan.\nAllah – there is no deity except Him, the Ever-Living, the Sustainer of [all] existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.",
+      "fr": "Je cherche refuge auprès d'Allah contre Satan le lapidé.\nAllah ! Point de divinité à part Lui, le Vivant, Celui qui subsiste par Lui-même. Ni somnolence ni sommeil ne Le saisissent. À Lui appartient tout ce qui est dans les cieux et sur la terre. Qui peut intercéder auprès de Lui sans Sa permission ? Il connaît leur passé et leur futur. Et, de Sa science, ils n'embrassent que ce qu'Il veut. Son Trône déborde les cieux et la terre, dont la garde ne Lui coûte aucune peine. Et Il est le Très Haut, le Très Grand."
+    },
+    "evidence": {
+      "ar": "من قالها حين يصبح أجير من الجن حتى يمسي، ومن قالها حين يمسي أجير من الجن حتى يصبح (رواه الحاكم وصححه الألباني).",
+      "en": "Whoever says it in the morning is protected from the jinn until evening, and whoever says it in the evening is protected from them until morning. (Narrated by Al-Hakim, authenticated by Al-Albani).",
+      "fr": "Quiconque le récite le matin est protégé des djinns jusqu'au soir, et quiconque le récite le soir est protégé jusqu'au matin. (Rapporté par Al-Hakim, authentifié par Al-Albani)."
+    }
+  },
+  {
+    "id": "evening-2a",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 3,
+    "arabic_text": "سورة الإخلاص\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾",
+    "transliteration": "Bismillāhir-Raḥmānir-Raḥīm. Qul huwallāhu aḥad, Allāhuṣ-ṣamad, lam yalid wa lam yūlad, wa lam yakun lahu kufuwan aḥad.",
+    "translations": {
+      "en": "Surah Al-Ikhlas — In the name of Allah, the Entirely Merciful, the Especially Merciful. Say, \"He is Allah, [who is] One, Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.\"",
+      "fr": "Sourate Al-Ikhlas — Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. Dis : « Il est Allah, Unique. Allah, Le Seul à être imploré pour ce que nous désirons. Il n'a jamais engendré, n'a pas été engendré non plus. Et nul n'est égal à Lui. »"
+    },
+    "evidence": {
+      "ar": "«اقرأ: قل هو الله أحد والمعوذتين حين تمسي وحين تصبح ثلاث مرات تكفيك من كل شيء» (رواه أبو داود والترمذي).",
+      "en": "\"Recite: Qul huwallahu ahad and the two Mu'awwidhatain when you enter the evening and when you enter the morning three times; they will suffice you against everything.\" (Abu Dawud & At-Tirmidhi).",
+      "fr": "« Récite Sourate Al-Ikhlas et les deux protectrices le soir et le matin trois fois : elles te suffiront contre toute chose. » (Abou Dawoud et At-Tirmidhi)."
+    }
+  },
+  {
+    "id": "evening-2b",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 3,
+    "arabic_text": "سورة الفلق\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾",
+    "transliteration": "Bismillāhir-Raḥmānir-Raḥīm. Qul aʿūdhu birabbil-falaq, min sharri mā khalaq, wa min sharri ghāsiqin idhā waqab, wa min sharrin-naffāthāti fil-ʿuqad, wa min sharri ḥāsidin idhā ḥasad.",
+    "translations": {
+      "en": "Surah Al-Falaq — In the name of Allah, the Entirely Merciful, the Especially Merciful. Say, \"I seek refuge in the Lord of daybreak from the evil of that which He created, and from the evil of darkness when it settles, and from the evil of the blowers in knots, and from the evil of an envier when he envies.\"",
+      "fr": "Sourate Al-Falaq — Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. Dis : « Je cherche protection auprès du Seigneur de l'aube naissante, contre le mal des êtres qu'Il a créés, contre le mal de l'obscurité quand elle s'approfondit, contre le mal de celles qui soufflent sur les nœuds, et contre le mal de l'envieux quand il envie. »"
+    },
+    "evidence": {
+      "ar": "«اقرأ: قل هو الله أحد والمعوذتين حين تمسي وحين تصبح ثلاث مرات تكفيك من كل شيء» (رواه أبو داود والترمذي).",
+      "en": "\"Recite: Qul huwallahu ahad and the two Mu'awwidhatain when you enter the evening and when you enter the morning three times; they will suffice you against everything.\" (Abu Dawud & At-Tirmidhi).",
+      "fr": "« Récite Sourate Al-Ikhlas et les deux protectrices le soir et le matin trois fois : elles te suffiront contre toute chose. » (Abou Dawoud et At-Tirmidhi)."
+    }
+  },
+  {
+    "id": "evening-2c",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 3,
+    "arabic_text": "سورة الناس\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ﴾",
+    "transliteration": "Bismillāhir-Raḥmānir-Raḥīm. Qul aʿūdhu birabbin-nās, malikin-nās, ilāhin-nās, min sharril-waswāsil-khannās, alladhī yuwaswisu fī ṣudūrin-nās, minal-jinnati wan-nās.",
+    "translations": {
+      "en": "Surah An-Nas — In the name of Allah, the Entirely Merciful, the Especially Merciful. Say, \"I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer – who whispers [evil] into the breasts of mankind – from among the jinn and mankind.\"",
+      "fr": "Sourate An-Nas — Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. Dis : « Je cherche protection auprès du Seigneur des hommes, le Souverain des hommes, Dieu des hommes, contre le mal du mauvais conseiller, furtif, qui souffle le mal dans les poitrines des hommes, qu'il soit parmi les djinns, ou parmi les hommes. »"
+    },
+    "evidence": {
+      "ar": "«اقرأ: قل هو الله أحد والمعوذتين حين تمسي وحين تصبح ثلاث مرات تكفيك من كل شيء» (رواه أبو داود والترمذي).",
+      "en": "\"Recite: Qul huwallahu ahad and the two Mu'awwidhatain when you enter the evening and when you enter the morning three times; they will suffice you against everything.\" (Abu Dawud & At-Tirmidhi).",
+      "fr": "« Récite Sourate Al-Ikhlas et les deux protectrices le soir et le matin trois fois : elles te suffiront contre toute chose. » (Abou Dawoud et At-Tirmidhi)."
+    }
+  },
+  {
+    "id": "evening-3",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 1,
+    "arabic_text": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+    "transliteration": "Amsaynā wa amsal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa ʿalā kulli shayʾin qadīr, rabbi asʾaluka khayra mā fī hādhihil-laylati wa khayra mā baʿdahā, wa aʿūdhu bika min sharri mā fī hādhihil-laylati wa sharri mā baʿdahā, rabbi aʿūdhu bika minal-kasali wa sūʾil-kibar, rabbi aʿūdhu bika min ʿadhābin fin-nāri wa ʿadhābin fil-qabr.",
+    "translations": {
+      "en": "We have reached the evening and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah, alone, without partner; to Him belongs all sovereignty and praise, and He is over all things omnipotent. My Lord, I ask You for the good of this night and the good of what follows it, and I seek refuge in You from the evil of this night and the evil of what follows it. My Lord, I seek refuge in You from laziness and senility. My Lord, I seek refuge in You from torment in the Fire and torment in the grave.",
+      "fr": "Nous sommes au soir et la royauté appartient à Allah, et louange à Allah. Il n'y a de divinité qu'Allah Seul sans associé ; à Lui la royauté et à Lui la louange, et Il est Omnipotent sur toute chose. Seigneur, je Te demande le bien de cette nuit et le bien de ce qui vient après elle, et je cherche refuge auprès de Toi contre le mal de cette nuit et le mal de ce qui vient après elle. Seigneur, je cherche refuge auprès de Toi contre la paresse et les maux de la vieillesse, et contre le châtiment du Feu et de la tombe."
+    },
+    "evidence": {
+      "ar": "رواه مسلم عن عبد الله بن مسعود رضي الله عنه.",
+      "en": "Narrated by Muslim from Abdullah bin Mas'ud (may Allah be pleased with him).",
+      "fr": "Rapporté par Mouslim d'après Abdullah ibn Mas'oud (qu'Allah l'agrée)."
+    }
+  },
+  {
+    "id": "evening-4",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.",
+    "transliteration": "Allāhumma bika amsaynā, wa bika aṣbaḥnā, wa bika naḥyā, wa bika namūtu, wa ilaykal-maṣīr.",
+    "translations": {
+      "en": "O Allah, by You we enter the evening, by You we enter the morning, by You we live, by You we die, and to You is the final return.",
+      "fr": "Ô Allah, c'est par Toi que nous sommes au soir, par Toi que nous sommes au matin, par Toi que nous vivons, par Toi que nous mourons, et c'est vers Toi que se fera le retour."
+    },
+    "evidence": {
+      "ar": "كان ﷺ يعلمه أصحابه إذا أمسى (رواه أبو داود والترمذي وابن ماجه).",
+      "en": "The Prophet ﷺ used to teach it to his companions when entering the evening. (Abu Dawud, At-Tirmidhi & Ibn Majah).",
+      "fr": "Le Prophète ﷺ l'enseignait à ses compagnons lorsqu'ils entraient dans le soir. (Abou Dawoud, At-Tirmidhi et Ibn Majah)."
+    }
+  },
+  {
+    "id": "evening-5",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
+    "transliteration": "Allāhumma anta rabbī lā ilāha illā ant, khalaqtanī wa anā ʿabduk, wa anā ʿalā ʿahdika wa waʿdika mastaṭaʿt, aʿūdhu bika min sharri mā ṣanaʿt, abūʾu laka biniʿmatika ʿalayya, wa abūʾu bidhanbī, faghfir lī fa-innahu lā yaghfirudh-dhunūba illā ant.",
+    "translations": {
+      "en": "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant, and I abide to Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me and I acknowledge my sin, so forgive me, for verily none can forgive sins except You.",
+      "fr": "Ô Allah, Tu es mon Seigneur, il n'y a de divinité que Toi. Tu m'as créé et je suis Ton serviteur, et je respecte Ton pacte et Ta promesse autant que je le peux. Je cherche refuge auprès de Toi contre le mal que j'ai commis. Je reconnais Tes bienfaits envers moi et je reconnais mes péchés ; pardonne-moi donc, car nul autre que Toi ne pardonne les péchés."
+    },
+    "evidence": {
+      "ar": "قال ﷺ: «من قالها حين يمسي فمات من ليلته دخل الجنة» (رواه البخاري).",
+      "en": "He ﷺ said: \"Whoever says it in the evening and dies that night will enter Paradise.\" (Al-Bukhari).",
+      "fr": "Il ﷺ a dit : « Quiconque la prononce le soir et meurt cette nuit-là entrera au Paradis. » (Al-Boukhari)."
+    }
+  },
+  {
+    "id": "evening-6",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 3,
+    "arabic_text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
+    "transliteration": "Aʿūdhu bikalimātillāhit-tāmmāti min sharri mā khalaq.",
+    "translations": {
+      "en": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+      "fr": "Je cherche refuge dans les paroles parfaites d'Allah contre le mal de ce qu'Il a créé."
+    },
+    "evidence": {
+      "ar": "قال ﷺ: «من قال حين تغيب الشمس: أعوذ بكلمات الله التامات من شر ما خلق، لم يضره شيء في ليلته»، وقال ﷺ: «من قال حين يمسي ثلاث مرات: أعوذ بكلمات الله التامات من شر ما خلق، لم يضره لدغة حية تلك الليلة» (رواه مسلم والترمذي والطبراني).",
+      "en": "He ﷺ said: \"Whoever says when the sun sets: 'A'udhu bikalimatillahit-tammati min sharri ma khalaq', nothing will harm him that night.\" And: \"Whoever says it three times in the evening will not be harmed by a snakebite that night.\" (Muslim, At-Tirmidhi & At-Tabarani).",
+      "fr": "Il ﷺ a dit : « Quiconque dit au coucher du soleil : 'A'oudhou bikalimatillahit-tammati min charri ma khalaq', rien ne lui nuira cette nuit. » Et : « Quiconque le dit trois fois le soir ne sera pas atteint par la piqûre d'un serpent cette nuit-là. » (Mouslim, At-Tirmidhi et At-Tabarani)."
+    }
+  },
+  {
+    "id": "evening-7",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ، أَوْ بِأَحَدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
+    "transliteration": "Allāhumma mā amsā bī min niʿmatin aw bi-aḥadin min khalqik, faminka waḥdaka lā sharīka lak, falakal-ḥamdu wa lakash-shukr.",
+    "translations": {
+      "en": "O Allah, whatever blessing has reached me this evening or any of Your creation is from You alone, without partner; so to You belongs all praise and to You belongs all thanks.",
+      "fr": "Ô Allah, tout bienfait qui m'est parvenu ce soir, à moi ou à l'une de Tes créatures, provient de Toi Seul, sans associé. À Toi donc la louange et à Toi la reconnaissance."
+    },
+    "evidence": {
+      "ar": "قال ﷺ: «من قال مثل ذلك حين يمسي فقد أدى شكر ليلته» (رواه أبو داود).",
+      "en": "He ﷺ said: \"Whoever says the like of this in the evening has fulfilled his gratitude for his night.\" (Abu Dawud).",
+      "fr": "Il ﷺ a dit : « Quiconque dit cela le soir s'est acquitté de la gratitude de sa nuit. » (Abou Dawoud)."
+    }
+  },
+  {
+    "id": "evening-8",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَشَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.",
+    "transliteration": "Allāhumma ʿālimal-ghaybi wash-shahādah, fāṭiras-samāwāti wal-arḍ, rabba kulli shayʾin wa malīkah, ashhadu an lā ilāha illā ant, aʿūdhu bika min sharri nafsī wa sharrish-shayṭāni wa shirkih, wa an aqtarifa ʿalā nafsī sūʾan aw ajurrahu ilā muslim.",
+    "translations": {
+      "en": "O Allah, Knower of the unseen and the seen, Creator of the heavens and the earth, Lord and Sovereign of all things, I bear witness that none has the right to be worshipped except You. I seek refuge in You from the evil of my own soul and the evil of Satan and his polytheism, and from bringing evil upon myself or dragging it upon a Muslim.",
+      "fr": "Ô Allah, Connaisseur de l'invisible et du visible, Créateur des cieux et de la terre, Seigneur et Souverain de toute chose, j'atteste qu'il n'y a de divinité que Toi. Je cherche refuge auprès de Toi contre le mal de mon âme et contre le mal du diable et son associationnisme, et contre le fait de me faire du mal à moi-même ou d'en attirer sur un musulman."
+    },
+    "evidence": {
+      "ar": "قال ﷺ لأبي بكر رضي الله عنه: «قله إذا أصبحت، وإذا أمسيت، وإذا أخذت مضجعك» (رواه أبو داود والترمذي).",
+      "en": "The Prophet ﷺ said to Abu Bakr (may Allah be pleased with him): \"Say it when you enter the morning, when you enter the evening, and when you go to your bed.\" (Abu Dawud & At-Tirmidhi).",
+      "fr": "Le Prophète ﷺ dit à Abou Bakr (qu'Allah l'agrée) : « Dis-le le matin, le soir, et lorsque tu te couches. » (Abou Dawoud et At-Tirmidhi)."
+    }
+  },
+  {
+    "id": "evening-9",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 3,
+    "arabic_text": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",
+    "transliteration": "Bismillāhilladhī lā yaḍurru maʿasmihi shayʾun fil-arḍi wa lā fis-samāʾi wa huwas-Samīʿul-ʿAlīm.",
+    "translations": {
+      "en": "In the name of Allah, with whose name nothing on earth or in heaven can cause harm, and He is the All-Hearing, the All-Knowing.",
+      "fr": "Au nom d'Allah, avec le nom duquel rien sur terre ni dans le ciel ne peut nuire, et Il est l'Audient, l'Omniscient."
+    },
+    "evidence": {
+      "ar": "قال ﷺ: «من قال حين يمسي ثلاث مرات لم يصبه فجأة بلاء حتى يصبح» (رواه أبو داود والترمذي).",
+      "en": "He ﷺ said: \"Whoever says it three times in the evening will not be afflicted by a sudden calamity until morning.\" (Abu Dawud & At-Tirmidhi).",
+      "fr": "Il ﷺ a dit : « Quiconque le dit trois fois le soir ne sera frappé par aucune calamité soudaine jusqu'au matin. » (Abou Dawoud et At-Tirmidhi)."
+    }
+  },
+  {
+    "id": "evening-10",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 3,
+    "arabic_text": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.",
+    "transliteration": "Raḍītu billāhi rabban, wa bil-islāmi dīnan, wa bi-Muḥammadin ṣallallāhu ʿalayhi wa sallama nabiyyā.",
+    "translations": {
+      "en": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings of Allah be upon him) as my Prophet.",
+      "fr": "Je suis satisfait d'Allah comme Seigneur, de l'Islam comme religion et de Mouhammad (paix et bénédictions d'Allah sur lui) comme Prophète."
+    },
+    "evidence": {
+      "ar": "قال رسول الله ﷺ: «ما من عبد مسلم يقول إذا أمسى وإذا أصبح ثلاثًا: رضيت بالله ربًا وبالإسلام دينًا وبمحمد ﷺ نبيًا إلا كان حقًا على الله أن يرضيه يوم القيامة» (قال الترمذي: حسن صحيح، وصححه الحاكم، وضعّف بعض المحدثين إسناد بعض طرقه).",
+      "en": "The Messenger of Allah ﷺ said: \"Whoever says three times in the morning and evening: 'Raditu billahi rabban...', it is incumbent upon Allah to please him on the Day of Resurrection.\" (At-Tirmidhi: Hasan Sahih; authenticated by Al-Hakim).",
+      "fr": "Le Messager d'Allah ﷺ dit : « Tout serviteur musulman qui dit trois fois le soir et le matin : 'Raditou billahi rabban...', il sera un devoir pour Allah de le satisfaire le Jour de la Résurrection. » (At-Tirmidhi : hassan sahih, authentifié par Al-Hakim)."
+    }
+  },
+  {
+    "id": "evening-11",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 1,
+    "arabic_text": "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَكَلِمَةِ الْإِخْلَاصِ، وَدِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَمِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+    "transliteration": "Amsaynā ʿalā fiṭratil-islām, wa kalimatil-ikhlāṣ, wa dīni nabiyyinā Muḥammadin ṣallallāhu ʿalayhi wa sallam, wa millati abīnā Ibrāhīma ḥanīfan musliman wa mā kāna minal-mushrikīn.",
+    "translations": {
+      "en": "We have entered the evening upon the natural religion of Islam, the word of sincerity, the religion of our Prophet Muhammad ﷺ, and the way of our father Ibrahim, upright and submitting to Allah, and he was not of the polytheists.",
+      "fr": "Nous sommes au soir sur la saine nature de l'Islam, sur la parole de sincérité, sur la religion de notre Prophète Mouhammad ﷺ et sur la voie de notre père Ibrahim, soumis à Allah exclusivement, et il n'était point du nombre des associateurs."
+    },
+    "evidence": {
+      "ar": "رواه أحمد والنسائي.",
+      "en": "Narrated by Ahmad & An-Nasa'i.",
+      "fr": "Rapporté par Ahmad et An-Nasa'i."
+    }
+  },
+  {
+    "id": "evening-12",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.",
+    "transliteration": "Allāhumma innī asʾalukal-ʿafwa wal-ʿāfiyata fid-dunyā wal-ākhirah, Allāhumma innī asʾalukal-ʿafwa wal-ʿāfiyata fī dīnī wa dunyāya wa ahlī wa mālī, Allāhummas-tur ʿawrātī wa āmin rawʿātī, Allāhummah-faẓnī min bayni yadayya wa min khalfī wa ʿan yamīnī wa ʿan shimālī wa min fawqī, wa aʿūdhu biʿaẓamatika an ughtāla min taḥtī.",
+    "translations": {
+      "en": "O Allah, I ask You for pardon and well-being in this world and the Hereafter. O Allah, I ask You for pardon and well-being in my religion, my worldly affairs, my family, and my wealth. O Allah, conceal my faults and calm my fears. O Allah, guard me from before me, behind me, my right, my left, and above me, and I seek refuge in Your greatness from being swallowed up from beneath me.",
+      "fr": "Ô Allah, je Te demande le pardon et le salut dans ce monde et dans l'au-delà, dans ma religion, ma vie, ma famille et mes biens. Ô Allah, couvre mes défauts et apaise mes craintes. Protège-moi de tous côtés, et je cherche refuge auprès de Ta grandeur contre le fait d'être englouti par en dessous."
+    },
+    "evidence": {
+      "ar": "عن ابن عمر رضي الله عنهما قال: لم يكن رسول الله ﷺ يدع هؤلاء الكلمات حين يمسي وحين يصبح (رواه أبو داود وابن ماجه).",
+      "en": "Narrated by Ibn Umar (may Allah be pleased with them): The Messenger of Allah ﷺ never omitted these words when entering the evening and morning. (Abu Dawud & Ibn Majah).",
+      "fr": "D'après Ibn Omar (qu'Allah les agrée), le Messager d'Allah ﷺ ne délaissait jamais ces paroles le soir et le matin. (Abou Dawoud et Ibn Majah)."
+    }
+  },
+  {
+    "id": "evening-14",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 1,
+    "arabic_text": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.",
+    "transliteration": "Yā Ḥayyu yā Qayyūmu biraḥmatika astaghīth, aṣliḥ lī shaʾnī kullah, wa lā takilnī ilā nafsī ṭarfata ʿayn.",
+    "translations": {
+      "en": "O Ever-Living, O Sustainer of all, in Your mercy I seek relief; rectify all of my affairs and do not leave me to myself even for the blink of an eye.",
+      "fr": "Ô Vivant, Ô Subsistant par Toi-même, j'implore secours par Ta miséricorde ; réforme toute ma situation et ne me laisse pas à moi-même le temps d'un clin d'œil."
+    },
+    "evidence": {
+      "ar": "أوصى به النبي ﷺ ابنته فاطمة رضي الله عنها أن تقوله صباحاً ومساءً، وصحّحه الحاكم.",
+      "en": "The Prophet ﷺ advised his daughter Fatimah (may Allah be pleased with her) to say it morning and evening; authenticated by Al-Hakim.",
+      "fr": "Le Prophète ﷺ recommanda à sa fille Fatima (qu'Allah l'agrée) de le dire matin et soir ; authentifié par Al-Hakim."
+    }
+  },
+  {
+    "id": "evening-15",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 3,
+    "arabic_text": "أَمْسَيْتُ أُثْنِي عَلَيْكَ حَمْدًا وَأَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ.",
+    "transliteration": "Amsaytu uthnī ʿalayka ḥamdan wa ashhadu an lā ilāha illallāh.",
+    "translations": {
+      "en": "I have entered the evening praising You with gratitude and bearing witness that there is no deity worthy of worship except Allah.",
+      "fr": "Je suis entré dans le soir en Te louant avec gratitude et en attestant qu'il n'y a de divinité qu'Allah."
+    },
+    "evidence": {
+      "ar": "«إذا أصبَحَ أحدُكم فليقُلْ: أصبحتُ أثنيَ عليكَ حمدًا، وأشهدُ أن لا إلَه إلَّا اللَّهُ ثلاثًا، وإذا أمسى فليقُلْ مثلَ ذلِك» — الراوي: أبو هريرة | المحدث: الوادعي (الصحيح المسند: 1304) | خلاصة حكم المحدث: حسن | أخرجه النسائي.",
+      "en": "When one of you enters the morning, let him say it three times, and when he enters the evening, let him say the like of it. (Abu Hurairah | Al-Wadi'i, Al-Sahih Al-Musnad: 1304 | Hasan | An-Nasa'i).",
+      "fr": "Lorsque l'un de vous entre dans le matin, qu'il le dise trois fois, et le soir qu'il dise de même. (Abou Houraïra | Al-Wadi'i, Al-Sahih Al-Mousnad : 1304 | Hassan | An-Nasa'i)."
+    }
+  },
+  {
+    "id": "evening-18",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 100,
+    "alt_count": 10,
+    "arabic_text": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu, wa huwa ʿalā kulli shayʾin qadīr.",
+    "translations": {
+      "en": "None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise, and He is over all things omnipotent.",
+      "fr": "Il n'y a de divinité qu'Allah Seul, sans associé ; à Lui la royauté et à Lui la louange, et Il est Omnipotent sur toute chose."
+    },
+    "evidence": {
+      "ar": "«من قالها في يوم مائة مرة كانت له عدل عشر رقاب، وكتبت له مائة حسنة، ومحيت عنه مائة سيئة، وكانت له حرزاً من الشيطان يومه ذلك حتى يمسي» (متفق عليه).",
+      "en": "\"Whoever says it one hundred times in a day will have a reward equal to freeing ten slaves, one hundred good deeds written, one hundred bad deeds erased, and protection from Satan.\" (Agreed upon).",
+      "fr": "« Quiconque le dit cent fois par jour aura la récompense équivalente à l'affranchissement de dix esclaves, cent bonnes actions inscrites, cent mauvaises effacées, et une protection contre le diable. » (Al-Boukhari et Mouslim)."
+    }
+  },
+  {
+    "id": "evening-19",
+    "category": "evening",
+    "sub_category": "evening",
+    "count": 100,
+    "arabic_text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",
+    "transliteration": "Subḥānallāhi wa biḥamdih.",
+    "translations": {
+      "en": "Glory be to Allah and praise Him.",
+      "fr": "Gloire et louange à Allah."
+    },
+    "evidence": {
+      "ar": "قال ﷺ: «من قال حين يصبح وحين يمسي: سبحان الله وبحمده مائة مرة لم يأت أحد يوم القيامة بأفضل مما جاء به إلا أحد قال مثلما قال أو زاد عليه» (رواه مسلم).",
+      "en": "He ﷺ said: \"Whoever says in the morning and evening: 'Subhanallahi wa bihamdihi' one hundred times, none will come on the Day of Resurrection with anything better than what he brought, except someone who said the same or more.\" (Muslim).",
+      "fr": "Il ﷺ a dit : « Quiconque dit matin et soir : 'Soubhanallahi wa bihamdihi' cent fois, nul n'apportera le Jour de la Résurrection quelque chose de meilleur que lui, sauf celui qui aura dit autant ou davantage. » (Mouslim)."
+    }
+  }
+]

@@ -1,0 +1,241 @@
+[
+  {
+    "id": "ap-1",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 3,
+    "arabic_text": "أَسْتَغْفِرُ اللَّهَ.",
+    "transliteration": "Astaghfirullāh.",
+    "translations": {
+      "en": "I seek the forgiveness of Allah.",
+      "fr": "Je demande pardon à Allah."
+    },
+    "evidence": {
+      "ar": "رواه مسلم عن ثوبان رضي الله عنه (تُقال ثلاثاً ثم يقول: اللهم أنت السلام...).",
+      "en": "Narrated by Muslim from Thawban (said 3 times before 'Allahumma antas-salam...').",
+      "fr": "Rapporté par Mouslim d'après Thawban (3 fois avant 'Allahoumma antas-salam...')."
+    }
+  },
+  {
+    "id": "ap-2",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.",
+    "transliteration": "Allāhumma antas-salāmu wa minkas-salām, tabārakta yā dhal-jalāli wal-ikrām.",
+    "translations": {
+      "en": "O Allah, You are Peace and from You comes peace; blessed are You, O Possessor of majesty and honor.",
+      "fr": "Ô Allah, Tu es la Paix et la paix vient de Toi ; béni sois-Tu, Ô Détenteur de la majesté et de la générosité."
+    },
+    "evidence": {
+      "ar": "رواه مسلم عن ثوبان رضي الله عنه.",
+      "en": "Narrated by Muslim from Thawban.",
+      "fr": "Rapporté par Mouslim d'après Thawban."
+    }
+  },
+  {
+    "id": "ap-3",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 1,
+    "arabic_text": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ وَلَا مُعْطِيَ لِمَا مَنَعْتَ وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ.",
+    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa ʿalā kulli shayʾin qadīr, Allāhumma lā māniʿa limā aʿṭayta wa lā muʿṭiya limā manaʿta wa lā yanfaʿu dhal-jaddi minkal-jadd.",
+    "translations": {
+      "en": "None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise, and He is over all things omnipotent. O Allah, none can withhold what You have given, and none can give what You have withheld, and no wealth or fortune can benefit anyone against You.",
+      "fr": "Il n'y a de divinité qu'Allah Seul sans associé ; à Lui la royauté et la louange, et Il est Omnipotent sur toute chose. Ô Allah, nul ne peut retenir ce que Tu donnes, ni donner ce que Tu retiens, et la fortune du fortuné ne lui sert à rien auprès de Toi."
+    },
+    "evidence": {
+      "ar": "متفق عليه.",
+      "en": "Agreed upon (Al-Bukhari & Muslim).",
+      "fr": "Al-Boukhari et Mouslim."
+    }
+  },
+  {
+    "id": "ap-4",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 1,
+    "arabic_text": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَلَا نَعْبُدُ إِلَّا إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَٰهَ إِلَّا اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْكَافِرُونَ.",
+    "transliteration": "Lā ḥawla wa lā quwwata illā billāh, lā ilāha illallāhu wa lā naʿbudu illā iyyāh, lahun-niʿmatu wa lahul-faḍlu wa lahuth-thanāʾul-ḥasan, lā ilāha illallāhu mukhliṣīna lahud-dīna wa law karihal-kāfirūn.",
+    "translations": {
+      "en": "There is no power and no strength except with Allah. None has the right to be worshipped except Allah, and we worship none except Him. To Him belongs all grace, favor, and goodly praise. None has the right to be worshipped except Allah; we are sincere to Him in religion even though the disbelievers dislike it.",
+      "fr": "Il n'y a de force ni de puissance qu'en Allah. Il n'y a de divinité qu'Allah et nous n'adorons que Lui. À Lui la grâce, la faveur et le bel éloge. Il n'y a de divinité qu'Allah, Lui vouant un culte exclusif, même si les mécréants le détestent."
+    },
+    "evidence": {
+      "ar": "رواه مسلم.",
+      "en": "Narrated by Muslim.",
+      "fr": "Rapporté par Mouslim."
+    }
+  },
+  {
+    "id": "ap-9",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 10,
+    "arabic_text": "عشر مرات بعد صلاتي الفجر والمغرب:\nلَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu, yuḥyī wa yumītu wa huwa ʿalā kulli shayʾin qadīr.",
+    "translations": {
+      "en": "After Fajr and Maghrib (10 times before speaking): None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise; He gives life and causes death, and He is over all things omnipotent.",
+      "fr": "Après le Fajr et le Maghrib (10 fois avant de parler) : Il n'y a de divinité qu'Allah Seul sans associé ; à Lui la royauté et la louange ; Il donne la vie et donne la mort, et Il est Omnipotent sur toute chose."
+    },
+    "evidence": {
+      "ar": "تُقال عشر مرات بعد صلاتي الفجر والمغرب قبل أن يتكلم (رواه الترمذي وحسّنه الألباني عن أبي ذر رضي الله عنه، ورواه أحمد عن عبد الرحمن بن غنم في الفجر والمغرب).",
+      "en": "Recited 10 times after Fajr and Maghrib prayers before speaking (At-Tirmidhi, graded Hasan by Al-Albani from Abu Dharr; Ahmad from Abdur-Rahman bin Ghanm for Fajr & Maghrib).",
+      "fr": "Récité 10 fois après les prières du Fajr et du Maghrib avant de parler (At-Tirmidhi, jugé hassan par Al-Albani d'après Abou Dharr ; Ahmad pour le Fajr et le Maghrib)."
+    }
+  },
+  {
+    "id": "ap-5a",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 33,
+    "arabic_text": "سُبْحَانَ اللَّهِ.",
+    "transliteration": "Subḥānallāh.",
+    "translations": {
+      "en": "Glory be to Allah.",
+      "fr": "Gloire à Allah."
+    },
+    "evidence": {
+      "ar": "رواه مسلم عن أبي هريرة رضي الله عنه.",
+      "en": "Narrated by Muslim from Abu Hurairah.",
+      "fr": "Rapporté par Mouslim d'après Abou Houraïra."
+    }
+  },
+  {
+    "id": "ap-5b",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 33,
+    "arabic_text": "الْحَمْدُ لِلَّهِ.",
+    "transliteration": "Al-ḥamdu lillāh.",
+    "translations": {
+      "en": "All praise is due to Allah.",
+      "fr": "Louange à Allah."
+    },
+    "evidence": {
+      "ar": "رواه مسلم عن أبي هريرة رضي الله عنه.",
+      "en": "Narrated by Muslim from Abu Hurairah.",
+      "fr": "Rapporté par Mouslim d'après Abou Houraïra."
+    }
+  },
+  {
+    "id": "ap-5c",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 33,
+    "alt_count": 34,
+    "arabic_text": "اللَّهُ أَكْبَرُ.",
+    "transliteration": "Allāhu akbar.",
+    "translations": {
+      "en": "Allah is the Greatest.",
+      "fr": "Allah est le Plus Grand."
+    },
+    "evidence": {
+      "ar": "رواه مسلم عن أبي هريرة رضي الله عنه (وفي رواية عن كعب بن عجرة رضي الله عنه أن التكبير أربع وثلاثون).",
+      "en": "Narrated by Muslim from Abu Hurairah (and in Ka'b bin Ujrah's narration, Takbir is 34).",
+      "fr": "Rapporté par Mouslim d'après Abou Houraïra (34 selon Ka'b ibn Oujra)."
+    }
+  },
+  {
+    "id": "ap-5d",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 1,
+    "arabic_text": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa ʿalā kulli shayʾin qadīr.",
+    "translations": {
+      "en": "Completing the hundred: None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise, and He is over all things omnipotent.",
+      "fr": "Pour compléter la centaine : Il n'y a de divinité qu'Allah Seul sans associé ; à Lui la royauté et la louange, et Il est Omnipotent sur toute chose."
+    },
+    "evidence": {
+      "ar": "رواه مسلم عن أبي هريرة رضي الله عنه.",
+      "en": "Narrated by Muslim from Abu Hurairah.",
+      "fr": "Rapporté par Mouslim d'après Abou Houraïra."
+    }
+  },
+  {
+    "id": "ap-6",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ.",
+    "transliteration": "Allāhumma aʿinnī ʿalā dhikrika wa shukrika wa ḥusni ʿibādatik.",
+    "translations": {
+      "en": "O Allah, help me to remember You, to thank You, and to worship You in the best of manners.",
+      "fr": "Ô Allah, aide-moi à T'invoquer, à Te remercier et à T'adorer de la meilleure manière."
+    },
+    "evidence": {
+      "ar": "أوصى ﷺ معاذ بن جبل رضي الله عنه (رواه أبو داود والنسائي بسند قوي).",
+      "en": "The Prophet ﷺ advised Mu'adh bin Jabal (Abu Dawud & An-Nasa'i, strong chain).",
+      "fr": "Recommandé par le Prophète ﷺ à Mou'adh ibn Jabal (Abou Dawoud et An-Nasa'i)."
+    }
+  },
+  {
+    "id": "ap-8a",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 1,
+    "arabic_text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",
+    "transliteration": "Aʿūdhu billāhi minash-shayṭānir-rajīm. Allāhu lā ilāha illā huwal-Ḥayyul-Qayyūm, lā taʾkhudhuhu sinatun wa lā nawm, lahu mā fis-samāwāti wa mā fil-arḍ, man dhalladhī yashfaʿu ʿindahu illā bi-idhnih, yaʿlamu mā bayna aydīhim wa mā khalfahum, wa lā yuḥīṭūna bishayʾin min ʿilmihi illā bimā shāʾ, wasiʿa kursiyyuhus-samāwāti wal-arḍ, wa lā yaʾūduhu ḥifẓuhumā, wa huwal-ʿAliyyul-ʿAẓīm.",
+    "translations": {
+      "en": "I seek refuge in Allah from the accursed Satan.\nRecite Ayat al-Kursi once after every obligatory prayer.",
+      "fr": "Je cherche refuge auprès d'Allah contre Satan le lapidé.\nRéciter Ayat al-Koursi une fois après chaque prière obligatoire."
+    },
+    "evidence": {
+      "ar": "ثابت في السنة بعد كل صلاة (رواه النسائي في الكبرى وصححه الألباني).",
+      "en": "Established in the Sunnah after every obligatory prayer (An-Nasa'i, authenticated by Al-Albani).",
+      "fr": "Établi dans la Sunna après chaque prière obligatoire (An-Nasa'i, authentifié par Al-Albani)."
+    }
+  },
+  {
+    "id": "ap-8b",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 1,
+    "arabic_text": "سورة الإخلاص\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾",
+    "transliteration": "Bismillāhir-Raḥmānir-Raḥīm. Qul huwallāhu aḥad, Allāhuṣ-ṣamad, lam yalid wa lam yūlad, wa lam yakun lahu kufuwan aḥad.",
+    "translations": {
+      "en": "Surah Al-Ikhlas — In the name of Allah, the Entirely Merciful, the Especially Merciful. Say, \"He is Allah, [who is] One, Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.\"",
+      "fr": "Sourate Al-Ikhlas — Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. Dis : « Il est Allah, Unique. Allah, Le Seul à être imploré pour ce que nous désirons. Il n'a jamais engendré, n'a pas été engendré non plus. Et nul n'est égal à Lui. »"
+    },
+    "evidence": {
+      "ar": "تُقرأ مرة واحدة دبر كل صلاة، وثلاث مرات بعد صلاتي الفجر والمغرب (رواه أبو داود والنسائي).",
+      "en": "Recited once after every prayer, and three times after Fajr and Maghrib (Abu Dawud & An-Nasa'i).",
+      "fr": "Récitée une fois après chaque prière, et trois fois après le Fajr et le Maghrib (Abou Dawoud et An-Nasa'i)."
+    }
+  },
+  {
+    "id": "ap-8c",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 1,
+    "arabic_text": "سورة الفلق\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾",
+    "transliteration": "Bismillāhir-Raḥmānir-Raḥīm. Qul aʿūdhu birabbil-falaq, min sharri mā khalaq, wa min sharri ghāsiqin idhā waqab, wa min sharrin-naffāthāti fil-ʿuqad, wa min sharri ḥāsidin idhā ḥasad.",
+    "translations": {
+      "en": "Surah Al-Falaq — In the name of Allah, the Entirely Merciful, the Especially Merciful. Say, \"I seek refuge in the Lord of daybreak from the evil of that which He created, and from the evil of darkness when it settles, and from the evil of the blowers in knots, and from the evil of an envier when he envies.\"",
+      "fr": "Sourate Al-Falaq — Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. Dis : « Je cherche protection auprès du Seigneur de l'aube naissante, contre le mal des êtres qu'Il a créés, contre le mal de l'obscurité quand elle s'approfondit, contre le mal de celles qui soufflent sur les nœuds, et contre le mal de l'envieux quand il envie. »"
+    },
+    "evidence": {
+      "ar": "تُقرأ مرة واحدة دبر كل صلاة، وثلاث مرات بعد صلاتي الفجر والمغرب (رواه أبو داود والنسائي).",
+      "en": "Recited once after every prayer, and three times after Fajr and Maghrib (Abu Dawud & An-Nasa'i).",
+      "fr": "Récitée une fois après chaque prière, et trois fois après le Fajr et le Maghrib (Abou Dawoud et An-Nasa'i)."
+    }
+  },
+  {
+    "id": "ap-8d",
+    "category": "other",
+    "sub_category": "after-prayer",
+    "count": 1,
+    "arabic_text": "سورة الناس\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ﴾",
+    "transliteration": "Bismillāhir-Raḥmānir-Raḥīm. Qul aʿūdhu birabbin-nās, malikin-nās, ilāhin-nās, min sharril-waswāsil-khannās, alladhī yuwaswisu fī ṣudūrin-nās, minal-jinnati wan-nās.",
+    "translations": {
+      "en": "Surah An-Nas — In the name of Allah, the Entirely Merciful, the Especially Merciful. Say, \"I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer – who whispers [evil] into the breasts of mankind – from among the jinn and mankind.\"",
+      "fr": "Sourate An-Nas — Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. Dis : « Je cherche protection auprès du Seigneur des hommes, le Souverain des hommes, Dieu des hommes, contre le mal du mauvais conseiller, furtif, qui souffle le mal dans les poitrines des hommes, qu'il soit parmi les djinns, ou parmi les hommes. »"
+    },
+    "evidence": {
+      "ar": "تُقرأ مرة واحدة دبر كل صلاة، وثلاث مرات بعد صلاتي الفجر والمغرب (رواه أبو داود والنسائي).",
+      "en": "Recited once after every prayer, and three times after Fajr and Maghrib (Abu Dawud & An-Nasa'i).",
+      "fr": "Récitée une fois après chaque prière, et trois fois après le Fajr et le Maghrib (Abou Dawoud et An-Nasa'i)."
+    }
+  }
+]

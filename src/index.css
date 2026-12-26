@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #FAF9F6;
+  --bg-card: #FFFFFF;
+  --bg-evidence: #F3F1EC;
+  --bg-subtle: #EFECE5;
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --accent-primary: #0E3B33;
+  --accent-primary-hover: #07241F;
+  --accent-gold: #C5A059;
+  --accent-gold-soft: rgba(197, 160, 89, 0.14);
+  --border-color: rgba(14, 59, 51, 0.12);
+  --ring-track: rgba(14, 59, 51, 0.12);
+}
+
+html.dark {
+  --bg-page: #0B141A;
+  --bg-card: #13222A;
+  --bg-evidence: #0F1B22;
+  --bg-subtle: #1D313B;
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --accent-primary: #D4AF6A;
+  --accent-primary-hover: #E5C687;
+  --accent-gold: #D4AF6A;
+  --accent-gold-soft: rgba(212, 175, 106, 0.16);
+  --border-color: rgba(212, 175, 106, 0.16);
+  --ring-track: rgba(148, 163, 184, 0.2);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Cairo', 'Tajawal', 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  overscroll-behavior-y: contain;
+}
+
+html[dir="ltr"] body {
+  font-family: 'Inter', 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+}
+
+.font-arabic-script {
+  font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+  line-height: 2.05;
+}
+
+.font-quran {
+  font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+}
+
+.font-ui-ar {
+  font-family: 'Cairo', system-ui, sans-serif;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes splashFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tap-pulse {
+  animation: pulseRing 0.35s ease-out;
+}
+
+.splash-reveal {
+  animation: splashFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

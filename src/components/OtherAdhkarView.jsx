@@ -1,0 +1,557 @@
+import React, { useState } from 'react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+  Compass,
+  Sunrise,
+  Droplets,
+  Home,
+  Utensils,
+  Plane,
+  Volume2,
+  CloudRain,
+  HeartHandshake,
+  Shield,
+  BookOpen,
+  ScrollText,
+  FileText,
+  Download,
+  ExternalLink,
+  Minus,
+  Plus,
+} from 'lucide-react';
+import GoldenNumberBadge from './GoldenNumberBadge';
+import categories from '../data/other_categories.json';
+import rulesData from '../data/rules_etiquette.json';
+
+const ICON_MAP = {
+  Sparkles,
+  Compass,
+  Sunrise,
+  Droplets,
+  Home,
+  Utensils,
+  Plane,
+  Volume2,
+  CloudRain,
+  HeartHandshake,
+  Shield,
+  BookOpen,
+};
+
+export default function OtherAdhkarView({
+  language,
+  t,
+  allAdhkar,
+  settings,
+  onUpdateSettings,
+  selectedSubCategory,
+  showRulesPage,
+  onSelectSubCategory,
+  onOpenRules,
+  onBack,
+}) {
+  const isRtl = language === 'ar';
+  const [showJawamiPdf, setShowJawamiPdf] = useState(false);
+
+  if (showJawamiPdf) {
+    return (
+      <div className="max-w-3xl mx-auto px-3.5 sm:px-4 pb-12 pt-3 flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <button
+            type="button"
+            onClick={() => setShowJawamiPdf(false)}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer shrink-0"
+            style={{
+              backgroundColor: 'var(--bg-card)',
+              color: 'var(--text-primary)',
+              border: '1px solid var(--border-color)',
+            }}
+          >
+            {isRtl ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+            <span>{t.back}</span>
+          </button>
+
+          <h1
+            className="text-sm sm:text-lg font-bold text-center truncate"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            {t.other.jawamiDuaTitle}
+          </h1>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href="/jawami-al-dua.pdf"
+              download="جوامع-الدعاء.pdf"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold shadow-xs"
+              style={{
+                backgroundColor: 'var(--accent-primary)',
+                color: '#FFFFFF',
+              }}
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>{t.other.downloadPdfBtn}</span>
+            </a>
+            <a
+              href="/jawami-al-dua.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold"
+              style={{
+                backgroundColor: 'var(--bg-card)',
+                color: 'var(--accent-gold)',
+                border: '1px solid var(--border-color)',
+              }}
+              aria-label={t.other.openPdfBtn}
+              title={t.other.openPdfBtn}
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+
+        <div
+          className="rounded-3xl overflow-hidden shadow-sm"
+          style={{
+            backgroundColor: 'var(--bg-card)',
+            border: '1px solid var(--border-color)',
+          }}
+        >
+          <iframe
+            src="/jawami-al-dua.pdf"
+            title={t.other.jawamiDuaTitle}
+            className="w-full h-[75vh] min-h-[480px] border-0"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (showRulesPage) {
+    return (
+      <div className="max-w-3xl mx-auto px-3.5 sm:px-4 pb-12 pt-3 flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer shrink-0"
+            style={{
+              backgroundColor: 'var(--bg-card)',
+              color: 'var(--text-primary)',
+              border: '1px solid var(--border-color)',
+            }}
+          >
+            {isRtl ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+            <span>{t.back}</span>
+          </button>
+
+          <h1
+            className="text-sm sm:text-lg font-bold text-center truncate"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            {rulesData.important_rules.title[language] || rulesData.important_rules.title.ar}
+          </h1>
+
+          <div className="w-12 sm:w-16 shrink-0" />
+        </div>
+
+        <div className="space-y-3">
+          {rulesData.important_rules.items.map((rule, index) => (
+            <div
+              key={rule.id}
+              className="rounded-2xl p-4 sm:p-5"
+              style={{
+                backgroundColor: 'var(--bg-card)',
+                border: '1px solid var(--border-color)',
+              }}
+            >
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5">
+                  <GoldenNumberBadge number={index + 1} size={32} />
+                </div>
+                <div>
+                  <h2 className="text-sm sm:text-base font-bold mb-1.5" style={{ color: 'var(--text-primary)' }}>
+                    {rule.title[language] || rule.title.ar}
+                  </h2>
+                  <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    {rule.description[language] || rule.description.ar}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Subcategory List View — displays all adhkar in a vertical list without counters or Next/Prev pagination
+  if (selectedSubCategory) {
+    const activeCat = categories.find((c) => c.id === selectedSubCategory);
+    const catTitle = activeCat
+      ? activeCat.title[language] || activeCat.title.ar
+      : '';
+    const subItems = allAdhkar.filter(
+      (item) => item.category === 'other' && item.sub_category === selectedSubCategory
+    );
+
+    return (
+      <div className="max-w-3xl mx-auto px-3.5 sm:px-4 pb-12 pt-3 flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer shrink-0"
+            style={{
+              backgroundColor: 'var(--bg-card)',
+              color: 'var(--text-primary)',
+              border: '1px solid var(--border-color)',
+            }}
+          >
+            {isRtl ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+            <span>{t.back}</span>
+          </button>
+
+          <div className="text-center flex-1 min-w-0 px-1">
+            <h1 className="text-sm sm:text-lg font-bold truncate" style={{ color: 'var(--text-primary)' }}>
+              {catTitle}
+            </h1>
+            <p className="text-[11px] sm:text-xs" style={{ color: 'var(--text-muted)' }}>
+              {subItems.length} {t.other.itemsCount}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                onUpdateSettings({
+                  ...settings,
+                  fontSize: Math.max(18, settings.fontSize - 2),
+                })
+              }
+              aria-label="Decrease font size"
+              className="p-2 rounded-xl cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-card)',
+                color: 'var(--text-secondary)',
+                border: '1px solid var(--border-color)',
+              }}
+            >
+              <Minus className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                onUpdateSettings({
+                  ...settings,
+                  fontSize: Math.min(34, settings.fontSize + 2),
+                })
+              }
+              aria-label="Increase font size"
+              className="p-2 rounded-xl cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-card)',
+                color: 'var(--text-secondary)',
+                border: '1px solid var(--border-color)',
+              }}
+            >
+              <Plus className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Vertical List of Adhkar */}
+        <div className="space-y-3.5">
+          {subItems.map((item, idx) => (
+            <article
+              key={item.id}
+              className="rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col gap-4"
+              style={{
+                backgroundColor: 'var(--bg-card)',
+                border: '1px solid var(--border-color)',
+              }}
+            >
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <GoldenNumberBadge number={idx + 1} size={34} />
+                  {item.count > 1 && (
+                    <span
+                      className="text-xs font-bold px-2.5 py-1 rounded-full"
+                      style={{
+                        backgroundColor: 'var(--bg-subtle)',
+                        color: 'var(--text-secondary)',
+                      }}
+                    >
+                      {item.count} {t.reader.times}
+                      {item.alt_count ? ` / ${item.alt_count}` : ''}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div dir="rtl" className="text-right">
+                <p
+                  className="font-arabic-script whitespace-pre-line break-words"
+                  style={{
+                    fontSize: `${settings.fontSize}px`,
+                    color: 'var(--text-primary)',
+                    lineHeight: 2.05,
+                  }}
+                >
+                  {item.arabic_text}
+                </p>
+              </div>
+
+              {language !== 'ar' && (
+                <div
+                  className="space-y-2 pt-3 border-t"
+                  style={{ borderColor: 'var(--border-color)' }}
+                >
+                  {settings.showTransliteration && item.transliteration && (
+                    <div>
+                      <div
+                        className="text-[11px] font-bold uppercase tracking-wider mb-0.5"
+                        style={{ color: 'var(--accent-gold)' }}
+                      >
+                        {t.reader.transliterationLabel}
+                      </div>
+                      <p
+                        className="text-sm italic leading-relaxed break-words"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        {item.transliteration}
+                      </p>
+                    </div>
+                  )}
+                  <div>
+                    <div
+                      className="text-[11px] font-bold uppercase tracking-wider mb-0.5"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      {t.reader.translationLabel}
+                    </div>
+                    <p
+                      className="text-sm sm:text-base leading-relaxed whitespace-pre-line break-words"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      {item.translations?.[language] || item.translations?.en}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              <div
+                className="rounded-2xl p-3.5 sm:p-4"
+                style={{
+                  backgroundColor: 'var(--bg-evidence)',
+                  border: '1px solid var(--border-color)',
+                }}
+              >
+                <div className="flex items-center gap-1.5 mb-1">
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-gold)' }} />
+                  <span className="text-[11px] font-bold" style={{ color: 'var(--accent-gold)' }}>
+                    {t.reader.evidenceLabel}
+                  </span>
+                </div>
+                <p
+                  className="text-xs sm:text-[13px] leading-relaxed break-words"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  {item.evidence?.[language] || item.evidence?.ar}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-3xl mx-auto px-3.5 sm:px-4 pb-12 pt-3 flex flex-col gap-4">
+      {/* Header */}
+      <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer shrink-0"
+          style={{
+            backgroundColor: 'var(--bg-card)',
+            color: 'var(--text-primary)',
+            border: '1px solid var(--border-color)',
+          }}
+        >
+          {isRtl ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+          <span>{t.back}</span>
+        </button>
+
+        <div className="text-center min-w-0">
+          <h1 className="text-sm sm:text-lg font-bold truncate" style={{ color: 'var(--text-primary)' }}>
+            {t.other.title}
+          </h1>
+          <p className="text-[11px] sm:text-xs truncate" style={{ color: 'var(--text-muted)' }}>
+            {t.other.subtitle}
+          </p>
+        </div>
+
+        <div className="w-12 sm:w-16 shrink-0" />
+      </div>
+
+      {/* Important Rules & Etiquette Featured Card */}
+      <button
+        type="button"
+        onClick={onOpenRules}
+        className="w-full text-start rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-transform active:scale-[0.995] cursor-pointer"
+        style={{
+          backgroundColor: 'var(--accent-gold-soft)',
+          border: '1px solid var(--accent-gold)',
+        }}
+      >
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div
+            className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
+            style={{ backgroundColor: 'var(--bg-card)', color: 'var(--accent-gold)' }}
+          >
+            <ScrollText className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <h2 className="text-sm sm:text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+              {t.other.importantRulesTitle}
+            </h2>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+              {t.other.importantRulesSubtitle}
+            </p>
+          </div>
+        </div>
+        {isRtl ? (
+          <ChevronLeft className="w-5 h-5 shrink-0" style={{ color: 'var(--accent-gold)' }} />
+        ) : (
+          <ChevronRight className="w-5 h-5 shrink-0" style={{ color: 'var(--accent-gold)' }} />
+        )}
+      </button>
+
+      {/* Jawami al-Dua PDF Featured Card */}
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={() => setShowJawamiPdf(true)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setShowJawamiPdf(true);
+          }
+        }}
+        className="w-full text-start rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 transition-transform active:scale-[0.995] cursor-pointer"
+        style={{
+          backgroundColor: 'var(--bg-card)',
+          border: '1.5px solid var(--accent-primary)',
+        }}
+      >
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div
+            className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
+            style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--accent-primary)' }}
+          >
+            <FileText className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-sm sm:text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                {t.other.jawamiDuaTitle}
+              </h2>
+              <span
+                className="text-[10px] font-extrabold px-2 py-0.5 rounded-full"
+                style={{
+                  backgroundColor: 'var(--accent-gold-soft)',
+                  color: 'var(--accent-gold)',
+                }}
+              >
+                PDF
+              </span>
+            </div>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+              {t.other.jawamiDuaSubtitle}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <a
+            href="/jawami-al-dua.pdf"
+            download="جوامع-الدعاء.pdf"
+            onClick={(e) => e.stopPropagation()}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold"
+            style={{
+              backgroundColor: 'var(--accent-primary)',
+              color: '#FFFFFF',
+            }}
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">{t.other.downloadPdfBtn}</span>
+          </a>
+          {isRtl ? (
+            <ChevronLeft className="w-5 h-5 shrink-0" style={{ color: 'var(--accent-primary)' }} />
+          ) : (
+            <ChevronRight className="w-5 h-5 shrink-0" style={{ color: 'var(--accent-primary)' }} />
+          )}
+        </div>
+      </div>
+
+      {/* 12 Daily Categories Grid — Pure Adhkar without counters */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {categories.map((cat) => {
+          const IconComponent = ICON_MAP[cat.icon] || BookOpen;
+          const catItems = allAdhkar.filter(
+            (item) => item.category === 'other' && item.sub_category === cat.id
+          );
+
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => onSelectSubCategory(cat.id)}
+              className="text-start rounded-2xl p-4 flex items-center justify-between gap-3 transition-transform active:scale-[0.99] cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-card)',
+                border:
+                  selectedSubCategory === cat.id
+                    ? '1px solid var(--accent-gold)'
+                    : '1px solid var(--border-color)',
+              }}
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                  style={{
+                    backgroundColor: 'var(--bg-subtle)',
+                    color: 'var(--accent-primary)',
+                  }}
+                >
+                  <IconComponent className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div
+                    className="text-sm font-bold truncate"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {cat.title[language] || cat.title.ar}
+                  </div>
+                  <div className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                    {catItems.length} {t.other.itemsCount}
+                  </div>
+                </div>
+              </div>
+              {isRtl ? (
+                <ChevronLeft className="w-4 h-4 shrink-0" style={{ color: 'var(--text-muted)' }} />
+              ) : (
+                <ChevronRight className="w-4 h-4 shrink-0" style={{ color: 'var(--text-muted)' }} />
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

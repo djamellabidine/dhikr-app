@@ -1,0 +1,104 @@
+[
+  {
+    "id": "wc-1",
+    "category": "other",
+    "sub_category": "weather-crescent",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ.",
+    "transliteration": "Allāhumma innī aʿūdhu bika min sharri mā fīh.",
+    "translations": {
+      "en": "Upon seeing dark clouds: O Allah, I seek refuge in You from the evil of what is in it.",
+      "fr": "En voyant des nuages chargés : Ô Allah, je cherche refuge auprès de Toi contre le mal qui s'y trouve."
+    },
+    "evidence": {
+      "ar": "عند السحاب (رواه مسلم).",
+      "en": "Upon seeing storm clouds (Narrated by Muslim).",
+      "fr": "À la vue des nuages (Rapporté par Mouslim)."
+    }
+  },
+  {
+    "id": "wc-2",
+    "category": "other",
+    "sub_category": "weather-crescent",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ صَيِّبًا نَافِعًا.",
+    "transliteration": "Allāhumma ṣayyiban nāfiʿā.",
+    "translations": {
+      "en": "When it rains: O Allah, make it a beneficial downpour.",
+      "fr": "Lorsqu'il pleut : Ô Allah, fais-en une pluie bénéfique."
+    },
+    "evidence": {
+      "ar": "عند نزول المطر (رواه البخاري).",
+      "en": "When rain falls (Narrated by Al-Bukhari).",
+      "fr": "Lorsque la pluie tombe (Rapporté par Al-Boukhari)."
+    }
+  },
+  {
+    "id": "wc-3",
+    "category": "other",
+    "sub_category": "weather-crescent",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ حَوَالَيْنَا وَلَا عَلَيْنَا، اللَّهُمَّ عَلَى الْآكَامِ وَالظِّرَابِ وَبُطُونِ الْأَوْدِيَةِ وَمَنَابِتِ الشَّجَرِ.",
+    "transliteration": "Allāhumma ḥawālaynā wa lā ʿalaynā, Allāhumma ʿalal-ākāmi waẓ-ẓirābi wa buṭūnil-awdiyati wa manābitish-shajar.",
+    "translations": {
+      "en": "When fearing harm from heavy rain: O Allah, around us and not upon us. O Allah, upon the plateaus, the hills, the bottoms of valleys, and the places where trees grow.",
+      "fr": "En craignant les dégâts d'une pluie excessive : Ô Allah, autour de nous et non sur nous ! Ô Allah, sur les plateaux, les collines, le fond des vallées et les lieux où poussent les arbres."
+    },
+    "evidence": {
+      "ar": "عند خوف ضرر المطر (متفق عليه).",
+      "en": "When fearing harm from excessive rain (Agreed upon).",
+      "fr": "En craignant les dégâts de la pluie (Al-Boukhari et Mouslim)."
+    }
+  },
+  {
+    "id": "wc-4",
+    "category": "other",
+    "sub_category": "weather-crescent",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ.",
+    "transliteration": "Allāhumma innī asʾaluka khayrahā wa khayra mā fīhā wa khayra mā ursilat bih, wa aʿūdhu bika min sharrihā wa sharri mā fīhā wa sharri mā ursilat bih.",
+    "translations": {
+      "en": "When the wind blows: O Allah, I ask You for its good, the good within it, and the good with which it was sent; and I seek refuge in You from its evil, the evil within it, and the evil with which it was sent.",
+      "fr": "Lorsque le vent souffle : Ô Allah, je Te demande son bien, le bien qu'il contient et le bien avec lequel il a été envoyé ; et je cherche refuge auprès de Toi contre son mal, le mal qu'il contient et le mal avec lequel il a été envoyé."
+    },
+    "evidence": {
+      "ar": "عند الريح (رواه مسلم).",
+      "en": "During strong wind (Narrated by Muslim).",
+      "fr": "Lorsque le vent souffle (Rapporté par Mouslim)."
+    }
+  },
+  {
+    "id": "wc-6",
+    "category": "other",
+    "sub_category": "weather-crescent",
+    "count": 1,
+    "arabic_text": "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ.",
+    "transliteration": "Subḥānalladhī yusabbiḥur-raʿdu biḥamdihi wal-malāʾikatu min khīfatih.",
+    "translations": {
+      "en": "Upon hearing thunder: Glory be to Him whom the thunder glorifies with His praise, and the angels out of awe of Him.",
+      "fr": "En entendant le tonnerre : Gloire à Celui que le tonnerre glorifie par Sa louange, ainsi que les anges par crainte de Lui."
+    },
+    "evidence": {
+      "ar": "قول عبد الله بن الزبير رضي الله عنه (موقوف عليه في الموطأ والبخاري في الأدب المفرد).",
+      "en": "Statement of Abdullah bin Az-Zubayr (Al-Muwatta & Al-Adab al-Mufrad).",
+      "fr": "Parole d'Abdullah ibn Az-Zoubayr (Al-Mouwatta et Al-Adab al-Moufrad)."
+    }
+  },
+  {
+    "id": "wc-7",
+    "category": "other",
+    "sub_category": "weather-crescent",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللَّهُ.",
+    "transliteration": "Allāhumma ahillahu ʿalaynā bil-yumni wal-īmāni was-salāmati wal-islām, rabbī wa rabbukallāh.",
+    "translations": {
+      "en": "Upon sighting the crescent moon: O Allah, let this new moon appear over us with blessing, faith, safety, and Islam. My Lord and your Lord is Allah.",
+      "fr": "À la vue du croissant de lune : Ô Allah, fais apparaître cette nouvelle lune sur nous avec bénédiction, foi, salut et Islam. Mon Seigneur et ton Seigneur est Allah."
+    },
+    "evidence": {
+      "ar": "رؤية الهلال (رواه الترمذي وحسّنه بعضهم).",
+      "en": "Sighting the new crescent moon (At-Tirmidhi; graded Hasan by some scholars).",
+      "fr": "À la vue du croissant lunaire (At-Tirmidhi ; jugé hassan par certains savants)."
+    }
+  }
+]

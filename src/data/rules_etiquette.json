@@ -1,0 +1,108 @@
+{
+  "sleep_etiquette": {
+    "title": {
+      "ar": "ما يُستحب قبل الذكر (آداب النوم)",
+      "en": "Recommended Etiquette Before Sleep",
+      "fr": "Bienséances recommandées avant de dormir"
+    },
+    "items": [
+      {
+        "id": "sleep-etiquette-1",
+        "title": {
+          "ar": "الوضوء والاضطجاع على الشق الأيمن",
+          "en": "Ablution (Wudu) and lying on the right side",
+          "fr": "Ablutions (Woudou) et se coucher sur le côté droit"
+        },
+        "text": {
+          "ar": "«إذا أتيت مضجعك فتوضأ وضوءك للصلاة، ثم اضطجع على شقك الأيمن»",
+          "en": "\"When you go to your bed, perform ablution like that for prayer, then lie down on your right side.\"",
+          "fr": "« Lorsque tu te rends à ta couche, fais tes ablutions comme pour la prière, puis couche-toi sur ton côté droit. »"
+        },
+        "evidence": {
+          "ar": "متفق عليه",
+          "en": "Agreed upon (Al-Bukhari & Muslim)",
+          "fr": "Rapporté par Al-Boukhari et Mouslim"
+        }
+      },
+      {
+        "id": "sleep-etiquette-2",
+        "title": {
+          "ar": "نفض الفراش",
+          "en": "Dusting off the bed",
+          "fr": "Secouer le lit avant de s'y coucher"
+        },
+        "text": {
+          "ar": "«إذا أوى أحدكم إلى فراشه فلينفض فراشه بداخلة إزاره، فإنه لا يدري ما خلفه عليه»",
+          "en": "\"When one of you goes to his bed, let him dust off his bed with the inside edge of his garment, for he does not know what came onto it after him.\"",
+          "fr": "« Lorsque l'un de vous se couche dans son lit, qu'il le secoue avec le pan intérieur de son vêtement, car il ne sait pas ce qui s'y est posé après lui. »"
+        },
+        "evidence": {
+          "ar": "متفق عليه",
+          "en": "Agreed upon (Al-Bukhari & Muslim)",
+          "fr": "Rapporté par Al-Boukhari et Mouslim"
+        }
+      }
+    ]
+  },
+  "important_rules": {
+    "title": {
+      "ar": "قواعد وآداب مهمة في الأذكار",
+      "en": "Important Rules & Etiquette of Adhkar",
+      "fr": "Règles et bienséances importantes des Adhkar"
+    },
+    "items": [
+      {
+        "id": "rule-1",
+        "title": {
+          "ar": "الأذكار المقيدة لا يُزاد فيها ولا يُغيَّر ترتيبها",
+          "en": "Bound adhkar are not altered in wording, count, or order",
+          "fr": "Ne pas modifier ni ajouter aux évocations liées à un nombre ou une forme précise"
+        },
+        "description": {
+          "ar": "لأنها مبنية على التوقيف، فالالتزام بالألفاظ والعدد الوارد هو الأفضل.",
+          "en": "Because they are based on prophetic revelation (tawqif); adhering strictly to the authentic wording and prescribed count is best.",
+          "fr": "Elles reposent sur la révélation prophétique ; il convient donc de s'en tenir exactement aux termes et aux nombres rapportés."
+        }
+      },
+      {
+        "id": "rule-2",
+        "title": {
+          "ar": "لا يُشترط ترتيب أذكار الصباح والمساء",
+          "en": "Fixed order is not required for Morning & Evening adhkar",
+          "fr": "L'ordre n'est pas obligatoire pour les Adhkar du matin et du soir"
+        },
+        "description": {
+          "ar": "لأنها لم ترد مرتبة عن النبي ﷺ، بخلاف الأذكار المقيدة بصيغة وعدد.",
+          "en": "Because they were not transmitted in a single fixed sequence from the Prophet ﷺ, unlike specific wordings tied to an exact form.",
+          "fr": "Car ils n'ont pas été rapportés dans un ordre figé par le Prophète ﷺ, contrairement aux formules liées à une occasion précise."
+        }
+      },
+      {
+        "id": "rule-3",
+        "title": {
+          "ar": "تنويع الصيغ",
+          "en": "Varying authentic wordings",
+          "fr": "Varier les formules authentiques"
+        },
+        "description": {
+          "ar": "إذا ورد أكثر من ذكر في موطن واحد فالسنة أن يأتي بهذا مرة وهذا مرة إحياءً للسنة، ولا يجمع بينها دائماً إلا في مواضع ورد فيها التكرار.",
+          "en": "When more than one authentic dhikr is reported for the same occasion, the Sunnah is to alternate between them to revive the Sunnah, rather than always combining them unless repetition is specified.",
+          "fr": "Lorsqu'il existe plusieurs formules pour une même occasion, la Sunna est d'alterner entre elles afin de faire vivre l'ensemble des invocations."
+        }
+      },
+      {
+        "id": "rule-4",
+        "title": {
+          "ar": "الأصل الإسرار في الأدعية والأذكار",
+          "en": "The default is quiet recitation",
+          "fr": "La règle de base est la récitation à voix basse"
+        },
+        "description": {
+          "ar": "ويُجهر في المواضع التي ورد فيها الجهر، مثل أذكار أدبار الصلوات والتكبير في العيدين والتلبية والسلام.",
+          "en": "Supplications and adhkar are generally said softly, while speaking aloud is practiced in occasions where it is specifically established, such as after obligatory prayers, Eid takbir, Talbiyah, and Salam.",
+          "fr": "On récite généralement les invocations à voix basse, sauf dans les occasions où la voix haute est établie, comme après les prières obligatoires, le Takbir des deux Aïds, la Talbiya et le Salam."
+        }
+      }
+    ]
+  }
+}

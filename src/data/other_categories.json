@@ -1,0 +1,119 @@
+[
+  {
+    "id": "after-prayer",
+    "title": {
+      "ar": "أذكار أدبار الصلوات",
+      "en": "Adhkar After Obligatory Prayers",
+      "fr": "Adhkar après les prières"
+    },
+    "icon": "Sparkles"
+  },
+  {
+    "id": "prayer",
+    "title": {
+      "ar": "أذكار الصلاة",
+      "en": "Adhkar During Prayer",
+      "fr": "Adhkar pendant la prière"
+    },
+    "icon": "Compass"
+  },
+  {
+    "id": "waking-up",
+    "title": {
+      "ar": "أذكار الاستيقاظ من النوم",
+      "en": "Adhkar Upon Waking Up",
+      "fr": "Adhkar au réveil"
+    },
+    "icon": "Sunrise"
+  },
+  {
+    "id": "wudu-mosque",
+    "title": {
+      "ar": "الوضوء والخلاء والمسجد",
+      "en": "Wudu, Restroom & Mosque",
+      "fr": "Ablutions, toilettes et mosquée"
+    },
+    "icon": "Droplets"
+  },
+  {
+    "id": "home",
+    "title": {
+      "ar": "دخول البيت والخروج منه",
+      "en": "Entering & Leaving Home",
+      "fr": "Entrer et sortir de la maison"
+    },
+    "icon": "Home"
+  },
+  {
+    "id": "food-clothing",
+    "title": {
+      "ar": "الطعام والشراب واللباس",
+      "en": "Food, Drink & Clothing",
+      "fr": "Nourriture, boisson et vêtement"
+    },
+    "icon": "Utensils"
+  },
+  {
+    "id": "travel-market",
+    "title": {
+      "ar": "السوق والركوب والسفر ونزول المنزل",
+      "en": "Market, Riding, Travel & Stopping",
+      "fr": "Marché, monture, voyage et halte"
+    },
+    "icon": "Plane"
+  },
+  {
+    "id": "adhan-animals",
+    "title": {
+      "ar": "الأذان والديكة والحيوانات",
+      "en": "Adhan, Roosters & Animals",
+      "fr": "Adhan, coqs et animaux"
+    },
+    "icon": "Volume2"
+  },
+  {
+    "id": "weather-crescent",
+    "title": {
+      "ar": "المطر والريح والرعد والهلال",
+      "en": "Rain, Wind, Thunder & Crescent",
+      "fr": "Pluie, vent, tonnerre et croissant"
+    },
+    "icon": "CloudRain"
+  },
+  {
+    "id": "sneeze-salam-illness",
+    "title": {
+      "ar": "العطسة والسلام والمرض",
+      "en": "Sneezing, Salam & Illness",
+      "fr": "Éternuement, Salam et maladie"
+    },
+    "icon": "HeartHandshake"
+  },
+  {
+    "id": "distress-calamity",
+    "title": {
+      "ar": "الكرب والهم والخوف والمصيبة والرؤيا",
+      "en": "Distress, Worry, Fear, Calamity & Dreams",
+      "fr": "Détresse, souci, peur, épreuve et rêves"
+    },
+    "icon": "Shield"
+  },
+  {
+    "id": "gathering-istikhara",
+    "title": {
+      "ar": "كفارة المجلس ودعاء الاستخارة",
+      "en": "Expiation of Gathering & Istikhara",
+      "fr": "Expiation de l'assemblée et Istikhara"
+    },
+    "icon": "BookOpen"
+  },
+  {
+    "id": "taawudh",
+    "title": {
+      "ar": "التعوذ",
+      "en": "Seeking Refuge (Ta'awwudh)",
+      "fr": "Demande de protection (Ta'awwoudh)"
+    },
+    "icon": "Shield"
+  }
+]

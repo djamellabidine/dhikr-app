@@ -1,0 +1,52 @@
+[
+  {
+    "id": "dc-1",
+    "category": "other",
+    "sub_category": "distress-calamity",
+    "count": 1,
+    "arabic_text": "لَا إِلَٰهَ إِلَّا اللَّهُ الْعَلِيُّ الْحَلِيمُ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ السَّبْعِ وَرَبُّ الْعَرْشِ الْكَرِيمِ.",
+    "transliteration": "Lā ilāha illallāhul-ʿAliyyul-Ḥalīm, lā ilāha illallāhu rabbul-ʿarshil-ʿaẓīm, lā ilāha illallāhu rabbus-samāwātis-sabʿi wa rabbul-ʿarshil-karīm.",
+    "translations": { "en": "Supplication of distress: There is no deity except Allah, the Most High, the Forbearing. There is no deity except Allah, Lord of the Mighty Throne. There is no deity except Allah, Lord of the seven heavens and Lord of the Noble Throne.", "fr": "Invocation dans la détresse : Il n'y a de divinité qu'Allah, le Très-Haut, le Longanime. Il n'y a de divinité qu'Allah, Seigneur du Trône immense. Il n'y a de divinité qu'Allah, Seigneur des sept cieux et Seigneur du Noble Trône." },
+    "evidence": { "ar": "دعاء الكرب (متفق عليه).", "en": "Supplication in distress (Agreed upon).", "fr": "Invocation dans la détresse (Al-Boukhari et Mouslim)." }
+  },
+  {
+    "id": "dc-2",
+    "category": "other",
+    "sub_category": "distress-calamity",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ إِنِّي عَبْدُكَ وَابْنُ عَبْدِكَ وَابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَدًا مِنْ خَلْقِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الْغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ الْقُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلَاءَ حُزْنِي، وَذَهَابَ هَمِّي.",
+    "transliteration": "Allāhumma innī ʿabduka wabnu ʿabdika wabnu amatik, nāṣiyatī biyadik, māḍin fiyya ḥukmuk, ʿadlun fiyya qaḍāʾuk, asʾaluka bikullismin huwa laka sammayta bihi nafsak, aw anzaltahu fī kitābik, aw ʿallamtahu aḥadan min khalqik, awistaʾtharta bihi fī ʿilmil-ghaybi ʿindak, an tajʿalal-Qurʾāna rabīʿa qalbī, wa nūra ṣadrī, wa jalāʾa ḥuznī, wa dhahāba hammī.",
+    "translations": { "en": "For anxiety and sorrow: O Allah, I am Your servant, son of Your servant, son of Your maidservant; my forelock is in Your hand, Your command over me is forever executed and Your decree over me is just. I ask You by every name belonging to You which You named Yourself with, or revealed in Your Book, or taught to any of Your creation, or preserved in the knowledge of the unseen with You, that You make the Quran the spring of my heart, the light of my chest, the remover of my sadness, and the reliever of my anxiety.", "fr": "Contre le souci et la tristesse : Ô Allah, je suis Ton serviteur, fils de Ton serviteur et fils de Ta servante ; mon toupet est dans Ta main, Ton jugement sur moi s'accomplit et Ton décret à mon égard est juste. Je Te demande par chacun de Tes noms par lequel Tu T'es nommé, ou que Tu as révélé dans Ton Livre, ou que Tu as enseigné à l'une de Tes créatures, ou que Tu as gardé dans Ta science de l'invisible, de faire du Coran le printemps de mon cœur, la lumière de ma poitrine, le remède à ma tristesse et la dissipation de mon souci." },
+    "evidence": { "ar": "دعاء الهم والحزن (رواه أحمد وابن حبان والحاكم).", "en": "Supplication for worry and sorrow (Ahmad, Ibn Hibban & Al-Hakim).", "fr": "Invocation contre le souci et la tristesse (Ahmad, Ibn Hibban et Al-Hakim)." }
+  },
+  {
+    "id": "dc-3",
+    "category": "other",
+    "sub_category": "distress-calamity",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ إِنَّا نَجْعَلُكَ فِي نُحُورِهِمْ، وَنَعُوذُ بِكَ مِنْ شُرُورِهِمْ.",
+    "transliteration": "Allāhumma innā najʿaluka fī nuḥūrihim, wa naʿūdhu bika min shurūrihim.",
+    "translations": { "en": "When fearing people's harm: O Allah, we place You before them and we seek refuge in You from their evil.", "fr": "Face à une crainte d'autrui : Ô Allah, nous Te plaçons face à eux et nous cherchons refuge auprès de Toi contre leur mal." },
+    "evidence": { "ar": "الخوف من قوم (رواه أبو داود والنسائي بسند صحيح).", "en": "When fearing a group of people (Abu Dawud & An-Nasa'i, authentic chain).", "fr": "Lorsqu'on craint des gens (Abou Dawoud et An-Nasa'i, chaîne authentique)." }
+  },
+  {
+    "id": "dc-4",
+    "category": "other",
+    "sub_category": "distress-calamity",
+    "count": 1,
+    "arabic_text": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ.\n(وعند فقد عزيز): اللَّهُمَّ اغْفِرْ لَهُ وَارْفَعْ دَرَجَتَهُ فِي الْمَهْدِيِّينَ، وَاخْلُفْهُ فِي عَقِبِهِ فِي الْغَابِرِينَ، وَاغْفِرْ لَنَا وَلَهُ يَا رَبَّ الْعَالَمِينَ، وَافْسَحْ لَهُ فِي قَبْرِهِ وَنَوِّرْ لَهُ فِيهِ.",
+    "transliteration": "Innā lillāhi wa innā ilayhi rājiʿūn. Allāhummagh-fir lahu warfaʿ darajatahu fil-mahdiyyīn, wakhlufhu fī ʿaqibihi fil-ghābirīn, waghfir lanā wa lahu yā Rabbal-ʿālamīn, wafsaḥ lahu fī qabrihi wa nawwir lahu fīh.",
+    "translations": { "en": "Upon calamity: Indeed, to Allah we belong and to Him we shall return. (Upon losing a loved one): O Allah, forgive him, elevate his station among those who are guided, and succeed him in his descendants who remain. Forgive us and him, O Lord of the worlds; widen his grave for him and illuminate it for him.", "fr": "Lors d'une épreuve : Certes, nous appartenons à Allah et c'est vers Lui que nous retournerons. (Lors de la perte d'un proche) : Ô Allah, pardonne-lui, élève son rang parmi les bien-guidés et prends soin de sa descendance. Pardonne-nous ainsi qu'à lui, Ô Seigneur des mondes, élargis-lui sa tombe et illumine-la pour lui." },
+    "evidence": { "ar": "عند المصيبة وفقد عزيز (رواه مسلم).", "en": "Upon calamity and bereavement (Narrated by Muslim).", "fr": "Lors d'une épreuve et d'un deuil (Rapporté par Mouslim)." }
+  },
+  {
+    "id": "dc-5",
+    "category": "other",
+    "sub_category": "distress-calamity",
+    "count": 1,
+    "arabic_text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ.\n(يبصق عن يساره ثلاثاً، ويستعيذ بالله من الشيطان ومن شر ما رأى، ويتحول عن جنبه الذي كان عليه).",
+    "transliteration": "Aʿūdhu billāhi minash-shayṭānir-rajīm. (Lightly spit to the left 3 times, seek refuge in Allah from Satan and the evil of the dream, and turn onto the other side).",
+    "translations": { "en": "Upon seeing a disliked dream: Seek refuge in Allah from the accursed Satan, lightly spit to the left three times, seek refuge from the evil of what was seen, and turn over to the other side.", "fr": "Après un mauvais rêve : Chercher refuge auprès d'Allah contre Satan le lapidé, souffler légèrement à gauche trois fois, demander protection contre le mal du rêve et changer de côté." },
+    "evidence": { "ar": "الرؤيا المكروهة (رواه مسلم).", "en": "Upon having an unpleasant dream (Narrated by Muslim).", "fr": "En cas de rêve désagréable (Rapporté par Mouslim)." }
+  }
+]

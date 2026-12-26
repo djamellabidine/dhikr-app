@@ -1,0 +1,82 @@
+[
+  {
+    "id": "wm-1",
+    "category": "other",
+    "sub_category": "wudu-mosque",
+    "count": 1,
+    "arabic_text": "بِسْمِ اللَّهِ.",
+    "transliteration": "Bismillāh.",
+    "translations": { "en": "Before Wudu: In the name of Allah.", "fr": "Avant les ablutions : Au nom d'Allah." },
+    "evidence": { "ar": "قبل الوضوء (رواه أبو داود وابن ماجه).", "en": "Before performing ablution (Abu Dawud & Ibn Majah).", "fr": "Avant d'accomplir les ablutions (Abou Dawoud et Ibn Majah)." }
+  },
+  {
+    "id": "wm-2",
+    "category": "other",
+    "sub_category": "wudu-mosque",
+    "count": 1,
+    "arabic_text": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ.",
+    "transliteration": "Ashhadu an lā ilāha illallāhu waḥdahu lā sharīka lah, wa ashhadu anna Muḥammadan ʿabduhu wa rasūluh, Allāhummaj-ʿalnī minat-tawwābīna waj-ʿalnī minal-mutaṭahhirīn.",
+    "translations": { "en": "After Wudu: I bear witness that none has the right to be worshipped except Allah alone, without partner, and I bear witness that Muhammad is His servant and Messenger. O Allah, make me among those who turn to You in repentance and make me among those who purify themselves.", "fr": "Après les ablutions : J'atteste qu'il n'y a de divinité qu'Allah Seul sans associé, et j'atteste que Mouhammad est Son serviteur et Messager. Ô Allah, mets-moi au nombre de ceux qui se repentent et de ceux qui se purifient." },
+    "evidence": { "ar": "بعد الوضوء (رواه مسلم والترمذي).", "en": "After performing ablution (Muslim & At-Tirmidhi).", "fr": "Après les ablutions (Mouslim et At-Tirmidhi)." }
+  },
+  {
+    "id": "wm-3",
+    "category": "other",
+    "sub_category": "wudu-mosque",
+    "count": 1,
+    "arabic_text": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ.",
+    "transliteration": "Subḥānaka Allāhumma wa biḥamdik, ashhadu an lā ilāha illā ant, astaghfiruka wa atūbu ilayk.",
+    "translations": { "en": "After Wudu: Glory be to You, O Allah, and praise be to You. I bear witness that there is no deity except You; I seek Your forgiveness and repent to You.", "fr": "Après les ablutions : Gloire et louange à Toi, Ô Allah. J'atteste qu'il n'y a de divinité que Toi ; je Te demande pardon et je me repens à Toi." },
+    "evidence": { "ar": "بعد الوضوء (رواه النسائي والحاكم).", "en": "After performing ablution (An-Nasa'i & Al-Hakim).", "fr": "Après les ablutions (An-Nasa'i et Al-Hakim)." }
+  },
+  {
+    "id": "wm-4",
+    "category": "other",
+    "sub_category": "wudu-mosque",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ.",
+    "transliteration": "Allāhumma innī aʿūdhu bika minal-khubuthi wal-khabāʾith.",
+    "translations": { "en": "Upon entering the restroom: O Allah, I seek refuge in You from male and female evil spirits.", "fr": "En entrant aux toilettes : Ô Allah, je cherche refuge auprès de Toi contre les démons mâles et femelles." },
+    "evidence": { "ar": "دخول الخلاء (متفق عليه).", "en": "Entering the restroom (Agreed upon).", "fr": "En entrant aux toilettes (Al-Boukhari et Mouslim)." }
+  },
+  {
+    "id": "wm-5",
+    "category": "other",
+    "sub_category": "wudu-mosque",
+    "count": 1,
+    "arabic_text": "غُفْرَانَكَ.",
+    "transliteration": "Ghufrānak.",
+    "translations": { "en": "Upon leaving the restroom: I seek Your forgiveness.", "fr": "En sortant des toilettes : Je implore Ton pardon." },
+    "evidence": { "ar": "الخروج من الخلاء (رواه أبو داود والترمذي).", "en": "Leaving the restroom (Abu Dawud & At-Tirmidhi).", "fr": "En sortant des toilettes (Abou Dawoud et At-Tirmidhi)." }
+  },
+  {
+    "id": "wm-6",
+    "category": "other",
+    "sub_category": "wudu-mosque",
+    "count": 1,
+    "arabic_text": "بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ.",
+    "transliteration": "Bismillāh, waṣ-ṣalātu was-salāmu ʿalā Rasūlillāh, Allāhummaf-taḥ lī abwāba raḥmatik.",
+    "translations": { "en": "Upon entering the mosque: In the name of Allah, and peace and blessings upon the Messenger of Allah. O Allah, open for me the gates of Your mercy.", "fr": "En entrant à la mosquée : Au nom d'Allah, prière et salut sur le Messager d'Allah. Ô Allah, ouvre-moi les portes de Ta miséricorde." },
+    "evidence": { "ar": "دخول المسجد: يسلم على النبي ﷺ ثم يقول اللهم افتح لي أبواب رحمتك (رواه مسلم).", "en": "Entering the mosque: send peace upon the Prophet ﷺ then say 'O Allah, open for me the gates of Your mercy' (Muslim).", "fr": "Entrer à la mosquée : saluer le Prophète ﷺ puis dire 'Ô Allah, ouvre-moi les portes de Ta miséricorde' (Mouslim)." }
+  },
+  {
+    "id": "wm-7",
+    "category": "other",
+    "sub_category": "wudu-mosque",
+    "count": 1,
+    "arabic_text": "أَعُوذُ بِاللَّهِ الْعَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ.",
+    "transliteration": "Aʿūdhu billāhil-ʿAẓīm, wa biwajhihil-karīm, wa sulṭānihil-qadīm, minash-shayṭānir-rajīm.",
+    "translations": { "en": "Upon entering the mosque: I seek refuge in Allah, the Supreme, in His noble Face, and in His eternal authority, from the accursed Satan.", "fr": "En entrant à la mosquée : Je cherche refuge auprès d'Allah le Tout-Puissant, par Sa noble Face et Son autorité éternelle, contre Satan le lapidé." },
+    "evidence": { "ar": "دخول المسجد (رواه أبو داود).", "en": "Entering the mosque (Narrated by Abu Dawud).", "fr": "En entrant à la mosquée (Rapporté par Abou Dawoud)." }
+  },
+  {
+    "id": "wm-8",
+    "category": "other",
+    "sub_category": "wudu-mosque",
+    "count": 1,
+    "arabic_text": "بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ.",
+    "transliteration": "Bismillāh, waṣ-ṣalātu was-salāmu ʿalā Rasūlillāh, Allāhumma innī asʾaluka min faḍlik, Allāhummaʿ-ṣimnī minash-shayṭānir-rajīm.",
+    "translations": { "en": "Upon leaving the mosque: In the name of Allah, and peace and blessings upon the Messenger of Allah. O Allah, I ask You from Your bounty. O Allah, protect me from the accursed Satan.", "fr": "En sortant de la mosquée : Au nom d'Allah, prière et salut sur le Messager d'Allah. Ô Allah, je Te demande de Ta grâce. Ô Allah, protège-moi contre Satan le lapidé." },
+    "evidence": { "ar": "الخروج من المسجد (رواه مسلم وابن ماجه).", "en": "Leaving the mosque (Narrated by Muslim & Ibn Majah).", "fr": "En sortant de la mosquée (Rapporté par Mouslim et Ibn Majah)." }
+  }
+]

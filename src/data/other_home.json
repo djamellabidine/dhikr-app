@@ -1,0 +1,36 @@
+[
+  {
+    "id": "home-2",
+    "category": "other",
+    "sub_category": "home",
+    "count": 1,
+    "arabic_text": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.",
+    "transliteration": "Bismillāh, tawakkaltu ʿalallāh, lā ḥawla wa lā quwwata illā billāh.",
+    "translations": {
+      "en": "Upon leaving home: In the name of Allah, I place my trust in Allah; there is no power and no strength except with Allah.",
+      "fr": "En sortant de la maison : Au nom d'Allah, je place ma confiance en Allah ; il n'y a de force ni de puissance qu'en Allah."
+    },
+    "evidence": {
+      "ar": "الخروج من البيت: يُقال حينئذ: هُديتَ وكُفيتَ ووُقيتَ (رواه أبو داود).",
+      "en": "Leaving home: It is said to him then: 'You are guided, sufficed, and protected.' (Abu Dawud).",
+      "fr": "Sortir de la maison : Il lui est dit alors : « Tu es guidé, suffi et protégé. » (Abou Dawoud)."
+    }
+  },
+  {
+    "id": "home-3",
+    "category": "other",
+    "sub_category": "home",
+    "count": 1,
+    "arabic_text": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نَزِلَّ أَوْ نَضِلَّ، أَوْ نَظْلِمَ أَوْ نُظْلَمَ، أَوْ نَجْهَلَ أَوْ يُجْهَلَ عَلَيْنَا.",
+    "transliteration": "Bismillāhi tawakkaltu ʿalallāh, Allāhumma innā naʿūdhu bika min an nazilla aw naḍill, aw naẓlima aw nuẓlam, aw najhala aw yujhala ʿalaynā.",
+    "translations": {
+      "en": "Upon leaving home: In the name of Allah, I place my trust in Allah. O Allah, we seek refuge in You from slipping or going astray, from wronging or being wronged, and from acting foolishly or being treated foolishly.",
+      "fr": "En sortant de la maison : Au nom d'Allah, je place ma confiance en Allah. Ô Allah, nous cherchons refuge auprès de Toi contre le fait de glisser ou de nous égarer, de commettre une injustice ou d'en subir une, d'agir avec ignorance ou d'en être victimes."
+    },
+    "evidence": {
+      "ar": "عن أم سلمة رضي الله عنها (رواه أبو داود والترمذي والنسائي).",
+      "en": "Narrated by Umm Salamah (Abu Dawud, At-Tirmidhi & An-Nasa'i).",
+      "fr": "Rapporté par Oumm Salama (Abou Dawoud, At-Tirmidhi et An-Nasa'i)."
+    }
+  }
+]

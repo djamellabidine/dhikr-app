@@ -1,0 +1,19 @@
+[
+  {
+    "id": "tw-1",
+    "category": "other",
+    "sub_category": "taawudh",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبُخْلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ، وَأَعُوذُ بِكَ مِنْ أَنْ أُرَدَّ إِلَى أَرْذَلِ الْعُمُرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الدُّنْيَا، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ.",
+    "transliteration": "Allāhumma innī aʿūdhu bika minal-bukhl, wa aʿūdhu bika minal-jubn, wa aʿūdhu bika min an uradda ilā ardhalil-ʿumur, wa aʿūdhu bika min fitnatid-dunyā, wa aʿūdhu bika min ʿadhābil-qabr.",
+    "translations": {
+      "en": "O Allah, I seek refuge in You from miserliness, from cowardice, from being returned to the feeblest of old age, from the trials of this world, and from the punishment of the grave.",
+      "fr": "Ô Allah, je cherche refuge auprès de Toi contre l'avarice, contre la lâcheté, contre le fait d'être ramené à l'âge le plus vil, contre les tentations de ce monde et contre le châtiment de la tombe."
+    },
+    "evidence": {
+      "ar": "رواه البخاري عن سعد بن أبي وقاص رضي الله عنه.",
+      "en": "Narrated by Al-Bukhari from Sa'd bin Abi Waqqas.",
+      "fr": "Rapporté par Al-Boukhari d'après Sa'd ibn Abi Waqqas."
+    }
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "wu-1",
+    "category": "other",
+    "sub_category": "waking-up",
+    "count": 1,
+    "arabic_text": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.",
+    "transliteration": "Al-ḥamdu lillāhilladhī aḥyānā baʿda mā amātanā wa ilayhin-nushūr.",
+    "translations": {
+      "en": "Upon waking up: All praise is for Allah who gave us life after having taken it from us, and unto Him is the resurrection.",
+      "fr": "Au réveil : Louange à Allah qui nous a rendu la vie après nous avoir fait mourir, et c'est vers Lui que se fera la résurrection."
+    },
+    "evidence": {
+      "ar": "أول ما يقوله إذا استيقظ (رواه البخاري ومسلم).",
+      "en": "First words spoken upon waking up (Al-Bukhari & Muslim).",
+      "fr": "Premières paroles au réveil (Al-Boukhari et Mouslim)."
+    }
+  },
+  {
+    "id": "wu-2",
+    "category": "other",
+    "sub_category": "waking-up",
+    "count": 1,
+    "arabic_text": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، رَبِّ اغْفِرْ لِي.",
+    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu, wa huwa ʿalā kulli shayʾin qadīr, subḥānallāh, wal-ḥamdu lillāh, wa lā ilāha illallāh, wallāhu akbar, wa lā ḥawla wa lā quwwata illā billāh, rabbigh-fir lī.",
+    "translations": {
+      "en": "When waking during the night: None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise, and He is over all things omnipotent. Glory be to Allah, praise be to Allah, there is no deity except Allah, Allah is the Greatest, and there is no power and no strength except with Allah. My Lord, forgive me.",
+      "fr": "En se réveillant la nuit : Il n'y a de divinité qu'Allah Seul sans associé ; à Lui la royauté et la louange, et Il est Omnipotent sur toute chose. Gloire à Allah, louange à Allah, il n'y a de divinité qu'Allah, Allah est le Plus Grand, il n'y a de force ni de puissance qu'en Allah. Seigneur, pardonne-moi."
+    },
+    "evidence": {
+      "ar": "إذا تعارّ من الليل، ثم يدعو، استُجيب له، فإن توضأ وصلى قُبلت صلاته (رواه البخاري).",
+      "en": "Whoever wakes during the night and says this, then supplicates, will be answered; and if they perform ablution and pray, their prayer will be accepted (Al-Bukhari).",
+      "fr": "Quiconque se réveille la nuit, prononce ces paroles et invoque sera exaucé ; et s'il fait ses ablutions et prie, sa prière sera acceptée (Al-Boukhari)."
+    }
+  },
+  {
+    "id": "wu-4",
+    "category": "other",
+    "sub_category": "waking-up",
+    "count": 1,
+    "arabic_text": "لَا إِلَٰهَ إِلَّا اللَّهُ الْوَاحِدُ الْقَهَّارُ، رَبُّ السَّمَاوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا، الْعَزِيزُ الْغَفَّارُ.",
+    "transliteration": "Lā ilāha illallāhul-Wāḥidul-Qahhār, rabbus-samāwāti wal-arḍi wa mā baynahumā, al-ʿAzīzul-Ghaffār.",
+    "translations": {
+      "en": "When turning over in bed at night: There is no deity except Allah, the One, the Subduer, Lord of the heavens and the earth and whatever is between them, the Exalted in Might, the Perpetual Forgiver.",
+      "fr": "En se retournant dans son lit la nuit : Il n'y a de divinité qu'Allah, l'Unique, le Dominateur suprême, Seigneur des cieux, de la terre et de ce qui est entre eux, le Tout-Puissant, le Grand Pardonneur."
+    },
+    "evidence": {
+      "ar": "إذا تقلّب في الفراش (رواه النسائي وابن حبان).",
+      "en": "When tossing and turning in bed (An-Nasa'i & Ibn Hibban).",
+      "fr": "En se retournant dans son lit (An-Nasa'i et Ibn Hibban)."
+    }
+  }
+]

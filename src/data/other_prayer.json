@@ -1,0 +1,99 @@
+[
+  {
+    "id": "pr-1",
+    "category": "other",
+    "sub_category": "prayer",
+    "count": 1,
+    "arabic_text": "وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيفًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ، إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ لَا شَرِيكَ لَهُ، وَبِذَٰلِكَ أُمِرْتُ وَأَنَا أَوَّلُ الْمُسْلِمِينَ، اللَّهُمَّ أَنْتَ الْمَلِكُ لَا إِلَٰهَ إِلَّا أَنْتَ، أَنْتَ رَبِّي وَأَنَا عَبْدُكَ، ظَلَمْتُ نَفْسِي وَاعْتَرَفْتُ بِذَنْبِي، فَاغْفِرْ لِي ذُنُوبِي جَمِيعًا، لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، وَاهْدِنِي لِأَحْسَنِ الْأَخْلَاقِ لَا يَهْدِي لِأَحْسَنِهَا إِلَّا أَنْتَ، وَاصْرِفْ عَنِّي سَيِّئَهَا لَا يَصْرِفُ عَنِّي سَيِّئَهَا إِلَّا أَنْتَ، لَبَّيْكَ وَسَعْدَيْكَ، وَالْخَيْرُ كُلُّهُ فِي يَدَيْكَ، وَالشَّرُّ لَيْسَ إِلَيْكَ، أَنَا بِكَ وَإِلَيْكَ، تَبَارَكْتَ وَتَعَالَيْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ.",
+    "transliteration": "Wajjahtu wajhiya lilladhī faṭaras-samāwāti wal-arḍa ḥanīfan wa mā ana minal-mushrikīn, inna ṣalātī wa nusukī wa maḥyāya wa mamātī lillāhi rabbil-ʿālamīna lā sharīka lah, wa bidhālika umirtu wa ana awwalul-muslimīn. Allāhumma antal-maliku lā ilāha illā ant, anta rabbī wa ana ʿabduk, ẓalamtu nafsī waʿtaraftu bidhanbī, faghfir lī dhunūbī jamīʿan, lā yaghfirudh-dhunūba illā ant, wahdinī li-aḥsanil-akhlāqi lā yahdī li-aḥsanihā illā ant, waṣrif ʿannī sayyiʾahā lā yaṣrifu ʿannī sayyiʾahā illā ant, labbayka wa saʿdayk, wal-khayru kulluhu fī yadayk, wash-sharru laysa ilayk, ana bika wa ilayk, tabārakta wa taʿālayt, astaghfiruka wa atūbu ilayk.",
+    "translations": {
+      "en": "Opening supplication (Istiftah): I have turned my face toward He who created the heavens and the earth, inclining toward truth, and I am not of those who associate others with Allah. Indeed, my prayer, my rites of sacrifice, my living and my dying are for Allah, Lord of the worlds. No partner has He. And this I have been commanded, and I am the first of the Muslims. O Allah, You are the Sovereign, none has the right to be worshipped except You. You are my Lord and I am Your servant. I have wronged myself and acknowledged my sin, so forgive all my sins, for none forgives sins except You. Guide me to the best of character, for none guides to the best of it except You, and turn away from me its evil, for none turns away its evil except You. Here I am at Your service; all good is in Your hands, and evil is not attributed to You. I exist by You and return to You. Blessed and Exalted are You; I seek Your forgiveness and repent to You.",
+      "fr": "Invocation d'ouverture (Istiftah) : J'oriente mon visage vers Celui qui a créé les cieux et la terre, en pur monothéiste, et je ne suis pas du nombre des associateurs. Ma prière, mes actes de dévotion, ma vie et ma mort appartiennent à Allah, Seigneur des mondes, sans associé. Voilà ce qui m'a été ordonné et je suis le premier des musulmans. Ô Allah, Tu es le Souverain, nulle divinité sauf Toi. Tu es mon Seigneur et je suis Ton serviteur. J'ai commis du tort envers moi-même et je reconnais mon péché ; pardonne-moi tous mes péchés, car nul autre que Toi ne pardonne les péchés. Guide-moi vers les meilleurs comportements et éloigne de moi les mauvais. Me voici à Ton service, tout le bien est entre Tes mains et le mal ne T'est pas attribué. Béni et Exalté sois-Tu, je Te demande pardon et je me repens à Toi."
+    },
+    "evidence": {
+      "ar": "الاستفتاح — رواه مسلم عن علي بن أبي طالب رضي الله عنه.",
+      "en": "Opening supplication — Narrated by Muslim from Ali bin Abi Talib.",
+      "fr": "Invocation d'ouverture — Rapporté par Mouslim d'après Ali ibn Abi Talib."
+    }
+  },
+  {
+    "id": "pr-2",
+    "category": "other",
+    "sub_category": "prayer",
+    "count": 3,
+    "arabic_text": "سُبْحَانَ رَبِّيَ الْعَظِيمِ.",
+    "transliteration": "Subḥāna rabbiyal-ʿAẓīm.",
+    "translations": { "en": "In bowing (Ruku'): Glory be to my Lord, the Supreme (3 times or more; minimum once).", "fr": "Dans l'inclinaison (Roukou') : Gloire à mon Seigneur, le Tout-Puissant (3 fois ou plus, au minimum une fois)." },
+    "evidence": { "ar": "في الركوع (3 مرات أو أكثر، وأقلها مرة).", "en": "During bowing (Ruku'): 3 times or more (minimum once).", "fr": "Pendant l'inclinaison : 3 fois ou plus (minimum une fois)." }
+  },
+  {
+    "id": "pr-3",
+    "category": "other",
+    "sub_category": "prayer",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ لَكَ رَكَعْتُ، وَبِكَ آمَنْتُ، وَلَكَ أَسْلَمْتُ، خَشَعَ لَكَ سَمْعِي وَبَصَرِي وَمُخِّي وَعَظْمِي وَعَصَبِي.",
+    "transliteration": "Allāhumma laka rakaʿtu, wa bika āmantu, wa laka aslamtu, khashaʿa laka samʿī wa baṣarī wa mukhkhī wa ʿaẓmī wa ʿaṣabī.",
+    "translations": { "en": "In bowing: O Allah, to You I have bowed, in You I have believed, and to You I have submitted. My hearing, my sight, my mind, my bones, and my sinews have humbled themselves to You.", "fr": "Dans l'inclinaison : Ô Allah, devant Toi je me suis incliné, en Toi j'ai cru, à Toi je me suis soumis. Mon ouïe, ma vue, mon cerveau, mes os et mes nerfs se sont humiliés devant Toi." },
+    "evidence": { "ar": "من أذكار الركوع الثابتة (رواه مسلم).", "en": "Established remembrance during bowing (Muslim).", "fr": "Évocation authentique de l'inclinaison (Mouslim)." }
+  },
+  {
+    "id": "pr-4",
+    "category": "other",
+    "sub_category": "prayer",
+    "count": 1,
+    "arabic_text": "سُبْحَانَكَ رَبِّي وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي.",
+    "transliteration": "Subḥānaka rabbī wa biḥamdik, Allāhummagh-fir lī.",
+    "translations": { "en": "In bowing or prostration: Glory be to You, my Lord, and praise be to You; O Allah, forgive me.", "fr": "Dans l'inclinaison ou la prosternation : Gloire et louange à Toi, mon Seigneur ; Ô Allah, pardonne-moi." },
+    "evidence": { "ar": "يُقال في الركوع والسجود (متفق عليه).", "en": "Said in bowing and prostration (Agreed upon).", "fr": "Dit dans l'inclinaison et la prosternation (Al-Boukhari et Mouslim)." }
+  },
+  {
+    "id": "pr-5",
+    "category": "other",
+    "sub_category": "prayer",
+    "count": 1,
+    "arabic_text": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ مِلْءَ السَّمَاوَاتِ وَمِلْءَ الْأَرْضِ وَمِلْءَ مَا بَيْنَهُمَا وَمِلْءَ مَا شِئْتَ مِنْ شَيْءٍ بَعْدُ.",
+    "transliteration": "Samiʿallāhu liman ḥamidah, rabbanā wa lakal-ḥamdu milʾas-samāwāti wa milʾal-arḍi wa milʾa mā baynahumā wa milʾa mā shiʾta min shayʾin baʿd.",
+    "translations": { "en": "Rising from bowing: Allah hears whoever praises Him. Our Lord, to You belongs all praise, filling the heavens, filling the earth, filling whatever is between them, and filling whatever else You will.", "fr": "En se relevant de l'inclinaison : Allah entend celui qui Le loue. Notre Seigneur, à Toi la louange, autant que ce qui remplit les cieux, la terre, ce qui est entre eux et tout ce que Tu veux ensuite." },
+    "evidence": { "ar": "الرفع من الركوع (رواه مسلم).", "en": "Rising from bowing (Narrated by Muslim).", "fr": "En se relevant de l'inclinaison (Mouslim)." }
+  },
+  {
+    "id": "pr-6",
+    "category": "other",
+    "sub_category": "prayer",
+    "count": 3,
+    "arabic_text": "سُبْحَانَ رَبِّيَ الْأَعْلَى.",
+    "transliteration": "Subḥāna rabbiyal-Aʿlā.",
+    "translations": { "en": "In prostration (Sujud): Glory be to my Lord, the Most High (3 times or more).", "fr": "Dans la prosternation (Soujoud) : Gloire à mon Seigneur, le Très-Haut (3 fois ou plus)." },
+    "evidence": { "ar": "في السجود (3 مرات أو أكثر).", "en": "During prostration (3 times or more).", "fr": "Pendant la prosternation (3 fois ou plus)." }
+  },
+  {
+    "id": "pr-7",
+    "category": "other",
+    "sub_category": "prayer",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ لَكَ سَجَدْتُ، وَبِكَ آمَنْتُ، وَلَكَ أَسْلَمْتُ، سَجَدَ وَجْهِيَ لِلَّذِي خَلَقَهُ وَصَوَّرَهُ وَشَقَّ سَمْعَهُ وَبَصَرَهُ، تَبَارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ.",
+    "transliteration": "Allāhumma laka sajadtu, wa bika āmantu, wa laka aslamtu, sajada wajhiya lilladhī khalaqahu wa ṣawwarahu wa shaqqa samʿahu wa baṣarah, tabārakallāhu aḥsanul-khāliqīn.",
+    "translations": { "en": "In prostration: O Allah, to You I have prostrated, in You I have believed, and to You I have submitted. My face has prostrated to He who created it, fashioned it, and brought forth its hearing and sight; blessed be Allah, the Best of Creators.", "fr": "Dans la prosternation : Ô Allah, devant Toi je me suis prosterné, en Toi j'ai cru et à Toi je me suis soumis. Mon visage s'est prosterné devant Celui qui l'a créé, façonné et doté de son ouïe et de sa vue ; béni soit Allah, le Meilleur des créateurs." },
+    "evidence": { "ar": "من أذكار السجود الثابتة (رواه مسلم).", "en": "Established remembrance during prostration (Muslim).", "fr": "Évocation authentique de la prosternation (Mouslim)." }
+  },
+  {
+    "id": "pr-8",
+    "category": "other",
+    "sub_category": "prayer",
+    "count": 1,
+    "arabic_text": "رَبِّ اغْفِرْ لِي.",
+    "transliteration": "Rabbigh-fir lī.",
+    "translations": { "en": "Between the two prostrations: My Lord, forgive me.", "fr": "Entre les deux prosternations : Seigneur, pardonne-moi." },
+    "evidence": { "ar": "بين السجدتين (رواه أبو داود والنسائي).", "en": "Between the two prostrations (Abu Dawud & An-Nasa'i).", "fr": "Entre les deux prosternations (Abou Dawoud et An-Nasa'i)." }
+  },
+  {
+    "id": "pr-9",
+    "category": "other",
+    "sub_category": "prayer",
+    "count": 1,
+    "arabic_text": "اللَّهُمَّ اغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، وَمَا أَسْرَفْتُ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لَا إِلَٰهَ إِلَّا أَنْتَ.",
+    "transliteration": "Allāhummagh-fir lī mā qaddamtu wa mā akhkhart, wa mā asrartu wa mā aʿlant, wa mā asraft, wa mā anta aʿlamu bihi minnī, antal-muqaddimu wa antal-muʾakhkhir, lā ilāha illā ant.",
+    "translations": { "en": "Before Salam: O Allah, forgive me what I have sent before and what I have left behind, what I have concealed and what I have done openly, what I have transgressed, and what You know better than I. You are the Advancer and the Delayer; there is no deity except You.", "fr": "Avant les salutations finales : Ô Allah, pardonne-moi mes fautes passées et futures, secrètes et apparentes, mes excès et ce que Tu sais mieux que moi. C'est Toi qui avances et qui retardes ; il n'y a de divinité que Toi." },
+    "evidence": { "ar": "قبل السلام (رواه مسلم).", "en": "Before the concluding Salam (Narrated by Muslim).", "fr": "Avant le Salam final (Rapporté par Mouslim)." }
+  }
+]
