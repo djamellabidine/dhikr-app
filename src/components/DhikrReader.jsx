@@ -470,17 +470,106 @@ export default function DhikrReader({
             </div>
           )}
 
-          {/* Main Dhikr Card (or embedded Surah Al-Mulk card inside Sleep Adhkar flow) */}
+          {/* Reference card to Surah Al-Mulk inside Sleep Adhkar & Duas tab */}
           {currentItem?.isSurahMulk && (
-            <SurahMulkReader
-              language={language}
-              t={t}
-              settings={settings}
-              onUpdateSettings={onUpdateSettings}
-              mulkRead={mulkRead}
-              onToggleMulkRead={handleMulkCompleteInFlow}
-              embedded
-            />
+            <div
+              className="rounded-3xl p-5 sm:p-7 shadow-sm flex flex-col gap-5"
+              style={{
+                backgroundColor: 'var(--bg-card)',
+                border: mulkRead
+                  ? '1.5px solid var(--accent-gold)'
+                  : '1px solid var(--border-color)',
+              }}
+            >
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <GoldenNumberBadge number={currentIndex + 1} size={34} />
+                  <span
+                    className="text-xs font-bold px-2.5 py-1 rounded-full"
+                    style={{
+                      backgroundColor: 'var(--accent-gold-soft)',
+                      color: 'var(--accent-gold)',
+                    }}
+                  >
+                    {t.mulk.versesCount}
+                  </span>
+                </div>
+                {mulkRead && (
+                  <CheckCircle2
+                    className="w-5 h-5 shrink-0"
+                    style={{ color: 'var(--accent-gold)' }}
+                  />
+                )}
+              </div>
+
+              <div className="text-center space-y-2 py-2">
+                <div
+                  className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center"
+                  style={{
+                    backgroundColor: 'var(--accent-gold-soft)',
+                    color: 'var(--accent-gold)',
+                  }}
+                >
+                  <BookOpen className="w-6 h-6" />
+                </div>
+                <h2
+                  className="text-xl sm:text-2xl font-bold font-arabic-script"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  {t.mulk.surahTitle}
+                </h2>
+                <p
+                  className="text-sm sm:text-base leading-relaxed max-w-md mx-auto"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {t.mulk.referenceNote}
+                </p>
+              </div>
+
+              <div
+                className="rounded-2xl p-3.5 text-xs sm:text-sm leading-relaxed"
+                style={{
+                  backgroundColor: 'var(--bg-evidence)',
+                  color: 'var(--text-secondary)',
+                }}
+              >
+                {t.mulk.referenceEvidence}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setSleepTab('mulk')}
+                  className="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition-opacity hover:opacity-90"
+                  style={{
+                    backgroundColor: 'var(--accent-primary)',
+                    color: '#FFFFFF',
+                  }}
+                >
+                  <BookOpen className="w-4 h-4 shrink-0" />
+                  <span>{t.mulk.openSurahBtn}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleMulkCompleteInFlow}
+                  className="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition-opacity hover:opacity-90"
+                  style={{
+                    backgroundColor: mulkRead
+                      ? 'var(--accent-gold-soft)'
+                      : 'var(--bg-subtle)',
+                    color: mulkRead
+                      ? 'var(--accent-gold)'
+                      : 'var(--text-primary)',
+                    border: mulkRead
+                      ? '1px solid var(--accent-gold)'
+                      : '1px solid var(--border-color)',
+                  }}
+                >
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>{mulkRead ? t.mulk.readCompleted : t.mulk.readDone}</span>
+                </button>
+              </div>
+            </div>
           )}
 
           {currentItem && !currentItem.isSurahMulk && (

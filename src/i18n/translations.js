@@ -77,6 +77,9 @@ export const translations = {
       versesCount: '30 آية • مكية',
       readDone: 'تحديد كمقروءة اليوم',
       readCompleted: 'تمت قراءتها اليوم',
+      referenceNote: 'قراءة سورة الملك قبل النوم (متوفرة كاملة في تبويب «سورة الملك» أعلاه).',
+      referenceEvidence: '«سورةٌ من القرآنِ ثلاثونَ آيةً شفعت لصاحبِها حتى غُفِرَ له: تبارك الذي بيده الملك» (رواه الترمذي).',
+      openSurahBtn: 'فتح سورة الملك',
     },
     other: {
       title: 'أذكار الأحوال اليومية',
@@ -249,6 +252,9 @@ export const translations = {
       versesCount: '30 Verses • Makki',
       readDone: 'Mark as Read Today',
       readCompleted: 'Completed Today',
+      referenceNote: 'Recite Surah Al-Mulk before sleep (available in full under the "Surah Al-Mulk" tab above).',
+      referenceEvidence: 'A 30-verse Surah that intercedes for its reciter until they are forgiven (At-Tirmidhi).',
+      openSurahBtn: 'Open Surah Al-Mulk',
     },
     other: {
       title: 'Daily Life Adhkar',
@@ -421,6 +427,9 @@ export const translations = {
       versesCount: '30 Versets • Mecquoise',
       readDone: "Marquer comme lue aujourd'hui",
       readCompleted: "Lue aujourd'hui",
+      referenceNote: 'Récitez la sourate Al-Mulk avant de dormir (disponible en entier dans l’onglet « Sourate Al-Mulk » ci-dessus).',
+      referenceEvidence: "Une sourate de 30 versets qui intercède pour son lecteur jusqu'à ce qu'il soit pardonné (At-Tirmidhi).",
+      openSurahBtn: 'Ouvrir Sourate Al-Mulk',
     },
     other: {
       title: 'Adhkar du quotidien',
