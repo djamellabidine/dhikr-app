@@ -26,7 +26,7 @@ public class MainActivity extends BridgeActivity {
         if (intent == null || getBridge() == null || getBridge().getWebView() == null) return;
         String section = intent.getStringExtra("openSection");
         if (section != null && (section.equals("morning") || section.equals("evening") || section.equals("sleep"))) {
-            final String js = "window.dispatchEvent(new CustomEvent('dhikr:openSection', { detail: '" + section + "' }));";
+            final String js = "window.__DHIKR_PENDING_SECTION__ = '" + section + "'; window.dispatchEvent(new CustomEvent('dhikr:openSection', { detail: '" + section + "' }));";
             getBridge().getWebView().post(() -> getBridge().getWebView().evaluateJavascript(js, null));
         }
     }

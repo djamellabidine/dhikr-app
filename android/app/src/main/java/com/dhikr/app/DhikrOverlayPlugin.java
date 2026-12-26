@@ -145,6 +145,7 @@ public class DhikrOverlayPlugin extends Plugin {
         editor.putInt("intervalMinutes", call.getInt("intervalMinutes", 60));
         editor.putString("themeKey", call.getString("themeKey", "classic"));
         editor.putString("language", call.getString("language", "ar"));
+        editor.putBoolean("autoSeasonalTimes", call.getBoolean("autoSeasonalTimes", true));
         editor.putBoolean("quietHoursEnabled", call.getBoolean("quietHoursEnabled", true));
         editor.putString("quietStart", call.getString("quietStart", "23:00"));
         editor.putString("quietEnd", call.getString("quietEnd", "05:00"));
@@ -164,15 +165,17 @@ public class DhikrOverlayPlugin extends Plugin {
         boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(ctx);
         boolean enabled = call.getBoolean("enabled", true);
         Intent serviceIntent = new Intent(ctx, FloatingDhikrService.class);
-        if (enabled && overlayGranted) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                ctx.startForegroundService(serviceIntent);
+        try {
+            if (enabled && overlayGranted) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    ctx.startForegroundService(serviceIntent);
+                } else {
+                    ctx.startService(serviceIntent);
+                }
             } else {
-                ctx.startService(serviceIntent);
+                ctx.stopService(serviceIntent);
             }
-        } else {
-            ctx.stopService(serviceIntent);
-        }
+        } catch (Exception ignored) {}
         call.resolve();
     }
 
@@ -185,11 +188,13 @@ public class DhikrOverlayPlugin extends Plugin {
         }
         Intent intent = new Intent(ctx, FloatingDhikrService.class);
         intent.setAction(FloatingDhikrService.ACTION_SHOW_NOW);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            ctx.startForegroundService(intent);
-        } else {
-            ctx.startService(intent);
-        }
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                ctx.startForegroundService(intent);
+            } else {
+                ctx.startService(intent);
+            }
+        } catch (Exception ignored) {}
         call.resolve();
     }
 
@@ -202,15 +207,19 @@ public class DhikrOverlayPlugin extends Plugin {
         }
         String sectionKey = call.getString("sectionKey", "morning");
         String title = call.getString("title", "أذكار الصباح");
+        String body = call.getString("body", "حان وقت قراءة الأذكار");
         Intent intent = new Intent(ctx, FloatingDhikrService.class);
         intent.setAction(FloatingDhikrService.ACTION_SHOW_CORNER_BADGE);
         intent.putExtra("sectionKey", sectionKey);
         intent.putExtra("title", title);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            ctx.startForegroundService(intent);
-        } else {
-            ctx.startService(intent);
-        }
+        intent.putExtra("body", body);
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                ctx.startForegroundService(intent);
+            } else {
+                ctx.startService(intent);
+            }
+        } catch (Exception ignored) {}
         call.resolve();
     }
 

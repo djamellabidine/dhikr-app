@@ -31,15 +31,22 @@ import {
 } from './utils/overlayBridge';
 import {
   dismissCornerReminderToday,
+  getFiredRemindersToday,
   getTodayDateKey,
   loadDailyProgress,
   loadDismissedCornerReminders,
   loadLastPositions,
   loadSettings,
+  markReminderFiredToday,
   saveDailyProgress,
   saveLastPositions,
   saveSettings,
 } from './utils/storage';
+import {
+  buildSeasonalDailySchedules,
+  getSeasonalTimesForDate,
+  hhmmToMinutes,
+} from './utils/seasonalSchedules';
 import {
   checkDueDailyReminders,
   dispatchLocalNotification,
@@ -61,7 +68,16 @@ export default function App() {
   const [positions, setPositions] = useState(() => loadLastPositions());
 
   // Navigation state: 'home' | 'morning' | 'evening' | 'sleep' | 'other'
-  const [view, setView] = useState('home');
+  const [view, setView] = useState(() => {
+    if (typeof window !== 'undefined' && window.__DHIKR_PENDING_SECTION__) {
+      const sec = window.__DHIKR_PENDING_SECTION__;
+      delete window.__DHIKR_PENDING_SECTION__;
+      if (sec === 'morning' || sec === 'evening' || sec === 'sleep') {
+        return sec;
+      }
+    }
+    return 'home';
+  });
   const [sleepTab, setSleepTab] = useState('adhkar');
   const [otherSubCategory, setOtherSubCategory] = useState(null);
   const [showRulesPage, setShowRulesPage] = useState(false);
@@ -75,7 +91,10 @@ export default function App() {
   const [dismissedCornerKeys, setDismissedCornerKeys] = useState(
     () => loadDismissedCornerReminders().keys
   );
-  const [nowHour, setNowHour] = useState(() => new Date().getHours());
+  const [nowMinutes, setNowMinutes] = useState(() => {
+    const d = new Date();
+    return d.getHours() * 60 + d.getMinutes();
+  });
   const langMenuRef = useRef(null);
   const lastBackPressRef = useRef(0);
   const isPopNavigatingRef = useRef(false);
@@ -311,16 +330,26 @@ export default function App() {
     return () => window.removeEventListener('dhikr:openSection', handler);
   }, []);
 
-  // Auto-rollover daily progress & update active time period
+  // Auto-rollover daily progress, seasonal schedule times, and active period
   useEffect(() => {
     const checkDate = () => {
-      setNowHour(new Date().getHours());
+      const d = new Date();
+      setNowMinutes(d.getHours() * 60 + d.getMinutes());
       const today = getTodayDateKey();
       setProgress((prev) => {
         if (prev.date !== today) {
           const fresh = { date: today, counts: {}, customTargets: {}, mulkRead: false };
           saveDailyProgress(fresh);
           setDismissedCornerKeys([]);
+          setSettings((curr) => {
+            if (curr.autoSeasonalTimes === false) return curr;
+            const refreshed = {
+              ...curr,
+              dailySchedules: buildSeasonalDailySchedules(curr.dailySchedules, d),
+            };
+            saveSettings(refreshed);
+            return refreshed;
+          });
           return fresh;
         }
         return prev;
@@ -517,26 +546,39 @@ export default function App() {
   const eveningDone = countCompleted(eveningItems);
   const sleepDone = countCompleted(sleepItems);
 
-  // Persistent corner-of-screen reminder (Morning / Evening / Sleep) until user removes it
+  // Persistent middle-right reminder (Morning / Evening / Sleep) aligned with seasonal times + notification
   const activeCornerReminder = useMemo(() => {
+    const seasonal = getSeasonalTimesForDate();
+    const morningStart = hhmmToMinutes(settings.dailySchedules?.morning?.time || seasonal.morning);
+    const eveningStart = hhmmToMinutes(settings.dailySchedules?.evening?.time || seasonal.evening);
+    const sleepStart = hhmmToMinutes(settings.dailySchedules?.sleep?.time || seasonal.sleep);
+    const morningEnd = 12 * 60;
+
     let key = null;
-    if (nowHour >= 5 && nowHour < 12 && morningDone < morningItems.length) {
+    if (nowMinutes >= morningStart && nowMinutes < morningEnd && morningDone < morningItems.length) {
       key = 'morning';
-    } else if (nowHour >= 15 && nowHour < 20 && eveningDone < eveningItems.length) {
+    } else if (nowMinutes >= eveningStart && nowMinutes < sleepStart && eveningDone < eveningItems.length) {
       key = 'evening';
     } else if (
-      (nowHour >= 20 || nowHour < 5) &&
+      (nowMinutes >= sleepStart || nowMinutes < morningStart) &&
       sleepDone + (progress.mulkRead ? 1 : 0) < sleepItems.length + 1
     ) {
       key = 'sleep';
     }
     if (!key || dismissedCornerKeys.includes(key)) return null;
+    const bodyMap = {
+      morning: t.settingsModal.morningReminderBody,
+      evening: t.settingsModal.eveningReminderBody,
+      sleep: t.settingsModal.sleepReminderBody,
+    };
     return {
       key,
       label: t.sections[key]?.title,
+      body: bodyMap[key] || t.sections[key]?.title,
     };
   }, [
-    nowHour,
+    nowMinutes,
+    settings.dailySchedules,
     morningDone,
     morningItems.length,
     eveningDone,
@@ -546,11 +588,24 @@ export default function App() {
     sleepItems.length,
     dismissedCornerKeys,
     t.sections,
+    t.settingsModal.morningReminderBody,
+    t.settingsModal.eveningReminderBody,
+    t.settingsModal.sleepReminderBody,
   ]);
 
   useEffect(() => {
     if (activeCornerReminder) {
-      showNativeCornerReminder(activeCornerReminder.key, activeCornerReminder.label);
+      showNativeCornerReminder(
+        activeCornerReminder.key,
+        activeCornerReminder.label,
+        activeCornerReminder.body
+      );
+      const cornerNotifKey = `corner-${activeCornerReminder.key}`;
+      const fired = getFiredRemindersToday();
+      if (!fired.keys.includes(cornerNotifKey)) {
+        markReminderFiredToday(cornerNotifKey);
+        dispatchLocalNotification(activeCornerReminder.label, activeCornerReminder.body);
+      }
     } else {
       dismissNativeCornerReminder();
     }

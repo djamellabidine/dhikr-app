@@ -146,6 +146,7 @@ export async function syncNativeOverlayConfig(settings, t) {
       intervalMinutes: settings.periodicInterval || 60,
       themeKey: settings.periodicCardTheme || 'classic',
       language: settings.language || 'ar',
+      autoSeasonalTimes: settings.autoSeasonalTimes !== false,
       quietHoursEnabled: Boolean(settings.quietHoursEnabled),
       quietStart: settings.quietStart || '23:00',
       quietEnd: settings.quietEnd || '05:00',
@@ -229,11 +230,11 @@ export async function triggerNativeOverlayNow() {
   }
 }
 
-export async function showNativeCornerReminder(sectionKey, title) {
+export async function showNativeCornerReminder(sectionKey, title, body) {
   const native = getNativeOverlayPlugin();
   if (!native?.showCornerReminder) return false;
   try {
-    await native.showCornerReminder({ sectionKey, title });
+    await native.showCornerReminder({ sectionKey, title, body });
     return true;
   } catch {
     return false;

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { SUPPORTED_LANGUAGES } from '../i18n/translations';
 import { PERIODIC_CARD_THEMES } from '../utils/cardThemes';
+import { buildSeasonalDailySchedules } from '../utils/seasonalSchedules';
 import {
   isNativeAndroid,
   requestSystemOverlayPermission,
@@ -47,6 +48,7 @@ export default function SettingsModal({
   const handleScheduleChange = (key, field, value) => {
     onUpdateSettings({
       ...settings,
+      autoSeasonalTimes: field === 'time' ? false : settings.autoSeasonalTimes,
       dailySchedules: {
         ...settings.dailySchedules,
         [key]: {
@@ -54,6 +56,16 @@ export default function SettingsModal({
           [field]: value,
         },
       },
+    });
+  };
+
+  const handleToggleAutoSeasonal = (checked) => {
+    onUpdateSettings({
+      ...settings,
+      autoSeasonalTimes: checked,
+      dailySchedules: checked
+        ? buildSeasonalDailySchedules(settings.dailySchedules)
+        : settings.dailySchedules,
     });
   };
 
@@ -439,8 +451,19 @@ export default function SettingsModal({
 
             {/* Daily Schedules */}
             <div className="space-y-2 pt-1">
-              <div className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
-                {t.settingsModal.dailyReminders}
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
+                  {t.settingsModal.dailyReminders}
+                </div>
+                <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer" style={{ color: 'var(--accent-gold)' }}>
+                  <input
+                    type="checkbox"
+                    checked={settings.autoSeasonalTimes !== false}
+                    onChange={(e) => handleToggleAutoSeasonal(e.target.checked)}
+                    className="w-3.5 h-3.5 accent-[#C5A059] cursor-pointer"
+                  />
+                  <span>توقيت موسمي تلقائي</span>
+                </label>
               </div>
               <div className="space-y-2">
                 {[

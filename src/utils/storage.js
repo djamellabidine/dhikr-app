@@ -1,3 +1,5 @@
+import { buildSeasonalDailySchedules } from './seasonalSchedules';
+
 const STORAGE_KEYS = {
   SETTINGS: 'dhikr_app_settings_v1',
   PROGRESS: 'dhikr_app_progress_v1',
@@ -44,6 +46,7 @@ export const DEFAULT_SETTINGS = {
   language: 'ar',
   themeMode: 'light', // 'light' | 'dark' | 'system'
   themeDefaultAppliedV2: true,
+  autoSeasonalTimes: true,
   periodicCardTheme: 'classic', // 'classic' | 'emerald' | 'midnight' | 'ivory' | 'obsidian'
   quranRiwayah: 'warsh', // 'warsh' | 'hafs'
   floatingOverlayEnabled: true,
@@ -56,13 +59,7 @@ export const DEFAULT_SETTINGS = {
   quietHoursEnabled: true,
   quietStart: '23:00',
   quietEnd: '05:00',
-  dailySchedules: {
-    morning: { enabled: true, time: '06:00' },
-    duha10: { enabled: true, time: '10:00' },
-    dailyWird: { enabled: true, time: '14:00' },
-    evening: { enabled: true, time: '17:30' },
-    sleep: { enabled: true, time: '22:00' },
-  },
+  dailySchedules: buildSeasonalDailySchedules(),
 };
 
 export function loadSettings() {
@@ -71,15 +68,20 @@ export function loadSettings() {
     if (!raw) return DEFAULT_SETTINGS;
     const parsed = JSON.parse(raw);
     const shouldForceLightDefault = !parsed.themeDefaultAppliedV2;
+    const autoSeasonal = parsed.autoSeasonalTimes !== false;
+    const mergedSchedules = autoSeasonal
+      ? buildSeasonalDailySchedules(parsed.dailySchedules || {})
+      : {
+          ...DEFAULT_SETTINGS.dailySchedules,
+          ...(parsed.dailySchedules || {}),
+        };
     return {
       ...DEFAULT_SETTINGS,
       ...parsed,
       themeMode: shouldForceLightDefault ? 'light' : (parsed.themeMode || 'light'),
       themeDefaultAppliedV2: true,
-      dailySchedules: {
-        ...DEFAULT_SETTINGS.dailySchedules,
-        ...(parsed.dailySchedules || {}),
-      },
+      autoSeasonalTimes: autoSeasonal,
+      dailySchedules: mergedSchedules,
     };
   } catch {
     return DEFAULT_SETTINGS;

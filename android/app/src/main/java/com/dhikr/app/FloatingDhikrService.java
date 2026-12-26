@@ -358,12 +358,16 @@ public class FloatingDhikrService extends Service {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
         );
-        params.gravity = Gravity.BOTTOM | Gravity.RIGHT;
-        params.x = dp(14);
-        params.y = dp(76);
+        params.gravity = Gravity.CENTER_VERTICAL | Gravity.RIGHT;
+        params.x = dp(10);
+        params.y = 0;
 
         cornerBadgeView = pill;
-        windowManager.addView(cornerBadgeView, params);
+        try {
+            windowManager.addView(cornerBadgeView, params);
+        } catch (Exception ignored) {
+            cornerBadgeView = null;
+        }
     }
 
     private void removeCornerBadge() {
@@ -397,7 +401,7 @@ public class FloatingDhikrService extends Service {
             : new Notification.Builder(this);
         return b.setContentTitle("ذكـر")
             .setContentText("تفعيل بطاقة الذكر المتجدد التلقائية")
-            .setSmallIcon(R.mipmap.ic_launcher_round)
+            .setSmallIcon(R.drawable.ic_dhikr_notif)
             .build();
     }
 
@@ -405,6 +409,7 @@ public class FloatingDhikrService extends Service {
     public void onDestroy() {
         handler.removeCallbacks(periodicRunnable);
         removeOverlayImmediate();
+        removeCornerBadge();
         super.onDestroy();
     }
 
