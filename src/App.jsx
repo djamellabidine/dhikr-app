@@ -663,13 +663,6 @@ export default function App() {
     dismissNativeCornerReminder();
   }, []);
 
-  const quickToggleTheme = () => {
-    updateSettings({
-      ...settings,
-      themeMode: isDark ? 'light' : 'dark',
-    });
-  };
-
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden">
       {/* Persistent Top Navbar */}
@@ -782,22 +775,6 @@ export default function App() {
                 </div>
               )}
             </div>
-
-            {/* Quick Light/Dark Toggle */}
-            <button
-              type="button"
-              onClick={quickToggleTheme}
-              aria-label={t.settingsModal.theme}
-              title={t.settingsModal.theme}
-              className="p-2.5 rounded-xl cursor-pointer transition-colors"
-              style={{
-                backgroundColor: 'var(--bg-card)',
-                color: 'var(--accent-gold)',
-                border: '1px solid var(--border-color)',
-              }}
-            >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
 
             {/* Settings Trigger */}
             <button
