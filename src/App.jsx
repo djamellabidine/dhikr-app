@@ -83,7 +83,12 @@ export default function App() {
   const [showJawamiPdf, setShowJawamiPdf] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
-  const [showSplash, setShowSplash] = useState(true);
+  const [showSplash, setShowSplash] = useState(() => {
+    if (typeof window !== 'undefined' && window.__DHIKR_SPLASH_SHOWN__) {
+      return false;
+    }
+    return true;
+  });
   const [isPermissionsGateOpen, setIsPermissionsGateOpen] = useState(false);
   const [exitToast, setExitToast] = useState(false);
   const [updateInfo, setUpdateInfo] = useState(null);
@@ -145,6 +150,9 @@ export default function App() {
   }, []);
 
   const handleSplashFinish = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.__DHIKR_SPLASH_SHOWN__ = true;
+    }
     setShowSplash(false);
     if (isNativeAndroid() && !settings.permissionsCompleted) {
       setIsPermissionsGateOpen(true);
@@ -367,18 +375,50 @@ export default function App() {
     dismissNativeCornerReminder();
   }, []);
 
-  // Listen for native Android corner badge tap -> dismiss reminder & open section
-  useEffect(() => {
-    const handler = (e) => {
-      const sec = e?.detail;
-      if (sec === 'morning' || sec === 'evening' || sec === 'sleep') {
-        handleDismissCornerReminder(sec);
-        setView(sec);
+  const openAdhkarSectionDirectly = useCallback(
+    (sec) => {
+      if (sec !== 'morning' && sec !== 'evening' && sec !== 'sleep') return;
+      if (typeof window !== 'undefined') {
+        window.__DHIKR_SPLASH_SHOWN__ = true;
+        window.__DHIKR_PENDING_SECTION__ = null;
       }
+      setShowSplash(false);
+      setIsSettingsOpen(false);
+      setIsPermissionsGateOpen(false);
+      setShowRulesPage(false);
+      setShowJawamiPdf(false);
+      setOtherSubCategory(null);
+      handleDismissCornerReminder(sec);
+      setView(sec);
+    },
+    [handleDismissCornerReminder]
+  );
+
+  // Listen for native Android corner badge / notification tap -> dismiss reminder & open section directly
+  useEffect(() => {
+    const pending = window.__DHIKR_PENDING_SECTION__;
+    if (pending === 'morning' || pending === 'evening' || pending === 'sleep') {
+      openAdhkarSectionDirectly(pending);
+    }
+    const native = window.Capacitor?.Plugins?.DhikrOverlay;
+    if (native?.consumePendingSection) {
+      native
+        .consumePendingSection()
+        .then((res) => {
+          const sec = res?.section;
+          if (sec === 'morning' || sec === 'evening' || sec === 'sleep') {
+            openAdhkarSectionDirectly(sec);
+          }
+        })
+        .catch(() => {});
+    }
+
+    const handler = (e) => {
+      openAdhkarSectionDirectly(e?.detail);
     };
     window.addEventListener('dhikr:openSection', handler);
     return () => window.removeEventListener('dhikr:openSection', handler);
-  }, [handleDismissCornerReminder]);
+  }, [openAdhkarSectionDirectly]);
 
   // Auto-rollover daily progress, seasonal schedule times, and active period
   useEffect(() => {
@@ -1133,10 +1173,7 @@ export default function App() {
         <CornerAdhkarReminder
           sectionKey={activeCornerReminder.key}
           label={activeCornerReminder.label}
-          onOpenSection={(sec) => {
-            handleDismissCornerReminder(sec);
-            setView(sec);
-          }}
+          onOpenSection={openAdhkarSectionDirectly}
           onDismiss={handleDismissCornerReminder}
         />
       )}

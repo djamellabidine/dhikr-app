@@ -1,20 +1,22 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export default function GreetingSplash({ onComplete, t }) {
   const [fading, setFading] = useState(false);
+  const completedRef = useRef(false);
 
   const handleContinue = () => {
-    if (fading) return;
+    if (completedRef.current) return;
+    completedRef.current = true;
     setFading(true);
     setTimeout(() => {
       onComplete();
-    }, 380);
+    }, 350);
   };
 
   useEffect(() => {
     const timer = setTimeout(() => {
       handleContinue();
-    }, 2800);
+    }, 3000);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

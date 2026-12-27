@@ -7,13 +7,14 @@ import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    public static volatile String pendingOpenSection = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(DhikrOverlayPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        dispatchOpenSection(getIntent());
+        captureAndDispatchOpenSection(getIntent());
 
         // Intercept hardware / gesture back button at Activity level so predictive back never exits early
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -35,15 +36,19 @@ public class MainActivity extends BridgeActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        dispatchOpenSection(intent);
+        captureAndDispatchOpenSection(intent);
     }
 
-    private void dispatchOpenSection(Intent intent) {
-        if (intent == null || getBridge() == null || getBridge().getWebView() == null) return;
+    private void captureAndDispatchOpenSection(Intent intent) {
+        if (intent == null) return;
         String section = intent.getStringExtra("openSection");
         if (section != null && (section.equals("morning") || section.equals("evening") || section.equals("sleep"))) {
-            final String js = "window.__DHIKR_PENDING_SECTION__ = '" + section + "'; window.dispatchEvent(new CustomEvent('dhikr:openSection', { detail: '" + section + "' }));";
-            getBridge().getWebView().post(() -> getBridge().getWebView().evaluateJavascript(js, null));
+            pendingOpenSection = section;
+            intent.removeExtra("openSection");
+            if (getBridge() != null && getBridge().getWebView() != null) {
+                final String js = "window.__DHIKR_PENDING_SECTION__ = '" + section + "'; window.dispatchEvent(new CustomEvent('dhikr:openSection', { detail: '" + section + "' }));";
+                getBridge().getWebView().post(() -> getBridge().getWebView().evaluateJavascript(js, null));
+            }
         }
     }
 }

@@ -101,6 +101,14 @@ public class DhikrOverlayPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void consumePendingSection(PluginCall call) {
+        JSObject ret = new JSObject();
+        ret.put("section", MainActivity.pendingOpenSection);
+        MainActivity.pendingOpenSection = null;
+        call.resolve(ret);
+    }
+
+    @PluginMethod
     public void showNotificationNow(PluginCall call) {
         Context ctx = getContext();
         String title = call.getString("title", "ذكـر");
