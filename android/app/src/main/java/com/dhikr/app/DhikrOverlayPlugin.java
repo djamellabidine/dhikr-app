@@ -207,6 +207,20 @@ public class DhikrOverlayPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void exitApp(PluginCall call) {
+        if (getActivity() != null) {
+            getActivity().runOnUiThread(() -> {
+                try {
+                    getActivity().finishAffinity();
+                } catch (Exception e) {
+                    getActivity().finish();
+                }
+            });
+        }
+        call.resolve();
+    }
+
+    @PluginMethod
     public void shareText(PluginCall call) {
         Context ctx = getContext();
         String title = call.getString("title", "ذكـر");

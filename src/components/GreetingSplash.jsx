@@ -64,11 +64,14 @@ export default function GreetingSplash({ onComplete, t }) {
           <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4AF6A]" />
         </div>
 
-        {/* Uthmani Islamic Greeting (without diacritics, comfortable size & line spacing) */}
+        {/* Calligraphic Islamic Greeting (without diacritics, larger & ornate font style) */}
         <h1
           dir="rtl"
-          className="font-quran text-2xl sm:text-4xl font-normal tracking-normal text-[#FAF7F0] drop-shadow-xs"
-          style={{ lineHeight: 2.15 }}
+          className="font-greeting-calligraphy text-3xl sm:text-5xl font-bold tracking-normal text-[#FAF7F0]"
+          style={{
+            lineHeight: 2.05,
+            textShadow: '0 4px 20px rgba(212, 175, 106, 0.32)',
+          }}
         >
           السلام عليكم ورحمة الله وبركاته
         </h1>

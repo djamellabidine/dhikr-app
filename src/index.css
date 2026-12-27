@@ -66,6 +66,10 @@ html[dir="ltr"] body {
   font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
 }
 
+.font-greeting-calligraphy {
+  font-family: 'Aref Ruqaa', 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+}
+
 .font-ui-ar {
   font-family: 'Cairo', system-ui, sans-serif;
 }

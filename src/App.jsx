@@ -270,12 +270,17 @@ export default function App() {
         return;
       }
       const now = Date.now();
-      if (now - lastBackPressRef.current < 2000) {
-        CapApp.exitApp().catch(() => {});
+      if (now - lastBackPressRef.current < 2500) {
+        const nativePlugin = window.Capacitor?.Plugins?.DhikrOverlay;
+        if (nativePlugin?.exitApp) {
+          nativePlugin.exitApp().catch(() => CapApp.exitApp().catch(() => {}));
+        } else {
+          CapApp.exitApp().catch(() => {});
+        }
       } else {
         lastBackPressRef.current = now;
         setExitToast(true);
-        setTimeout(() => setExitToast(false), 2000);
+        setTimeout(() => setExitToast(false), 2500);
         if (!isNative) {
           window.history.pushState({ dhikrBase: true }, '');
         }
