@@ -176,14 +176,14 @@ public class FloatingDhikrService extends Service {
                     case MotionEvent.ACTION_MOVE:
                         float dxMove = event.getRawX() - downX;
                         if (Math.abs(dxMove) > dp(appCtx, 24)) {
-                            dismissOverlayAnimatedOnMain(appCtx);
+                            removeOverlayImmediateOnMain(appCtx);
                         }
                         return true;
                     case MotionEvent.ACTION_UP:
                         float dx = Math.abs(event.getRawX() - downX);
                         float dy = Math.abs(event.getRawY() - downY);
                         if (dx > dp(appCtx, 20) || (dx < dp(appCtx, 12) && dy < dp(appCtx, 12))) {
-                            dismissOverlayAnimatedOnMain(appCtx);
+                            removeOverlayImmediateOnMain(appCtx);
                         }
                         return true;
                     default:
@@ -260,7 +260,9 @@ public class FloatingDhikrService extends Service {
         WindowManager wm = (WindowManager) appCtx.getSystemService(WINDOW_SERVICE);
         if (overlayView != null && wm != null) {
             try {
-                wm.removeView(overlayView);
+                overlayView.animate().cancel();
+                overlayView.setVisibility(View.GONE);
+                wm.removeViewImmediate(overlayView);
             } catch (Exception ignored) {}
             overlayView = null;
         }

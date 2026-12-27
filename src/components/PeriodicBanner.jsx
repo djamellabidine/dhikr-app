@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { getPeriodicCardTheme } from '../utils/cardThemes';
 
 export default function PeriodicBanner({
@@ -8,29 +8,21 @@ export default function PeriodicBanner({
   t,
   onDismiss,
 }) {
-  const [isExiting, setIsExiting] = useState(false);
   const touchStartXRef = useRef(null);
-  const dismissTimerRef = useRef(null);
 
   const triggerDismiss = useCallback(() => {
-    setIsExiting(true);
-    if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
-    dismissTimerRef.current = setTimeout(() => {
-      setIsExiting(false);
-      onDismiss();
-    }, 260);
+    onDismiss();
   }, [onDismiss]);
 
   useEffect(() => {
     if (!reminder) return;
     const autoTimer = setTimeout(() => {
-      triggerDismiss();
+      onDismiss();
     }, 6000);
     return () => {
       clearTimeout(autoTimer);
-      if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
     };
-  }, [reminder, triggerDismiss]);
+  }, [reminder, onDismiss]);
 
   if (!reminder) return null;
 
@@ -64,14 +56,13 @@ export default function PeriodicBanner({
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         aria-label={t.periodicBanner.dismiss}
-        className={`pointer-events-auto cursor-pointer select-none rounded-2xl px-4 py-2.5 transition-all duration-250 ${
-          isExiting ? 'opacity-0 translate-x-6' : 'floating-card-enter'
-        }`}
+        className="pointer-events-auto cursor-pointer select-none outline-none rounded-2xl px-4 py-2.5 floating-card-enter"
         style={{
           background: theme.background,
           border: `2px solid ${theme.borderColor}`,
           color: theme.textColor,
           boxShadow: '0 10px 28px rgba(0, 0, 0, 0.14)',
+          WebkitTapHighlightColor: 'transparent',
         }}
       >
         <p
