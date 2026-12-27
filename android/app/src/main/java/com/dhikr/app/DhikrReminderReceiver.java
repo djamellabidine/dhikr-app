@@ -36,16 +36,6 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
 
         if (Intent.ACTION_BOOT_COMPLETED.equals(action) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
             rescheduleAll(context);
-            SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
-            boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
-            if (prefs.getBoolean("enabled", true) && overlayGranted) {
-                Intent svc = new Intent(context, FloatingDhikrService.class);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    context.startForegroundService(svc);
-                } else {
-                    context.startService(svc);
-                }
-            }
             return;
         }
 
@@ -60,19 +50,11 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
                 showNotification(context, 5000 + reqCode, title, body);
             }
 
-            // Show persistent Corner Logo Reminder over screen for Morning, Evening, and Sleep Adhkar until user dismisses
+            // Show persistent Middle-Right Logo Reminder over screen for Morning, Evening, and Sleep Adhkar until user dismisses
             if ("morning".equals(key) || "evening".equals(key) || "sleep".equals(key)) {
                 boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
                 if (overlayGranted) {
-                    Intent badgeSvc = new Intent(context, FloatingDhikrService.class);
-                    badgeSvc.setAction(FloatingDhikrService.ACTION_SHOW_CORNER_BADGE);
-                    badgeSvc.putExtra("sectionKey", key);
-                    badgeSvc.putExtra("title", title != null ? title : key);
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        context.startForegroundService(badgeSvc);
-                    } else {
-                        context.startService(badgeSvc);
-                    }
+                    FloatingDhikrService.showCornerBadge(context, key, title != null ? title : key);
                 }
             }
 
@@ -100,13 +82,7 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
             if (enabled && !isInQuietHours(prefs)) {
                 boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
                 if (overlayGranted) {
-                    Intent svc = new Intent(context, FloatingDhikrService.class);
-                    svc.setAction(FloatingDhikrService.ACTION_SHOW_NOW);
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        context.startForegroundService(svc);
-                    } else {
-                        context.startService(svc);
-                    }
+                    FloatingDhikrService.showFloatingCard(context);
                 }
             }
 

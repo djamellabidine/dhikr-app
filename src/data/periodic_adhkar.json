@@ -106,5 +106,50 @@
       "en": "O Ever-Living, O Sustainer of all, in Your mercy I seek relief.",
       "fr": "Ô Vivant, Ô Subsistant par Toi-même, j'implore secours par Ta miséricorde."
     }
+  },
+  {
+    "id": "periodic-13",
+    "arabic_text": "سُبْحَانَ اللَّهِ.",
+    "transliteration": "Subḥānallāh.",
+    "translations": {
+      "en": "Glory be to Allah.",
+      "fr": "Gloire à Allah."
+    }
+  },
+  {
+    "id": "periodic-14",
+    "arabic_text": "الْحَمْدُ لِلَّهِ.",
+    "transliteration": "Al-ḥamdu lillāh.",
+    "translations": {
+      "en": "All praise is due to Allah.",
+      "fr": "Louange à Allah."
+    }
+  },
+  {
+    "id": "periodic-15",
+    "arabic_text": "لَا إِلَٰهَ إِلَّا اللَّهُ.",
+    "transliteration": "Lā ilāha illallāh.",
+    "translations": {
+      "en": "There is no deity worthy of worship except Allah.",
+      "fr": "Il n'y a de divinité digne d'être adorée qu'Allah."
+    }
+  },
+  {
+    "id": "periodic-16",
+    "arabic_text": "اللَّهُ أَكْبَرُ.",
+    "transliteration": "Allāhu akbar.",
+    "translations": {
+      "en": "Allah is the Greatest.",
+      "fr": "Allah est le Plus Grand."
+    }
+  },
+  {
+    "id": "periodic-17",
+    "arabic_text": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَعَافِنِي وَارْزُقْنِي وَاهْدِنِي.",
+    "transliteration": "Allāhumma-ghfir lī warḥamnī wa ʿāfinī warzuqnī wahdinī.",
+    "translations": {
+      "en": "O Allah, forgive me, have mercy on me, grant me well-being, provide for me, and guide me.",
+      "fr": "Ô Allah, pardonne-moi, fais-moi miséricorde, accorde-moi le salut, pourvois à mes besoins et guide-moi."
+    }
   }
 ]

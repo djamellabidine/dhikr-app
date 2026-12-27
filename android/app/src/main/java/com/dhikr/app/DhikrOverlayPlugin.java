@@ -159,22 +159,11 @@ public class DhikrOverlayPlugin extends Plugin {
         }
         editor.apply();
 
-        // Always reschedule native AlarmManager notifications (works even if overlay permission is off)
+        // Always reschedule native AlarmManager notifications (works with zero persistent foreground notification)
         DhikrReminderReceiver.rescheduleAll(ctx);
-
-        boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(ctx);
-        boolean enabled = call.getBoolean("enabled", true);
-        Intent serviceIntent = new Intent(ctx, FloatingDhikrService.class);
+        // Stop any legacy foreground service notification if running from an earlier install
         try {
-            if (enabled && overlayGranted) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    ctx.startForegroundService(serviceIntent);
-                } else {
-                    ctx.startService(serviceIntent);
-                }
-            } else {
-                ctx.stopService(serviceIntent);
-            }
+            ctx.stopService(new Intent(ctx, FloatingDhikrService.class));
         } catch (Exception ignored) {}
         call.resolve();
     }
@@ -186,15 +175,7 @@ public class DhikrOverlayPlugin extends Plugin {
             call.reject("Overlay permission not granted");
             return;
         }
-        Intent intent = new Intent(ctx, FloatingDhikrService.class);
-        intent.setAction(FloatingDhikrService.ACTION_SHOW_NOW);
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                ctx.startForegroundService(intent);
-            } else {
-                ctx.startService(intent);
-            }
-        } catch (Exception ignored) {}
+        FloatingDhikrService.showFloatingCard(ctx);
         call.resolve();
     }
 
@@ -207,28 +188,13 @@ public class DhikrOverlayPlugin extends Plugin {
         }
         String sectionKey = call.getString("sectionKey", "morning");
         String title = call.getString("title", "أذكار الصباح");
-        String body = call.getString("body", "حان وقت قراءة الأذكار");
-        Intent intent = new Intent(ctx, FloatingDhikrService.class);
-        intent.setAction(FloatingDhikrService.ACTION_SHOW_CORNER_BADGE);
-        intent.putExtra("sectionKey", sectionKey);
-        intent.putExtra("title", title);
-        intent.putExtra("body", body);
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                ctx.startForegroundService(intent);
-            } else {
-                ctx.startService(intent);
-            }
-        } catch (Exception ignored) {}
+        FloatingDhikrService.showCornerBadge(ctx, sectionKey, title);
         call.resolve();
     }
 
     @PluginMethod
     public void dismissCornerReminder(PluginCall call) {
-        Context ctx = getContext();
-        Intent intent = new Intent(ctx, FloatingDhikrService.class);
-        intent.setAction(FloatingDhikrService.ACTION_DISMISS_CORNER_BADGE);
-        ctx.startService(intent);
+        FloatingDhikrService.dismissCornerBadge(getContext());
         call.resolve();
     }
 }

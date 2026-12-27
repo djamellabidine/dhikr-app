@@ -869,9 +869,10 @@ export default function App() {
 
               <p
                 dir="rtl"
-                className="font-arabic-script text-center py-1.5 break-words"
+                className="font-arabic-script text-center py-1 break-words font-bold"
                 style={{
-                  fontSize: `${Math.min(settings.fontSize, 26)}px`,
+                  fontSize: '15px',
+                  lineHeight: 1.75,
                   color: activeCardTheme.textColor,
                 }}
               >
