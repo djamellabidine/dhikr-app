@@ -361,17 +361,24 @@ export default function App() {
     }
   }, [isDark, language, isRtl]);
 
-  // Listen for native Android corner badge tap -> open section
+  const handleDismissCornerReminder = useCallback((sectionKey) => {
+    const updated = dismissCornerReminderToday(sectionKey);
+    setDismissedCornerKeys([...updated]);
+    dismissNativeCornerReminder();
+  }, []);
+
+  // Listen for native Android corner badge tap -> dismiss reminder & open section
   useEffect(() => {
     const handler = (e) => {
       const sec = e?.detail;
       if (sec === 'morning' || sec === 'evening' || sec === 'sleep') {
+        handleDismissCornerReminder(sec);
         setView(sec);
       }
     };
     window.addEventListener('dhikr:openSection', handler);
     return () => window.removeEventListener('dhikr:openSection', handler);
-  }, []);
+  }, [handleDismissCornerReminder]);
 
   // Auto-rollover daily progress, seasonal schedule times, and active period
   useEffect(() => {
@@ -656,12 +663,6 @@ export default function App() {
       dismissNativeCornerReminder();
     }
   }, [activeCornerReminder]);
-
-  const handleDismissCornerReminder = useCallback((sectionKey) => {
-    const updated = dismissCornerReminderToday(sectionKey);
-    setDismissedCornerKeys([...updated]);
-    dismissNativeCornerReminder();
-  }, []);
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden">
@@ -1121,7 +1122,10 @@ export default function App() {
         <CornerAdhkarReminder
           sectionKey={activeCornerReminder.key}
           label={activeCornerReminder.label}
-          onOpenSection={(sec) => setView(sec)}
+          onOpenSection={(sec) => {
+            handleDismissCornerReminder(sec);
+            setView(sec);
+          }}
           onDismiss={handleDismissCornerReminder}
         />
       )}

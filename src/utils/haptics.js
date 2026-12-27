@@ -4,7 +4,9 @@ function vibrateNative(mode) {
   if (typeof window === 'undefined') return false;
   const plugin = window.Capacitor?.Plugins?.DhikrOverlay;
   if (plugin?.vibrate) {
-    plugin.vibrate({ mode }).catch(() => {});
+    plugin.vibrate({ mode }).catch(() => {
+      Haptics.vibrate({ duration: mode === 'complete' ? 110 : 60 }).catch(() => {});
+    });
     return true;
   }
   return false;

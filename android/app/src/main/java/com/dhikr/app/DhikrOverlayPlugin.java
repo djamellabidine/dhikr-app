@@ -4,6 +4,7 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.media.AudioAttributes;
 import android.net.Uri;
 import android.os.Build;
 import android.os.VibrationAttributes;
@@ -62,28 +63,36 @@ public class DhikrOverlayPlugin extends Plugin {
             }
 
             if (vibrator != null && vibrator.hasVibrator()) {
+                int amp = VibrationEffect.DEFAULT_AMPLITUDE;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && vibrator.hasAmplitudeControl()) {
+                    amp = 255;
+                }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     VibrationEffect effect = "complete".equals(mode)
                         ? VibrationEffect.createWaveform(
-                            new long[] { 0, 55, 50, 80 },
-                            new int[] { 0, VibrationEffect.DEFAULT_AMPLITUDE, 0, VibrationEffect.DEFAULT_AMPLITUDE },
+                            new long[] { 0, 75, 45, 110 },
+                            new int[] { 0, amp, 0, amp },
                             -1
                         )
-                        : VibrationEffect.createOneShot(50, VibrationEffect.DEFAULT_AMPLITUDE);
+                        : VibrationEffect.createOneShot(60, amp);
 
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                         VibrationAttributes attrs = new VibrationAttributes.Builder()
-                            .setUsage(VibrationAttributes.USAGE_TOUCH)
+                            .setUsage(VibrationAttributes.USAGE_MEDIA)
                             .build();
                         vibrator.vibrate(effect, attrs);
                     } else {
-                        vibrator.vibrate(effect);
+                        AudioAttributes audioAttrs = new AudioAttributes.Builder()
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .build();
+                        vibrator.vibrate(effect, audioAttrs);
                     }
                 } else {
                     if ("complete".equals(mode)) {
-                        vibrator.vibrate(new long[] { 0, 55, 50, 80 }, -1);
+                        vibrator.vibrate(new long[] { 0, 75, 45, 110 }, -1);
                     } else {
-                        vibrator.vibrate(50);
+                        vibrator.vibrate(60);
                     }
                 }
             }

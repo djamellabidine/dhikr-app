@@ -313,6 +313,7 @@ public class FloatingDhikrService extends Service {
         pill.addView(closeBtn);
 
         pill.setOnClickListener(v -> {
+            removeCornerBadgeOnMain(appCtx);
             Intent openIntent = new Intent(appCtx, MainActivity.class);
             openIntent.putExtra("openSection", sectionKey);
             openIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
