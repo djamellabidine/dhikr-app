@@ -1,6 +1,7 @@
 import React from 'react';
 import { BookOpen, Repeat, RotateCcw } from 'lucide-react';
 import CircularCounter from './CircularCounter';
+import GoldenNumberBadge from './GoldenNumberBadge';
 
 function toArabicDigits(num) {
   return String(num).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
@@ -162,26 +163,21 @@ export default function JawamiQuranCard({
           : '1px solid var(--border-color)',
       }}
     >
-      {/* Top Jawami Header Bar + Number Circle + Riwayah Toggle */}
+      {/* Top Header Bar + Golden Number Badge + Riwayah Toggle (matches regular Adhkar) */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        {/* Crimson Pill & Circle Badge */}
-        <div className="inline-flex items-center">
-          <div
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center font-extrabold text-sm sm:text-base shrink-0 z-10 shadow-xs"
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <GoldenNumberBadge number={indexNumber} size={34} />
+          <span
+            className="text-xs font-bold px-2.5 py-1 rounded-full"
             style={{
-              backgroundColor: 'var(--jawami-badge-bg)',
-              border: '2px solid var(--jawami-accent)',
-              color: 'var(--jawami-badge-text)',
+              backgroundColor: isCurrentDone
+                ? 'var(--accent-gold-soft)'
+                : 'var(--bg-subtle)',
+              color: isCurrentDone ? 'var(--accent-gold)' : 'var(--text-secondary)',
             }}
           >
-            {indexNumber}
-          </div>
-          <div
-            className="px-4 py-1.5 rounded-full font-bold text-xs sm:text-sm text-white -ms-3 ps-5 shadow-xs"
-            style={{ backgroundColor: 'var(--jawami-accent)' }}
-          >
             {displayTitle}
-          </div>
+          </span>
         </div>
 
         {/* Controls row (Riwayah toggle, repeat badge, reset) */}
@@ -201,7 +197,7 @@ export default function JawamiQuranCard({
               onClick={() => onChangeRiwayah?.('warsh')}
               className="px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors"
               style={{
-                backgroundColor: riwayah === 'warsh' ? 'var(--jawami-accent)' : 'transparent',
+                backgroundColor: riwayah === 'warsh' ? 'var(--accent-primary)' : 'transparent',
                 color: riwayah === 'warsh' ? '#FFFFFF' : 'var(--text-secondary)',
               }}
             >
@@ -212,7 +208,7 @@ export default function JawamiQuranCard({
               onClick={() => onChangeRiwayah?.('hafs')}
               className="px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors"
               style={{
-                backgroundColor: riwayah === 'hafs' ? 'var(--jawami-accent)' : 'transparent',
+                backgroundColor: riwayah === 'hafs' ? 'var(--accent-primary)' : 'transparent',
                 color: riwayah === 'hafs' ? '#FFFFFF' : 'var(--text-secondary)',
               }}
             >

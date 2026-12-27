@@ -195,6 +195,8 @@ export default function App() {
     showRulesPage,
     showJawamiPdf,
     isSettingsOpen,
+    isPermissionsGateOpen,
+    isLangMenuOpen,
   });
 
   useEffect(() => {
@@ -205,12 +207,38 @@ export default function App() {
       showRulesPage,
       showJawamiPdf,
       isSettingsOpen,
+      isPermissionsGateOpen,
+      isLangMenuOpen,
     };
-  }, [view, sleepTab, otherSubCategory, showRulesPage, showJawamiPdf, isSettingsOpen]);
+  }, [
+    view,
+    sleepTab,
+    otherSubCategory,
+    showRulesPage,
+    showJawamiPdf,
+    isSettingsOpen,
+    isPermissionsGateOpen,
+    isLangMenuOpen,
+  ]);
 
   useEffect(() => {
+    const isNative = Boolean(window.Capacitor?.isNativePlatform?.());
+    let lastHandledAt = 0;
+
     const handleStepBack = () => {
+      const nowTick = Date.now();
+      if (nowTick - lastHandledAt < 80) return;
+      lastHandledAt = nowTick;
+
       const s = navStateRef.current;
+      if (s.isLangMenuOpen) {
+        setIsLangMenuOpen(false);
+        return;
+      }
+      if (s.isPermissionsGateOpen) {
+        setIsPermissionsGateOpen(false);
+        return;
+      }
       if (s.isSettingsOpen) {
         isPopNavigatingRef.current = true;
         setIsSettingsOpen(false);
@@ -249,20 +277,31 @@ export default function App() {
         lastBackPressRef.current = now;
         setExitToast(true);
         setTimeout(() => setExitToast(false), 2000);
-        window.history.pushState({ dhikrBase: true }, '');
+        if (!isNative) {
+          window.history.pushState({ dhikrBase: true }, '');
+        }
       }
     };
 
-    window.addEventListener('popstate', handleStepBack);
+    window.addEventListener('dhikr:hardwareBack', handleStepBack);
+    if (!isNative) {
+      window.addEventListener('popstate', handleStepBack);
+    }
+
     let capHandle = null;
-    CapApp.addListener('backButton', handleStepBack)
-      .then((h) => {
-        capHandle = h;
-      })
-      .catch(() => {});
+    if (isNative) {
+      CapApp.addListener('backButton', handleStepBack)
+        .then((h) => {
+          capHandle = h;
+        })
+        .catch(() => {});
+    }
 
     return () => {
-      window.removeEventListener('popstate', handleStepBack);
+      window.removeEventListener('dhikr:hardwareBack', handleStepBack);
+      if (!isNative) {
+        window.removeEventListener('popstate', handleStepBack);
+      }
       if (capHandle?.remove) capHandle.remove();
     };
   }, []);
