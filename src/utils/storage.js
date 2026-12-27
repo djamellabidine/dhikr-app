@@ -168,3 +168,20 @@ export function markReminderFiredToday(key) {
     }
   }
 }
+
+export function clearReminderStateForKey(key) {
+  try {
+    const fired = getFiredRemindersToday();
+    if (fired.keys.includes(key)) {
+      fired.keys = fired.keys.filter((k) => k !== key);
+      localStorage.setItem(STORAGE_KEYS.FIRED_REMINDERS, JSON.stringify(fired));
+    }
+    const dismissed = loadDismissedCornerReminders();
+    if (dismissed.keys.includes(key)) {
+      dismissed.keys = dismissed.keys.filter((k) => k !== key);
+      localStorage.setItem(STORAGE_KEYS.DISMISSED_CORNER, JSON.stringify(dismissed));
+    }
+  } catch {
+    // Ignore
+  }
+}

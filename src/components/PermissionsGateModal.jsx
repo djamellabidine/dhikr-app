@@ -3,6 +3,7 @@ import { Bell, Layers, ShieldCheck, CheckCircle2, AlertTriangle, ArrowRight } fr
 import {
   checkOverlayPermissionsStatus,
   isNativeAndroid,
+  requestBatteryOptimizationExemption,
   requestSystemNotificationPermission,
   requestSystemOverlayPermission,
 } from '../utils/overlayBridge';
@@ -202,6 +203,50 @@ export default function PermissionsGateModal({
               </span>
             )}
           </div>
+
+          {/* 3. Background / Battery optimization exemption on Android */}
+          {isAndroid && (
+            <div
+              className="rounded-2xl p-3.5 flex items-center justify-between gap-3"
+              style={{
+                backgroundColor: 'var(--bg-evidence)',
+                border: status.batteryIgnored
+                  ? '1px solid #16A34A'
+                  : '1px solid var(--border-color)',
+              }}
+            >
+              <div className="flex items-start gap-2.5 min-w-0">
+                <ShieldCheck
+                  className="w-5 h-5 shrink-0 mt-0.5"
+                  style={{
+                    color: status.batteryIgnored ? '#16A34A' : 'var(--accent-gold)',
+                  }}
+                />
+                <div className="min-w-0">
+                  <div className="text-sm font-bold">استمرار الإشعارات في الخلفية</div>
+                  <div className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                    استثناء التطبيق من قيود البطارية لتصل الإشعارات حتى بعد إغلاق التطبيق من الذاكرة.
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={async () => {
+                  const updated = await requestBatteryOptimizationExemption();
+                  setStatus(updated);
+                }}
+                className="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer"
+                style={{
+                  backgroundColor: status.batteryIgnored
+                    ? 'rgba(22, 163, 74, 0.14)'
+                    : 'var(--accent-primary)',
+                  color: status.batteryIgnored ? '#16A34A' : '#FFFFFF',
+                }}
+              >
+                {status.batteryIgnored ? t.permissionsGate.granted : t.permissionsGate.openSettingsBtn}
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Warning if user clicked & browser denied */}

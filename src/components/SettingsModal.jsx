@@ -18,8 +18,10 @@ import { PERIODIC_CARD_THEMES } from '../utils/cardThemes';
 import { buildSeasonalDailySchedules } from '../utils/seasonalSchedules';
 import {
   isNativeAndroid,
+  requestBatteryOptimizationExemption,
   requestSystemOverlayPermission,
 } from '../utils/overlayBridge';
+import { clearReminderStateForKey } from '../utils/storage';
 import {
   getNotificationPermission,
   requestNotificationPermission,
@@ -46,6 +48,9 @@ export default function SettingsModal({
   };
 
   const handleScheduleChange = (key, field, value) => {
+    if (field === 'time') {
+      clearReminderStateForKey(key);
+    }
     onUpdateSettings({
       ...settings,
       autoSeasonalTimes: field === 'time' ? false : settings.autoSeasonalTimes,
@@ -304,6 +309,19 @@ export default function SettingsModal({
                   >
                     <Layers className="w-3.5 h-3.5" />
                     <span>{t.settingsModal.overlayOpenBtn}</span>
+                  </button>
+                )}
+                {isNativeAndroid() && (
+                  <button
+                    type="button"
+                    onClick={() => requestBatteryOptimizationExemption()}
+                    className="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center gap-1"
+                    style={{
+                      backgroundColor: 'var(--accent-gold-soft)',
+                      color: 'var(--accent-gold)',
+                    }}
+                  >
+                    <span>العمل في الخلفية</span>
                   </button>
                 )}
               </div>

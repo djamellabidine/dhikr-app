@@ -117,6 +117,7 @@ export default function App() {
     (nextSettings) => {
       setSettings(nextSettings);
       saveSettings(nextSettings);
+      setDismissedCornerKeys([...loadDismissedCornerReminders().keys]);
       syncNativeOverlayConfig(nextSettings, translations[nextSettings.language || 'ar'] || translations.ar);
     },
     []
@@ -669,18 +670,47 @@ export default function App() {
     const sleepNightCutoff = Math.min(morningStart, 4 * 60);
 
     let key = null;
-    if (morningEnabled && nowMinutes >= morningStart && nowMinutes < morningEnd && morningDone < morningItems.length) {
-      key = 'morning';
-    } else if (eveningEnabled && nowMinutes >= eveningStart && nowMinutes < sleepStart && eveningDone < eveningItems.length) {
-      key = 'evening';
-    } else if (
+    const candidates = [];
+
+    if (
+      morningEnabled &&
+      !dismissedCornerKeys.includes('morning') &&
+      nowMinutes >= morningStart &&
+      nowMinutes < morningEnd &&
+      morningDone < morningItems.length
+    ) {
+      candidates.push({ key: 'morning', start: morningStart });
+    }
+
+    const eveningEnd = sleepStart > eveningStart ? sleepStart : 24 * 60;
+    if (
+      eveningEnabled &&
+      !dismissedCornerKeys.includes('evening') &&
+      nowMinutes >= eveningStart &&
+      nowMinutes < eveningEnd &&
+      eveningDone < eveningItems.length
+    ) {
+      candidates.push({ key: 'evening', start: eveningStart });
+    }
+
+    if (
       sleepEnabled &&
+      !dismissedCornerKeys.includes('sleep') &&
       (nowMinutes >= sleepStart || nowMinutes < sleepNightCutoff) &&
       sleepDone + (progress.mulkRead ? 1 : 0) < sleepItems.length + 1
     ) {
-      key = 'sleep';
+      candidates.push({
+        key: 'sleep',
+        start: nowMinutes < sleepNightCutoff ? sleepStart - 24 * 60 : sleepStart,
+      });
     }
-    if (!key || dismissedCornerKeys.includes(key)) return null;
+
+    if (candidates.length > 0) {
+      candidates.sort((a, b) => b.start - a.start);
+      key = candidates[0].key;
+    }
+
+    if (!key) return null;
     const bodyMap = {
       morning: t.settingsModal.morningReminderBody,
       evening: t.settingsModal.eveningReminderBody,

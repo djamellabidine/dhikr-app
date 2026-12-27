@@ -38,6 +38,7 @@ export async function checkOverlayPermissionsStatus() {
         platform: getCapacitorPlatform(),
         notifications: res.notifications ? 'granted' : 'prompt',
         overlay: res.overlay ? 'granted' : 'prompt',
+        batteryIgnored: res.batteryIgnored !== false,
         overlaySupported: true,
       };
     } catch {
@@ -86,6 +87,18 @@ export async function requestSystemNotificationPermission() {
       await Notification.requestPermission();
     } catch {
       // Ignore permission rejection
+    }
+  }
+  return await checkOverlayPermissionsStatus();
+}
+
+export async function requestBatteryOptimizationExemption() {
+  const native = getNativeOverlayPlugin();
+  if (native?.requestBatteryOptimizationExemption) {
+    try {
+      await native.requestBatteryOptimizationExemption();
+    } catch {
+      // Ignore
     }
   }
   return await checkOverlayPermissionsStatus();

@@ -14,6 +14,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.media.RingtoneManager;
 import android.os.Build;
+import android.os.PowerManager;
 import android.provider.Settings;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
@@ -32,6 +33,27 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         if (intent == null) return;
+        PowerManager pm = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
+        PowerManager.WakeLock wl = pm != null
+            ? pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "dhikr:ReminderReceiverWakeLock")
+            : null;
+        if (wl != null) {
+            try {
+                wl.acquire(10_000L);
+            } catch (Exception ignored) {}
+        }
+        try {
+            handleReceive(context, intent);
+        } finally {
+            if (wl != null && wl.isHeld()) {
+                try {
+                    wl.release();
+                } catch (Exception ignored) {}
+            }
+        }
+    }
+
+    private void handleReceive(Context context, Intent intent) {
         String action = intent.getAction();
 
         if (Intent.ACTION_BOOT_COMPLETED.equals(action) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
@@ -54,7 +76,7 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
             if ("morning".equals(key) || "evening".equals(key) || "sleep".equals(key)) {
                 boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
                 if (overlayGranted) {
-                    FloatingDhikrService.showCornerBadge(context, key, title != null ? title : key);
+                    FloatingDhikrService.showCornerBadge(context.getApplicationContext(), key, title != null ? title : key);
                 }
             }
 
@@ -213,16 +235,18 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
         Context context, AlarmManager am, long triggerAtMillis, PendingIntent pi, boolean highPriorityDaily
     ) {
         try {
+            if (highPriorityDaily && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                Intent showIntent = new Intent(context, MainActivity.class);
+                PendingIntent showPi = PendingIntent.getActivity(
+                    context, 4099, showIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                );
+                am.setAlarmClock(new AlarmManager.AlarmClockInfo(triggerAtMillis, showPi), pi);
+                return;
+            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 if (am.canScheduleExactAlarms()) {
                     am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
-                } else if (highPriorityDaily) {
-                    Intent showIntent = new Intent(context, MainActivity.class);
-                    PendingIntent showPi = PendingIntent.getActivity(
-                        context, 4099, showIntent,
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
-                    );
-                    am.setAlarmClock(new AlarmManager.AlarmClockInfo(triggerAtMillis, showPi), pi);
                 } else {
                     am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
                 }
@@ -232,17 +256,6 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
                 am.setExact(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
             }
         } catch (SecurityException e) {
-            if (highPriorityDaily && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                try {
-                    Intent showIntent = new Intent(context, MainActivity.class);
-                    PendingIntent showPi = PendingIntent.getActivity(
-                        context, 4099, showIntent,
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
-                    );
-                    am.setAlarmClock(new AlarmManager.AlarmClockInfo(triggerAtMillis, showPi), pi);
-                    return;
-                } catch (Exception ignored) {}
-            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
             } else {
