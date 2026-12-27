@@ -104,6 +104,17 @@ export async function requestBatteryOptimizationExemption() {
   return await checkOverlayPermissionsStatus();
 }
 
+export async function openAutoStartSettings() {
+  const native = getNativeOverlayPlugin();
+  if (native?.openAutoStartSettings) {
+    try {
+      await native.openAutoStartSettings();
+    } catch {
+      // Ignore
+    }
+  }
+}
+
 export function triggerNativeNotificationNow(title, body) {
   const native = getNativeOverlayPlugin();
   if (!native?.showNotificationNow) return false;

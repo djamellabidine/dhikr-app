@@ -18,6 +18,7 @@ import { PERIODIC_CARD_THEMES } from '../utils/cardThemes';
 import { buildSeasonalDailySchedules } from '../utils/seasonalSchedules';
 import {
   isNativeAndroid,
+  openAutoStartSettings,
   requestBatteryOptimizationExemption,
   requestSystemOverlayPermission,
 } from '../utils/overlayBridge';
@@ -322,6 +323,19 @@ export default function SettingsModal({
                     }}
                   >
                     <span>العمل في الخلفية</span>
+                  </button>
+                )}
+                {isNativeAndroid() && (
+                  <button
+                    type="button"
+                    onClick={() => openAutoStartSettings()}
+                    className="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center gap-1"
+                    style={{
+                      backgroundColor: 'var(--bg-subtle)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    <span>التشغيل التلقائي</span>
                   </button>
                 )}
               </div>

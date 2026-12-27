@@ -1,8 +1,10 @@
 package com.dhikr.app;
 
 import android.Manifest;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import androidx.core.content.ContextCompat;
 import android.content.SharedPreferences;
 import android.media.AudioAttributes;
 import android.net.Uri;
@@ -210,13 +212,54 @@ public class DhikrOverlayPlugin extends Plugin {
             }
             editor.commit();
 
-            // Always reschedule native AlarmManager notifications (works with zero persistent foreground notification)
+            // Always reschedule native AlarmManager + JobScheduler notifications
             DhikrReminderReceiver.rescheduleAll(ctx);
         }
-        // Stop any legacy foreground service notification if running from an earlier install
+        // Keep silent START_STICKY service running so OEMs do not kill alarms when swiped from RAM
         try {
-            ctx.stopService(new Intent(ctx, FloatingDhikrService.class));
+            Intent svcIntent = new Intent(ctx, FloatingDhikrService.class);
+            svcIntent.setAction(FloatingDhikrService.ACTION_START_KEEP_ALIVE);
+            ContextCompat.startForegroundService(ctx, svcIntent);
         } catch (Exception ignored) {}
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void openAutoStartSettings(PluginCall call) {
+        Context ctx = getContext();
+        Intent[] oemIntents = new Intent[] {
+            new Intent().setComponent(new ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity")),
+            new Intent().setComponent(new ComponentName("com.letv.android.letvsafe", "com.letv.android.letvsafe.AutobootManageActivity")),
+            new Intent().setComponent(new ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity")),
+            new Intent().setComponent(new ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity")),
+            new Intent().setComponent(new ComponentName("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity")),
+            new Intent().setComponent(new ComponentName("com.oplus.safecenter", "com.oplus.safecenter.permission.startup.StartupAppListActivity")),
+            new Intent().setComponent(new ComponentName("com.oppo.safe", "com.oppo.safe.permission.startup.StartupAppListActivity")),
+            new Intent().setComponent(new ComponentName("com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity")),
+            new Intent().setComponent(new ComponentName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity")),
+            new Intent().setComponent(new ComponentName("com.asus.mobilemanager", "com.asus.mobilemanager.autostart.AutoStartActivity")),
+        };
+        boolean launched = false;
+        for (Intent intent : oemIntents) {
+            try {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                if (ctx.getPackageManager().resolveActivity(intent, 0) != null) {
+                    ctx.startActivity(intent);
+                    launched = true;
+                    break;
+                }
+            } catch (Exception ignored) {}
+        }
+        if (!launched) {
+            try {
+                Intent appSettings = new Intent(
+                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:" + ctx.getPackageName())
+                );
+                appSettings.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                ctx.startActivity(appSettings);
+            } catch (Exception ignored) {}
+        }
         call.resolve();
     }
 

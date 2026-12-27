@@ -1,9 +1,15 @@
 package com.dhikr.app;
 
+import android.app.AlarmManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.ServiceInfo;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.graphics.Typeface;
@@ -12,7 +18,9 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
+import androidx.core.app.NotificationCompat;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -34,7 +42,12 @@ public class FloatingDhikrService extends Service {
     public static final String ACTION_SHOW_NOW = "com.dhikr.app.SHOW_DHIKR_OVERLAY";
     public static final String ACTION_SHOW_CORNER_BADGE = "com.dhikr.app.SHOW_CORNER_BADGE";
     public static final String ACTION_DISMISS_CORNER_BADGE = "com.dhikr.app.DISMISS_CORNER_BADGE";
+    public static final String ACTION_START_KEEP_ALIVE = "com.dhikr.app.START_KEEP_ALIVE";
+    public static final String ACTION_STOP_KEEP_ALIVE = "com.dhikr.app.STOP_KEEP_ALIVE";
+    private static final String KEEP_ALIVE_CHANNEL_ID = "dhikr_keep_alive_min";
+    private static final int KEEP_ALIVE_NOTIF_ID = 4901;
     private static final long AUTO_DISMISS_MS = 6_000L;
+    private static final long TICKER_INTERVAL_MS = 30_000L;
 
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
     private static final Random RANDOM = new Random();
@@ -42,6 +55,17 @@ public class FloatingDhikrService extends Service {
     private static View cornerBadgeView;
     private static boolean isDismissing = false;
     private static Runnable activeAutoDismiss;
+    private boolean isKeepAliveRunning = false;
+    private final Runnable tickerRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (!isKeepAliveRunning) return;
+            try {
+                DhikrReminderReceiver.checkDueSchedulesNow(getApplicationContext());
+            } catch (Exception ignored) {}
+            MAIN_HANDLER.postDelayed(this, TICKER_INTERVAL_MS);
+        }
+    };
 
     public static void showFloatingCard(final Context context) {
         final Context appCtx = context.getApplicationContext();
@@ -367,17 +391,100 @@ public class FloatingDhikrService extends Service {
         return Math.round(v * ctx.getResources().getDisplayMetrics().density);
     }
 
+    private void startKeepAliveForeground() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationManager nm = getSystemService(NotificationManager.class);
+            if (nm != null) {
+                NotificationChannel ch = new NotificationChannel(
+                    KEEP_ALIVE_CHANNEL_ID,
+                    "خدمة التذكير بالخلفية",
+                    NotificationManager.IMPORTANCE_MIN
+                );
+                ch.setSound(null, null);
+                ch.enableVibration(false);
+                ch.setShowBadge(false);
+                nm.createNotificationChannel(ch);
+            }
+        }
+
+        Intent openIntent = new Intent(this, MainActivity.class);
+        openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent contentIntent = PendingIntent.getActivity(
+            this, 4902, openIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        Notification notif = new NotificationCompat.Builder(this, KEEP_ALIVE_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_dhikr_notif)
+            .setContentTitle("ذكـر")
+            .setContentText("تذكير الأذكار نشط")
+            .setPriority(NotificationCompat.PRIORITY_MIN)
+            .setSilent(true)
+            .setOngoing(true)
+            .setShowWhen(false)
+            .setContentIntent(contentIntent)
+            .build();
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            startForeground(KEEP_ALIVE_NOTIF_ID, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+        } else {
+            startForeground(KEEP_ALIVE_NOTIF_ID, notif);
+        }
+
+        if (!isKeepAliveRunning) {
+            isKeepAliveRunning = true;
+            MAIN_HANDLER.removeCallbacks(tickerRunnable);
+            MAIN_HANDLER.postDelayed(tickerRunnable, TICKER_INTERVAL_MS);
+        }
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent != null && ACTION_SHOW_NOW.equals(intent.getAction())) {
+        String action = intent != null ? intent.getAction() : ACTION_START_KEEP_ALIVE;
+        if (ACTION_STOP_KEEP_ALIVE.equals(action)) {
+            isKeepAliveRunning = false;
+            MAIN_HANDLER.removeCallbacks(tickerRunnable);
+            stopForeground(true);
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        if (ACTION_SHOW_NOW.equals(action)) {
             showFloatingCard(this);
-        } else if (intent != null && ACTION_SHOW_CORNER_BADGE.equals(intent.getAction())) {
+        } else if (ACTION_SHOW_CORNER_BADGE.equals(action)) {
             showCornerBadge(this, intent.getStringExtra("sectionKey"), intent.getStringExtra("title"));
-        } else if (intent != null && ACTION_DISMISS_CORNER_BADGE.equals(intent.getAction())) {
+        } else if (ACTION_DISMISS_CORNER_BADGE.equals(action)) {
             dismissCornerBadge(this);
         }
-        stopSelf(startId);
-        return START_NOT_STICKY;
+        startKeepAliveForeground();
+        return START_STICKY;
+    }
+
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        super.onTaskRemoved(rootIntent);
+        try {
+            Intent restartIntent = new Intent(getApplicationContext(), FloatingDhikrService.class);
+            restartIntent.setAction(ACTION_START_KEEP_ALIVE);
+            PendingIntent pi = PendingIntent.getService(
+                getApplicationContext(), 4903, restartIntent,
+                PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE
+            );
+            AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+            if (am != null) {
+                am.setExactAndAllowWhileIdle(
+                    AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                    SystemClock.elapsedRealtime() + 1000L,
+                    pi
+                );
+            }
+        } catch (Exception ignored) {}
+    }
+
+    @Override
+    public void onDestroy() {
+        isKeepAliveRunning = false;
+        MAIN_HANDLER.removeCallbacks(tickerRunnable);
+        super.onDestroy();
     }
 
     @Override

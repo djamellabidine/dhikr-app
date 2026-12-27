@@ -145,6 +145,11 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
     }
 
     public static synchronized void runWatchdogCheck(Context context) {
+        checkDueSchedulesNow(context);
+        rescheduleAll(context);
+    }
+
+    public static synchronized void checkDueSchedulesNow(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
         String schedulesJson = prefs.getString("schedulesJson", "");
         boolean autoSeasonal = prefs.getBoolean("autoSeasonalTimes", true);
@@ -179,7 +184,6 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
                 }
             } catch (Exception ignored) {}
         }
-        rescheduleAll(context);
     }
 
     public static synchronized void rescheduleAll(Context context) {
