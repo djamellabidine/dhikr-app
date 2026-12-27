@@ -71,51 +71,115 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
             String body = intent.getStringExtra("body");
             int reqCode = intent.getIntExtra("reqCode", 4100);
             String timeStr = intent.getStringExtra("time");
-
-            if (title != null && body != null) {
-                showNotification(context, 5000 + reqCode, title, body, key);
-            }
-
-            // Show persistent Middle-Right Logo Reminder over screen for Morning, Evening, and Sleep Adhkar until user dismisses
-            if ("morning".equals(key) || "evening".equals(key) || "sleep".equals(key)) {
-                boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
-                if (overlayGranted) {
-                    FloatingDhikrService.showCornerBadge(context.getApplicationContext(), key, title != null ? title : key);
-                }
-            }
-
-            // Reschedule for tomorrow (automatically picking tomorrow's seasonal time when enabled)
-            if (key != null) {
-                SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
-                boolean autoSeasonal = prefs.getBoolean("autoSeasonalTimes", true);
-                String nextTime = timeStr != null ? timeStr : "06:40";
-                if (autoSeasonal) {
-                    Calendar tomorrow = Calendar.getInstance();
-                    tomorrow.add(Calendar.DAY_OF_YEAR, 1);
-                    String seasonal = getSeasonalTimeForKey(key, tomorrow);
-                    if (seasonal != null) nextTime = seasonal;
-                }
-                scheduleDailyReminder(context, key, title, body, nextTime, reqCode, true);
-            }
+            deliverDailyReminder(context, key, title, body, reqCode, timeStr);
             return;
         }
 
         if (ACTION_PERIODIC_REMINDER.equals(action)) {
+            deliverPeriodicReminder(context);
+        }
+    }
+
+    public static synchronized void deliverDailyReminder(
+        Context context, String key, String title, String body, int reqCode, String timeStr
+    ) {
+        if (key != null && !key.isEmpty()) {
             SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
-            boolean enabled = prefs.getBoolean("enabled", true);
-            int intervalMin = Math.max(1, prefs.getInt("intervalMinutes", 30));
-
-            if (enabled && !isInQuietHours(prefs)) {
-                boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
-                if (overlayGranted) {
-                    FloatingDhikrService.showFloatingCard(context);
-                }
+            Calendar now = Calendar.getInstance();
+            String slotStamp = now.get(Calendar.YEAR) + "-" + (now.get(Calendar.MONTH) + 1) + "-" + now.get(Calendar.DAY_OF_MONTH)
+                + "_" + now.get(Calendar.HOUR_OF_DAY) + ":" + now.get(Calendar.MINUTE);
+            String lastKey = "last_fired_" + key;
+            if (slotStamp.equals(prefs.getString(lastKey, ""))) {
+                return;
             }
+            prefs.edit().putString(lastKey, slotStamp).commit();
+        }
 
-            if (enabled) {
-                schedulePeriodicAlarm(context, intervalMin);
+        if (title != null && body != null) {
+            showNotification(context, 5000 + reqCode, title, body, key);
+        }
+
+        if ("morning".equals(key) || "evening".equals(key) || "sleep".equals(key)) {
+            boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
+            if (overlayGranted) {
+                FloatingDhikrService.showCornerBadge(context.getApplicationContext(), key, title != null ? title : key);
             }
         }
+
+        if (key != null && !key.isEmpty()) {
+            SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
+            boolean autoSeasonal = prefs.getBoolean("autoSeasonalTimes", true);
+            String nextTime = timeStr != null ? timeStr : "06:40";
+            if (autoSeasonal) {
+                Calendar tomorrow = Calendar.getInstance();
+                tomorrow.add(Calendar.DAY_OF_YEAR, 1);
+                String seasonal = getSeasonalTimeForKey(key, tomorrow);
+                if (seasonal != null) nextTime = seasonal;
+            }
+            scheduleDailyReminder(context, key, title, body, nextTime, reqCode, true);
+        }
+    }
+
+    public static synchronized void deliverPeriodicReminder(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
+        boolean enabled = prefs.getBoolean("enabled", true);
+        int intervalMin = Math.max(1, prefs.getInt("intervalMinutes", 30));
+
+        long nowMs = System.currentTimeMillis();
+        long lastPeriodicMs = prefs.getLong("last_periodic_ms", 0L);
+        if (nowMs - lastPeriodicMs < 45_000L) {
+            return;
+        }
+
+        if (enabled && !isInQuietHours(prefs)) {
+            prefs.edit().putLong("last_periodic_ms", nowMs).commit();
+            boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
+            if (overlayGranted) {
+                FloatingDhikrService.showFloatingCard(context);
+            }
+        }
+
+        if (enabled) {
+            schedulePeriodicAlarm(context, intervalMin);
+        }
+    }
+
+    public static synchronized void runWatchdogCheck(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
+        String schedulesJson = prefs.getString("schedulesJson", "");
+        boolean autoSeasonal = prefs.getBoolean("autoSeasonalTimes", true);
+        Calendar now = Calendar.getInstance();
+        int nowMin = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
+        String todayStamp = now.get(Calendar.YEAR) + "-" + (now.get(Calendar.MONTH) + 1) + "-" + now.get(Calendar.DAY_OF_MONTH);
+
+        if (!schedulesJson.isEmpty()) {
+            try {
+                JSONArray arr = new JSONArray(schedulesJson);
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject obj = arr.getJSONObject(i);
+                    if (!obj.optBoolean("enabled", true)) continue;
+                    String key = obj.optString("key", "r" + i);
+                    String time = obj.optString("time", "06:40");
+                    if (autoSeasonal) {
+                        String seasonal = getSeasonalTimeForKey(key, now);
+                        if (seasonal != null) time = seasonal;
+                    }
+                    int targetMin = parseHHMM(time);
+                    int tHour = targetMin / 60;
+                    int tMin = targetMin % 60;
+                    String targetSlotStamp = todayStamp + "_" + tHour + ":" + tMin;
+                    if (nowMin >= targetMin && nowMin <= targetMin + 14) {
+                        String lastVal = prefs.getString("last_fired_" + key, "");
+                        if (!targetSlotStamp.equals(lastVal)) {
+                            String title = obj.optString("title", "ذكـر");
+                            String body = obj.optString("body", "حان وقت الذكر");
+                            deliverDailyReminder(context, key, title, body, 4100 + i, time);
+                        }
+                    }
+                }
+            } catch (Exception ignored) {}
+        }
+        rescheduleAll(context);
     }
 
     public static synchronized void rescheduleAll(Context context) {
@@ -137,6 +201,7 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
                 am.cancel(pi);
                 pi.cancel();
             }
+            DhikrReminderJobService.cancelDailyJob(context, i);
         }
 
         String schedulesJson = prefs.getString("schedulesJson", "");
@@ -177,7 +242,10 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
         int intervalMin = prefs.getInt("intervalMinutes", 30);
         if (enabled && intervalMin > 0) {
             schedulePeriodicAlarm(context, intervalMin);
+        } else {
+            DhikrReminderJobService.cancelPeriodicJob(context);
         }
+        DhikrReminderJobService.ensureWatchdogJob(context);
     }
 
     private static void scheduleDailyReminder(
@@ -229,13 +297,17 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
         );
 
         scheduleCompat(context, am, triggerMs, pi, true);
+        DhikrReminderJobService.scheduleDailyJob(
+            context, Math.max(0, reqCode - 4100), key, title, body, timeStr, reqCode, triggerMs
+        );
     }
 
     private static void schedulePeriodicAlarm(Context context, int intervalMinutes) {
         AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
 
-        long triggerAt = System.currentTimeMillis() + Math.max(1, intervalMinutes) * 60L * 1000L;
+        long delayMs = Math.max(1, intervalMinutes) * 60L * 1000L;
+        long triggerAt = System.currentTimeMillis() + delayMs;
         Intent intent = new Intent(context, DhikrReminderReceiver.class);
         intent.setAction(ACTION_PERIODIC_REMINDER);
         intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
@@ -245,6 +317,7 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
         );
 
         scheduleCompat(context, am, triggerAt, pi, false);
+        DhikrReminderJobService.schedulePeriodicJob(context, delayMs);
     }
 
     private static void scheduleCompat(
