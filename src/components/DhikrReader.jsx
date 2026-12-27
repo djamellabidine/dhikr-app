@@ -155,12 +155,21 @@ export default function DhikrReader({
     }
   };
 
+  const isAutoExitSection =
+    sectionKey === 'morning' || sectionKey === 'evening' || sectionKey === 'sleep';
+  const isLastItem = currentIndex >= effectiveItems.length - 1;
+
   const handleAdvanceFromCard = () => {
     if (showCounter && currentItem && !currentItem.isSurahMulk) {
       onUpdateCount?.(currentItem.id, currentTarget);
     }
-    if (currentIndex < effectiveItems.length - 1) {
+    if (!isLastItem) {
       goToIndex(currentIndex + 1);
+      return;
+    }
+    if (isAutoExitSection) {
+      onSavePosition?.(sectionKey, 0);
+      onBack?.();
     }
   };
 
@@ -825,15 +834,23 @@ export default function DhikrReader({
 
             <button
               type="button"
-              onClick={() => goToIndex(currentIndex + 1)}
-              disabled={currentIndex >= effectiveItems.length - 1}
+              onClick={handleAdvanceFromCard}
+              disabled={isLastItem && !isAutoExitSection}
               className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-sm font-bold transition-opacity disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               style={{
                 backgroundColor: 'var(--accent-primary)',
                 color: '#FFFFFF',
               }}
             >
-              <span>{t.reader.next}</span>
+              <span>
+                {isLastItem && isAutoExitSection
+                  ? language === 'ar'
+                    ? 'إنهاء والعودة'
+                    : language === 'fr'
+                    ? 'Terminer'
+                    : 'Finish'
+                  : t.reader.next}
+              </span>
               {isRtl ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
             </button>
           </div>
