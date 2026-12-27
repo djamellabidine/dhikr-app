@@ -23,6 +23,7 @@ import { SUPPORTED_LANGUAGES, translations } from './i18n/translations';
 import { getPeriodicCardTheme } from './utils/cardThemes';
 import {
   dismissNativeCornerReminder,
+  isNativeAndroid,
   showFloatingPiPCard,
   showNativeCornerReminder,
   supportsDocumentPiP,
@@ -31,13 +32,11 @@ import {
 } from './utils/overlayBridge';
 import {
   dismissCornerReminderToday,
-  getFiredRemindersToday,
   getTodayDateKey,
   loadDailyProgress,
   loadDismissedCornerReminders,
   loadLastPositions,
   loadSettings,
-  markReminderFiredToday,
   saveDailyProgress,
   saveLastPositions,
   saveSettings,
@@ -441,8 +440,9 @@ export default function App() {
     t.periodicBanner.title,
   ]);
 
-  // Daily scheduled reminders check every 30s
+  // Daily scheduled reminders check every 30s (on Web/iOS only; Android uses native AlarmManager)
   useEffect(() => {
+    if (isNativeAndroid()) return undefined;
     const id = setInterval(() => {
       const due = checkDueDailyReminders(settings, t);
       if (due) {
@@ -647,12 +647,6 @@ export default function App() {
         activeCornerReminder.label,
         activeCornerReminder.body
       );
-      const cornerNotifKey = `corner-${activeCornerReminder.key}`;
-      const fired = getFiredRemindersToday();
-      if (!fired.keys.includes(cornerNotifKey)) {
-        markReminderFiredToday(cornerNotifKey);
-        dispatchLocalNotification(activeCornerReminder.label, activeCornerReminder.body);
-      }
     } else {
       dismissNativeCornerReminder();
     }
