@@ -11,7 +11,7 @@ export default function CornerAdhkarReminder({
 
   return (
     <div
-      className="fixed top-1/2 -translate-y-1/2 right-2.5 sm:right-4 z-[55] flex items-center gap-2 pointer-events-auto floating-card-enter"
+      className="fixed top-20 right-3 sm:right-5 z-[55] flex items-center gap-2 pointer-events-auto floating-card-enter"
     >
       <div
         className="relative flex items-center gap-2.5 rounded-full ps-2 pe-3.5 py-1.5 shadow-xl cursor-pointer transition-transform active:scale-95"

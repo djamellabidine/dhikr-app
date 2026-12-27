@@ -330,9 +330,9 @@ public class FloatingDhikrService extends Service {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
         );
-        params.gravity = Gravity.CENTER_VERTICAL | Gravity.RIGHT;
+        params.gravity = Gravity.TOP | Gravity.RIGHT;
         params.x = dp(appCtx, 10);
-        params.y = 0;
+        params.y = dp(appCtx, 88);
 
         cornerBadgeView = pill;
         try {
