@@ -15,6 +15,7 @@ import {
   Shield,
   BookOpen,
   MoonStar,
+  Hand,
   ScrollText,
   FileText,
   Download,
@@ -79,6 +80,7 @@ const ICON_MAP = {
   HeartHandshake,
   Shield,
   BookOpen,
+  Hand,
 };
 
 export default function OtherAdhkarView({
