@@ -46,8 +46,8 @@ export default function SurahMulkReader({
         en: 'Surah Al-Mulk (The Sovereignty)',
         fr: 'Sourate Al-Mulk (La Royauté)',
       },
-      warsh_text: `${surahMulk.basmalah_warsh}\n﴿${warshBody}﴾`,
-      arabic_text: `${surahMulk.basmalah}\n﴿${hafsBody}﴾`,
+      warsh_text: `أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n${surahMulk.basmalah_warsh}\n﴿${warshBody}﴾`,
+      arabic_text: `أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n${surahMulk.basmalah}\n﴿${hafsBody}﴾`,
       translations: {
         en: surahMulk.ayahs.map((a) => `${a.number}. ${a.en}`).join('\n'),
         fr: surahMulk.ayahs.map((a) => `${a.number}. ${a.fr}`).join('\n'),
