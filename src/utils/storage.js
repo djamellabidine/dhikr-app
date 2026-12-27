@@ -55,7 +55,8 @@ export const DEFAULT_SETTINGS = {
   hapticsEnabled: true,
   showTransliteration: true,
   showSurahTranslation: true,
-  periodicInterval: 60, // 0 | 15 | 30 | 60 | 120
+  periodicInterval: 30, // 0 | 15 | 30 | 60 | 120
+  periodicDefault30V1: true,
   quietHoursEnabled: true,
   quietStart: '23:00',
   quietEnd: '05:00',
@@ -80,6 +81,8 @@ export function loadSettings() {
       ...parsed,
       themeMode: shouldForceLightDefault ? 'light' : (parsed.themeMode || 'light'),
       themeDefaultAppliedV2: true,
+      periodicInterval: !parsed.periodicDefault30V1 && (parsed.periodicInterval === undefined || parsed.periodicInterval === 60) ? 30 : (parsed.periodicInterval ?? 30),
+      periodicDefault30V1: true,
       autoSeasonalTimes: autoSeasonal,
       dailySchedules: mergedSchedules,
     };

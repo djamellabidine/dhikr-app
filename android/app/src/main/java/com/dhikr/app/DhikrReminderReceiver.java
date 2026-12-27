@@ -77,7 +77,7 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
         if (ACTION_PERIODIC_REMINDER.equals(action)) {
             SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
             boolean enabled = prefs.getBoolean("enabled", true);
-            int intervalMin = Math.max(1, prefs.getInt("intervalMinutes", 60));
+            int intervalMin = Math.max(1, prefs.getInt("intervalMinutes", 30));
 
             if (enabled && !isInQuietHours(prefs)) {
                 boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
@@ -148,7 +148,7 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
         }
 
         boolean enabled = prefs.getBoolean("enabled", true);
-        int intervalMin = prefs.getInt("intervalMinutes", 60);
+        int intervalMin = prefs.getInt("intervalMinutes", 30);
         if (enabled && intervalMin > 0) {
             schedulePeriodicAlarm(context, intervalMin);
         }

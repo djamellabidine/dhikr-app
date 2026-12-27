@@ -143,7 +143,7 @@ export async function syncNativeOverlayConfig(settings, t) {
 
     await native.configureService({
       enabled: Boolean(settings.floatingOverlayEnabled !== false && settings.periodicInterval > 0),
-      intervalMinutes: settings.periodicInterval || 60,
+      intervalMinutes: settings.periodicInterval ?? 30,
       themeKey: settings.periodicCardTheme || 'classic',
       language: settings.language || 'ar',
       autoSeasonalTimes: settings.autoSeasonalTimes !== false,

@@ -142,7 +142,7 @@ public class DhikrOverlayPlugin extends Plugin {
         SharedPreferences prefs = ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
         editor.putBoolean("enabled", call.getBoolean("enabled", true));
-        editor.putInt("intervalMinutes", call.getInt("intervalMinutes", 60));
+        editor.putInt("intervalMinutes", call.getInt("intervalMinutes", 30));
         editor.putString("themeKey", call.getString("themeKey", "classic"));
         editor.putString("language", call.getString("language", "ar"));
         editor.putBoolean("autoSeasonalTimes", call.getBoolean("autoSeasonalTimes", true));
