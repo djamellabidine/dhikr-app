@@ -14,6 +14,7 @@ import {
   HeartHandshake,
   Shield,
   BookOpen,
+  MoonStar,
   ScrollText,
   FileText,
   Download,
@@ -66,6 +67,7 @@ async function handleSaveOrSharePdf(e) {
 
 const ICON_MAP = {
   Sparkles,
+  MoonStar,
   Compass,
   Sunrise,
   Droplets,
