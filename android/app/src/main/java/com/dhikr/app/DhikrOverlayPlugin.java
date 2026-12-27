@@ -205,4 +205,21 @@ public class DhikrOverlayPlugin extends Plugin {
         FloatingDhikrService.dismissCornerBadge(getContext());
         call.resolve();
     }
+
+    @PluginMethod
+    public void shareText(PluginCall call) {
+        Context ctx = getContext();
+        String title = call.getString("title", "ذكـر");
+        String text = call.getString("text", "");
+        try {
+            Intent sendIntent = new Intent(Intent.ACTION_SEND);
+            sendIntent.setType("text/plain");
+            sendIntent.putExtra(Intent.EXTRA_SUBJECT, title);
+            sendIntent.putExtra(Intent.EXTRA_TEXT, text);
+            Intent chooser = Intent.createChooser(sendIntent, title);
+            chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(chooser);
+        } catch (Exception ignored) {}
+        call.resolve();
+    }
 }
