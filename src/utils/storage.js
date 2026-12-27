@@ -48,7 +48,8 @@ export const DEFAULT_SETTINGS = {
   themeDefaultAppliedV2: true,
   autoSeasonalTimes: true,
   periodicCardTheme: 'classic', // 'classic' | 'emerald' | 'midnight' | 'ivory' | 'obsidian'
-  quranRiwayah: 'warsh', // 'warsh' | 'hafs'
+  quranRiwayah: 'hafs', // 'hafs' (surahquran.com) | 'warsh'
+  quranRiwayahDefaultHafsV1: true,
   floatingOverlayEnabled: true,
   permissionsCompleted: false,
   fontSize: 26,
@@ -82,6 +83,8 @@ export function loadSettings() {
       ...parsed,
       themeMode: shouldForceLightDefault ? 'light' : (parsed.themeMode || 'light'),
       themeDefaultAppliedV2: true,
+      quranRiwayah: !parsed.quranRiwayahDefaultHafsV1 ? 'hafs' : (parsed.quranRiwayah || 'hafs'),
+      quranRiwayahDefaultHafsV1: true,
       fontSize:
         !parsed.fontSizeDefault26V1 &&
         (parsed.fontSize === undefined || parsed.fontSize === 22 || parsed.fontSize === 28)
