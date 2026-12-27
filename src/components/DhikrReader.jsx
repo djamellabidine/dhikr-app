@@ -16,6 +16,32 @@ import SurahMulkReader from './SurahMulkReader';
 import { triggerCompleteHaptic, triggerTapHaptic } from '../utils/haptics';
 import rulesData from '../data/rules_etiquette.json';
 
+function getFingerCountMessage(item, language) {
+  if (language === 'en') {
+    return 'Counting with your fingers is preferred following the Sunnah, as they will be questioned and made to speak.';
+  }
+  if (language === 'fr') {
+    return 'Il est préférable de compter sur les doigts selon la Sunna, car ils seront interrogés et parleront.';
+  }
+  const normalized = (item?.arabic_text || '')
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+    .replace(/\s+/g, ' ');
+  const hasTasbih = normalized.includes('سبحان الله');
+  const hasTahmid = normalized.includes('الحمد لله');
+  const hasTakbir = normalized.includes('الله أكبر') || normalized.includes('الله اكبر');
+
+  if (hasTasbih && !hasTahmid && !hasTakbir) {
+    return 'يُفضَّل التسبيح بالأنامل (أصابع اليد) اقتداءً بالسنة النبوية، فإنهنَّ مسؤولاتٌ مستنطقات';
+  }
+  if (hasTahmid && !hasTasbih && !hasTakbir) {
+    return 'يُفضَّل التحميد بالأنامل (أصابع اليد) اقتداءً بالسنة النبوية، فإنهنَّ مسؤولاتٌ مستنطقات';
+  }
+  if (hasTakbir && !hasTasbih && !hasTahmid) {
+    return 'يُفضَّل التكبير بالأنامل (أصابع اليد) اقتداءً بالسنة النبوية، فإنهنَّ مسؤولاتٌ مستنطقات';
+  }
+  return 'يُفضَّل استعمال أصابع اليد للعدّ اقتداءً بالسنة النبوية، فإنهنَّ مسؤولاتٌ مستنطقات';
+}
+
 export default function DhikrReader({
   title,
   items,
@@ -574,8 +600,11 @@ export default function DhikrReader({
                 currentTarget={currentTarget}
                 isCurrentDone={isCurrentDone}
                 pulseKey={pulseKey}
-                onCardTap={handleCardTap}
-                onResetItem={handleResetItem}
+                onCardTap={() => {
+                  if (currentIndex < effectiveItems.length - 1) {
+                    goToIndex(currentIndex + 1);
+                  }
+                }}
                 onSwitchTarget={() => {
                   const nextTarget =
                     currentTarget === currentItem.count
@@ -590,9 +619,20 @@ export default function DhikrReader({
 
           {currentItem && !currentItem.isSurahMulk && !currentItem.is_quran_card && (
             <div
+              role="button"
               tabIndex={0}
+              onClick={() => {
+                if (currentIndex < effectiveItems.length - 1) {
+                  goToIndex(currentIndex + 1);
+                }
+              }}
               onKeyDown={(e) => {
-                if (e.key === 'ArrowLeft') {
+                if (e.key === ' ' || e.key === 'Enter') {
+                  e.preventDefault();
+                  if (currentIndex < effectiveItems.length - 1) {
+                    goToIndex(currentIndex + 1);
+                  }
+                } else if (e.key === 'ArrowLeft') {
                   goToIndex(isRtl ? currentIndex + 1 : currentIndex - 1);
                 } else if (e.key === 'ArrowRight') {
                   goToIndex(isRtl ? currentIndex - 1 : currentIndex + 1);
@@ -600,7 +640,7 @@ export default function DhikrReader({
               }}
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="rounded-3xl p-4 sm:p-7 shadow-sm flex flex-col gap-5 outline-none"
+              className="rounded-3xl p-4 sm:p-7 shadow-sm flex flex-col gap-5 outline-none select-none cursor-pointer transition-transform active:scale-[0.992]"
               style={{
                 backgroundColor: 'var(--bg-card)',
                 border: '1px solid var(--border-color)',
@@ -610,17 +650,6 @@ export default function DhikrReader({
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <GoldenNumberBadge number={currentIndex + 1} size={34} />
-                  {(showCounter || currentTarget > 1) && (
-                    <span
-                      className="text-xs font-bold px-2.5 py-1 rounded-full"
-                      style={{
-                        backgroundColor: 'var(--accent-gold-soft)',
-                        color: 'var(--accent-gold)',
-                      }}
-                    >
-                      {currentTarget} {currentTarget === 1 ? t.reader.time : t.reader.times}
-                    </span>
-                  )}
                   {subGroupLabel && (
                     <span
                       className="text-xs font-semibold px-2.5 py-1 rounded-full"
@@ -715,19 +744,35 @@ export default function DhikrReader({
                 </div>
               )}
 
-              {/* Sunnah Fingertip Counting Hint (replaces interactive tap counter) */}
-              <div
-                className="flex items-center justify-center gap-2 rounded-2xl px-3.5 py-2.5 text-center"
-                style={{
-                  backgroundColor: 'var(--accent-gold-soft)',
-                  border: '1px solid var(--border-color)',
-                }}
-              >
-                <Hand className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-gold)' }} />
-                <span className="text-xs font-bold leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  {t.reader.fingerCountHint}
+              {/* Prominent Repetition Count Below Dhikr Text */}
+              <div className="flex justify-center">
+                <span
+                  className="inline-flex items-center justify-center text-base sm:text-lg font-extrabold px-5 py-2 rounded-full"
+                  style={{
+                    backgroundColor: 'var(--accent-gold-soft)',
+                    color: 'var(--accent-gold)',
+                    border: '1px solid var(--border-color)',
+                  }}
+                >
+                  {currentTarget} {currentTarget === 1 ? t.reader.time : t.reader.times}
                 </span>
               </div>
+
+              {/* Sunnah Finger Counting Hint (shown ONLY when repetition count > 1) */}
+              {currentTarget > 1 && (
+                <div
+                  className="flex items-center justify-center gap-2 rounded-2xl px-3.5 py-2.5 text-center"
+                  style={{
+                    backgroundColor: 'var(--accent-gold-soft)',
+                    border: '1px solid var(--border-color)',
+                  }}
+                >
+                  <Hand className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-gold)' }} />
+                  <span className="text-xs font-bold leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    {getFingerCountMessage(currentItem, language)}
+                  </span>
+                </div>
+              )}
 
               {/* Authentic Evidence Box — Always Visible at Bottom */}
               <div

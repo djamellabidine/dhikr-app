@@ -138,7 +138,22 @@ export default function JawamiQuranCard({
 
   return (
     <article
-      className="rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col gap-4 transition-all"
+      role={onCardTap ? 'button' : undefined}
+      tabIndex={onCardTap ? 0 : undefined}
+      onClick={onCardTap || undefined}
+      onKeyDown={
+        onCardTap
+          ? (e) => {
+              if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                onCardTap();
+              }
+            }
+          : undefined
+      }
+      className={`rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col gap-4 transition-all ${
+        onCardTap ? 'select-none cursor-pointer active:scale-[0.992]' : ''
+      }`}
       style={{
         backgroundColor: 'var(--bg-card)',
         color: 'var(--text-primary)',
@@ -197,19 +212,6 @@ export default function JawamiQuranCard({
               {language === 'ar' ? 'حفص' : 'Hafs'}
             </button>
           </div>
-
-          {currentTarget > 1 && (
-            <span
-              className="text-[11px] font-bold px-2.5 py-1 rounded-full"
-              style={{
-                backgroundColor: 'var(--accent-gold-soft)',
-                color: 'var(--accent-gold)',
-                border: '1px solid var(--border-color)',
-              }}
-            >
-              {currentTarget} {currentTarget === 1 ? t.reader.time : t.reader.times}
-            </span>
-          )}
 
           {subGroupLabel && (
             <span
@@ -273,8 +275,22 @@ export default function JawamiQuranCard({
         </div>
       )}
 
-      {/* Sunnah Fingertip Counting Hint */}
-      {showCounter && (
+      {/* Prominent Repetition Count Below Verse Text */}
+      <div className="flex justify-center">
+        <span
+          className="inline-flex items-center justify-center text-base sm:text-lg font-extrabold px-5 py-2 rounded-full"
+          style={{
+            backgroundColor: 'var(--accent-gold-soft)',
+            color: 'var(--accent-gold)',
+            border: '1px solid var(--border-color)',
+          }}
+        >
+          {currentTarget} {currentTarget === 1 ? t.reader.time : t.reader.times}
+        </span>
+      </div>
+
+      {/* Sunnah Finger Counting Hint (shown ONLY when repetition count > 1) */}
+      {showCounter && currentTarget > 1 && (
         <div
           className="flex items-center justify-center gap-2 rounded-2xl px-3.5 py-2 text-center"
           style={{
@@ -284,7 +300,11 @@ export default function JawamiQuranCard({
         >
           <Hand className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-gold)' }} />
           <span className="text-xs font-bold leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            {t.reader.fingerCountHint}
+            {language === 'en'
+              ? 'Counting with your fingers is preferred following the Sunnah, as they will be questioned and made to speak.'
+              : language === 'fr'
+              ? 'Il est préférable de compter sur les doigts selon la Sunna, car ils seront interrogés et parleront.'
+              : 'يُفضَّل استعمال أصابع اليد للعدّ اقتداءً بالسنة النبوية، فإنهنَّ مسؤولاتٌ مستنطقات'}
           </span>
         </div>
       )}
