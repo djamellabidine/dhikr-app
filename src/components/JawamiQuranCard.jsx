@@ -1,5 +1,5 @@
 import React from 'react';
-import { Repeat, RotateCcw } from 'lucide-react';
+import { BookOpen, Repeat, RotateCcw } from 'lucide-react';
 import CircularCounter from './CircularCounter';
 
 function toArabicDigits(num) {
@@ -326,31 +326,28 @@ export default function JawamiQuranCard({
         </div>
       )}
 
-      {/* Bottom Theme-Adaptive Evidence Box (Jawami Footer Style) */}
+      {/* Authentic Evidence Box — Exact same theme as regular Adhkar */}
       {evidenceText && (
         <div
-          className="rounded-2xl px-4 py-3 flex items-center justify-between gap-3"
+          className="rounded-2xl p-3.5 sm:p-4 mt-1"
           style={{
             backgroundColor: 'var(--bg-evidence)',
-            border: '1.5px solid var(--jawami-border)',
+            border: '1px solid var(--border-color)',
           }}
         >
+          <div className="flex items-center gap-1.5 mb-1">
+            <BookOpen className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-gold)' }} />
+            <span className="text-xs font-bold" style={{ color: 'var(--accent-gold)' }}>
+              {t.reader.evidenceLabel}
+            </span>
+          </div>
           <p
             dir={language === 'ar' ? 'rtl' : 'ltr'}
-            className="text-xs sm:text-sm font-bold leading-relaxed flex-1 text-center"
-            style={{ color: 'var(--text-primary)' }}
+            className="text-xs sm:text-sm leading-relaxed"
+            style={{ color: 'var(--text-muted)' }}
           >
             {evidenceText}
           </p>
-          <div
-            className="px-2 py-1.5 rounded-lg text-[10px] font-extrabold shrink-0"
-            style={{
-              backgroundColor: 'var(--jawami-accent)',
-              color: '#FDE68A',
-            }}
-          >
-            ذكـر
-          </div>
         </div>
       )}
     </article>

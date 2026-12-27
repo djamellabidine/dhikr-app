@@ -12,26 +12,28 @@ function vibrateNative(mode) {
 
 export function triggerTapHaptic(enabled) {
   if (!enabled) return;
-  vibrateNative('tap');
-  Haptics.impact({ style: ImpactStyle.Medium }).catch(() => {});
+  if (vibrateNative('tap')) return;
+
   if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
     try {
-      navigator.vibrate(28);
+      navigator.vibrate(40);
     } catch {
       // Ignore on unsupported devices
     }
   }
+  Haptics.impact({ style: ImpactStyle.Medium }).catch(() => {});
 }
 
 export function triggerCompleteHaptic(enabled) {
   if (!enabled) return;
-  vibrateNative('complete');
-  Haptics.notification({ type: NotificationType.Success }).catch(() => {});
+  if (vibrateNative('complete')) return;
+
   if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
     try {
-      navigator.vibrate([40, 50, 60]);
+      navigator.vibrate([55, 45, 75]);
     } catch {
       // Ignore on unsupported devices
     }
   }
+  Haptics.notification({ type: NotificationType.Success }).catch(() => {});
 }
