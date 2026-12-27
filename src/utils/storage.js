@@ -51,8 +51,8 @@ export const DEFAULT_SETTINGS = {
   quranRiwayah: 'warsh', // 'warsh' | 'hafs'
   floatingOverlayEnabled: true,
   permissionsCompleted: false,
-  fontSize: 28,
-  fontSizeDefault28V1: true,
+  fontSize: 26,
+  fontSizeDefault26V1: true,
   hapticsEnabled: false,
   showTransliteration: true,
   showSurahTranslation: true,
@@ -83,10 +83,11 @@ export function loadSettings() {
       themeMode: shouldForceLightDefault ? 'light' : (parsed.themeMode || 'light'),
       themeDefaultAppliedV2: true,
       fontSize:
-        !parsed.fontSizeDefault28V1 && (parsed.fontSize === undefined || parsed.fontSize === 22)
-          ? 28
-          : (parsed.fontSize ?? 28),
-      fontSizeDefault28V1: true,
+        !parsed.fontSizeDefault26V1 &&
+        (parsed.fontSize === undefined || parsed.fontSize === 22 || parsed.fontSize === 28)
+          ? 26
+          : (parsed.fontSize ?? 26),
+      fontSizeDefault26V1: true,
       periodicInterval: !parsed.periodicDefault30V1 && (parsed.periodicInterval === undefined || parsed.periodicInterval === 60) ? 30 : (parsed.periodicInterval ?? 30),
       periodicDefault30V1: true,
       autoSeasonalTimes: autoSeasonal,
