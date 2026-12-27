@@ -64,12 +64,13 @@ export default function GreetingSplash({ onComplete, t }) {
           <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4AF6A]" />
         </div>
 
-        {/* Uthmani Islamic Greeting */}
+        {/* Uthmani Islamic Greeting (without diacritics, comfortable size & line spacing) */}
         <h1
           dir="rtl"
-          className="font-quran text-3xl sm:text-5xl font-bold leading-relaxed tracking-normal text-[#FAF7F0] drop-shadow-xs"
+          className="font-quran text-2xl sm:text-4xl font-normal tracking-normal text-[#FAF7F0] drop-shadow-xs"
+          style={{ lineHeight: 2.15 }}
         >
-          السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
+          السلام عليكم ورحمة الله وبركاته
         </h1>
 
         <p className="text-xs sm:text-sm font-medium text-[#E5C687]/90">

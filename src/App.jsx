@@ -587,19 +587,26 @@ export default function App() {
 
   // Persistent middle-right reminder (Morning / Evening / Sleep) aligned with seasonal times + notification
   const activeCornerReminder = useMemo(() => {
+    if (isSettingsOpen) return null;
     const seasonal = getSeasonalTimesForDate();
+    const morningEnabled = settings.dailySchedules?.morning?.enabled !== false;
+    const eveningEnabled = settings.dailySchedules?.evening?.enabled !== false;
+    const sleepEnabled = settings.dailySchedules?.sleep?.enabled !== false;
+
     const morningStart = hhmmToMinutes(settings.dailySchedules?.morning?.time || seasonal.morning);
     const eveningStart = hhmmToMinutes(settings.dailySchedules?.evening?.time || seasonal.evening);
     const sleepStart = hhmmToMinutes(settings.dailySchedules?.sleep?.time || seasonal.sleep);
     const morningEnd = 12 * 60;
+    const sleepNightCutoff = Math.min(morningStart, 4 * 60);
 
     let key = null;
-    if (nowMinutes >= morningStart && nowMinutes < morningEnd && morningDone < morningItems.length) {
+    if (morningEnabled && nowMinutes >= morningStart && nowMinutes < morningEnd && morningDone < morningItems.length) {
       key = 'morning';
-    } else if (nowMinutes >= eveningStart && nowMinutes < sleepStart && eveningDone < eveningItems.length) {
+    } else if (eveningEnabled && nowMinutes >= eveningStart && nowMinutes < sleepStart && eveningDone < eveningItems.length) {
       key = 'evening';
     } else if (
-      (nowMinutes >= sleepStart || nowMinutes < morningStart) &&
+      sleepEnabled &&
+      (nowMinutes >= sleepStart || nowMinutes < sleepNightCutoff) &&
       sleepDone + (progress.mulkRead ? 1 : 0) < sleepItems.length + 1
     ) {
       key = 'sleep';
@@ -616,6 +623,7 @@ export default function App() {
       body: bodyMap[key] || t.sections[key]?.title,
     };
   }, [
+    isSettingsOpen,
     nowMinutes,
     settings.dailySchedules,
     morningDone,
