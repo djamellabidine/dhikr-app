@@ -129,9 +129,7 @@ export function checkDueDailyReminders(settings, t) {
     return null;
   }
 
-  const hh = String(now.getHours()).padStart(2, '0');
-  const mm = String(now.getMinutes()).padStart(2, '0');
-  const currentHHMM = `${hh}:${mm}`;
+  const currentMinutes = now.getHours() * 60 + now.getMinutes();
   const fired = getFiredRemindersToday();
 
   const entries = buildDailyReminderEntries(t);
@@ -139,7 +137,12 @@ export function checkDueDailyReminders(settings, t) {
   for (const entry of entries) {
     const schedule = settings.dailySchedules?.[entry.key];
     if (!schedule?.enabled) continue;
-    if (schedule.time === currentHHMM && !fired.keys.includes(entry.key)) {
+    const targetMinutes = parseHHMM(schedule.time);
+    if (
+      currentMinutes >= targetMinutes &&
+      currentMinutes <= targetMinutes + 5 &&
+      !fired.keys.includes(entry.key)
+    ) {
       markReminderFiredToday(entry.key);
       return entry;
     }

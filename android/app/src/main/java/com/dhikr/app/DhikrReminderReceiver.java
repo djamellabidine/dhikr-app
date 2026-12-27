@@ -47,7 +47,7 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
             String timeStr = intent.getStringExtra("time");
 
             if (title != null && body != null) {
-                showNotification(context, 5000 + reqCode, title, body);
+                showNotification(context, 5000 + reqCode, title, body, key);
             }
 
             // Show persistent Middle-Right Logo Reminder over screen for Morning, Evening, and Sleep Adhkar until user dismisses
@@ -191,7 +191,7 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        scheduleCompat(am, cal.getTimeInMillis(), pi);
+        scheduleCompat(context, am, cal.getTimeInMillis(), pi, true);
     }
 
     private static void schedulePeriodicAlarm(Context context, int intervalMinutes) {
@@ -206,14 +206,23 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        scheduleCompat(am, triggerAt, pi);
+        scheduleCompat(context, am, triggerAt, pi, false);
     }
 
-    private static void scheduleCompat(AlarmManager am, long triggerAtMillis, PendingIntent pi) {
+    private static void scheduleCompat(
+        Context context, AlarmManager am, long triggerAtMillis, PendingIntent pi, boolean highPriorityDaily
+    ) {
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 if (am.canScheduleExactAlarms()) {
                     am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
+                } else if (highPriorityDaily) {
+                    Intent showIntent = new Intent(context, MainActivity.class);
+                    PendingIntent showPi = PendingIntent.getActivity(
+                        context, 4099, showIntent,
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                    );
+                    am.setAlarmClock(new AlarmManager.AlarmClockInfo(triggerAtMillis, showPi), pi);
                 } else {
                     am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
                 }
@@ -223,6 +232,17 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
                 am.setExact(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
             }
         } catch (SecurityException e) {
+            if (highPriorityDaily && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                try {
+                    Intent showIntent = new Intent(context, MainActivity.class);
+                    PendingIntent showPi = PendingIntent.getActivity(
+                        context, 4099, showIntent,
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                    );
+                    am.setAlarmClock(new AlarmManager.AlarmClockInfo(triggerAtMillis, showPi), pi);
+                    return;
+                } catch (Exception ignored) {}
+            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
             } else {
@@ -248,6 +268,10 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
     }
 
     public static void showNotification(Context context, int notifId, String title, String body) {
+        showNotification(context, notifId, title, body, null);
+    }
+
+    public static void showNotification(Context context, int notifId, String title, String body, String sectionKey) {
         ensureChannel(context);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
@@ -257,6 +281,9 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
         }
 
         Intent openIntent = new Intent(context, MainActivity.class);
+        if ("morning".equals(sectionKey) || "evening".equals(sectionKey) || "sleep".equals(sectionKey)) {
+            openIntent.putExtra("openSection", sectionKey);
+        }
         openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent contentIntent = PendingIntent.getActivity(
             context, notifId, openIntent,
@@ -272,6 +299,9 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
             .setContentText(body)
             .setStyle(new NotificationCompat.BigTextStyle().bigText(body))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setDefaults(NotificationCompat.DEFAULT_ALL)
             .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))
             .setVibrate(new long[] { 0, 220, 120, 220 })
             .setAutoCancel(true)

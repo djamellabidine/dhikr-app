@@ -452,10 +452,10 @@ export default function App() {
     t.periodicBanner.title,
   ]);
 
-  // Daily scheduled reminders check every 30s (on Web/iOS only; Android uses native AlarmManager)
+  // Daily scheduled reminders check (on Web/iOS only; Android uses native AlarmManager)
   useEffect(() => {
     if (isNativeAndroid()) return undefined;
-    const id = setInterval(() => {
+    const runCheck = () => {
       const due = checkDueDailyReminders(settings, t);
       if (due) {
         const pick = getRandomPeriodicDhikr();
@@ -465,8 +465,19 @@ export default function App() {
           label: due.title,
         });
       }
-    }, 30_000);
-    return () => clearInterval(id);
+    };
+    runCheck();
+    const id = setInterval(runCheck, 15_000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') runCheck();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', runCheck);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', runCheck);
+    };
   }, [settings, t]);
 
   const handleUpdateCount = useCallback((id, nextCount) => {
