@@ -42,6 +42,7 @@ export const translations = {
     },
     reader: {
       tapToCount: 'اضغط في أي مكان على البطاقة للعدّ',
+      tapToNext: 'اضغط على البطاقة للانتقال إلى الذكر الموالي',
       fingerCountHint: 'يُفضَّل التسبيح بالأنامل (أصابع اليد) اقتداءً بالسنة النبوية، فإنهنَّ مسؤولاتٌ مستنطقات',
       completed: 'تم إكمال الذكر',
       allCompleted: 'أحسنت! أتممت جميع أذكار هذا القسم',
@@ -227,6 +228,7 @@ export const translations = {
     },
     reader: {
       tapToCount: 'Tap anywhere on the card to count',
+      tapToNext: 'Tap the card to move to the next dhikr',
       fingerCountHint: 'Counting with your fingertips is preferred following the Sunnah',
       completed: 'Dhikr completed',
       allCompleted: 'Well done! You completed all adhkar in this section',
@@ -412,6 +414,7 @@ export const translations = {
     },
     reader: {
       tapToCount: 'Appuyez n’importe où sur la carte pour compter',
+      tapToNext: 'Appuyez sur la carte pour passer au dhikr suivant',
       fingerCountHint: 'Il est préférable de compter sur les doigts selon la Sunna',
       completed: 'Dhikr terminé',
       allCompleted: 'Bravo ! Vous avez terminé tous les adhkar de cette section',

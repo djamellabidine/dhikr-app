@@ -155,6 +155,15 @@ export default function DhikrReader({
     }
   };
 
+  const handleAdvanceFromCard = () => {
+    if (showCounter && currentItem && !currentItem.isSurahMulk) {
+      onUpdateCount?.(currentItem.id, currentTarget);
+    }
+    if (currentIndex < effectiveItems.length - 1) {
+      goToIndex(currentIndex + 1);
+    }
+  };
+
   const handleCardTap = () => {
     if (!showCounter || !currentItem || currentItem.isSurahMulk) return;
     if (currentCount >= currentTarget) {
@@ -600,11 +609,7 @@ export default function DhikrReader({
                 currentTarget={currentTarget}
                 isCurrentDone={isCurrentDone}
                 pulseKey={pulseKey}
-                onCardTap={() => {
-                  if (currentIndex < effectiveItems.length - 1) {
-                    goToIndex(currentIndex + 1);
-                  }
-                }}
+                onCardTap={handleAdvanceFromCard}
                 onSwitchTarget={() => {
                   const nextTarget =
                     currentTarget === currentItem.count
@@ -621,17 +626,11 @@ export default function DhikrReader({
             <div
               role="button"
               tabIndex={0}
-              onClick={() => {
-                if (currentIndex < effectiveItems.length - 1) {
-                  goToIndex(currentIndex + 1);
-                }
-              }}
+              onClick={handleAdvanceFromCard}
               onKeyDown={(e) => {
                 if (e.key === ' ' || e.key === 'Enter') {
                   e.preventDefault();
-                  if (currentIndex < effectiveItems.length - 1) {
-                    goToIndex(currentIndex + 1);
-                  }
+                  handleAdvanceFromCard();
                 } else if (e.key === 'ArrowLeft') {
                   goToIndex(isRtl ? currentIndex + 1 : currentIndex - 1);
                 } else if (e.key === 'ArrowRight') {
@@ -758,8 +757,8 @@ export default function DhikrReader({
                 </span>
               </div>
 
-              {/* Sunnah Finger Counting Hint (shown ONLY when repetition count > 1) */}
-              {currentTarget > 1 && (
+              {/* Sunnah Finger Counting Hint (shown ONLY when repetition count >= 33) */}
+              {currentTarget >= 33 && (
                 <div
                   className="flex items-center justify-center gap-2 rounded-2xl px-3.5 py-2.5 text-center"
                   style={{
@@ -770,6 +769,15 @@ export default function DhikrReader({
                   <Hand className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-gold)' }} />
                   <span className="text-xs font-bold leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                     {getFingerCountMessage(currentItem, language)}
+                  </span>
+                </div>
+              )}
+
+              {/* Small tap-to-advance reminder */}
+              {showCounter && (
+                <div className="text-center">
+                  <span className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                    {t.reader.tapToNext}
                   </span>
                 </div>
               )}

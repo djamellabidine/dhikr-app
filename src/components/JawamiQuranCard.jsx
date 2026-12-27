@@ -289,8 +289,8 @@ export default function JawamiQuranCard({
         </span>
       </div>
 
-      {/* Sunnah Finger Counting Hint (shown ONLY when repetition count > 1) */}
-      {showCounter && currentTarget > 1 && (
+      {/* Sunnah Finger Counting Hint (shown ONLY when repetition count >= 33) */}
+      {showCounter && currentTarget >= 33 && (
         <div
           className="flex items-center justify-center gap-2 rounded-2xl px-3.5 py-2 text-center"
           style={{
@@ -305,6 +305,15 @@ export default function JawamiQuranCard({
               : language === 'fr'
               ? 'Il est préférable de compter sur les doigts selon la Sunna, car ils seront interrogés et parleront.'
               : 'يُفضَّل استعمال أصابع اليد للعدّ اقتداءً بالسنة النبوية، فإنهنَّ مسؤولاتٌ مستنطقات'}
+          </span>
+        </div>
+      )}
+
+      {/* Small tap-to-advance reminder */}
+      {showCounter && onCardTap && (
+        <div className="text-center">
+          <span className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
+            {t.reader.tapToNext}
           </span>
         </div>
       )}
