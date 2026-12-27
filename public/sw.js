@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dhikr-offline-v27';
+const CACHE_NAME = 'dhikr-offline-v28';
 const CORE_ASSETS = [
   '/',
   '/index.html',

@@ -159,23 +159,6 @@ export default function ShareSection({ t }) {
           </button>
         </div>
 
-        {/* Social Media Buttons */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          {socialLinks.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-bold text-white transition-opacity hover:opacity-90"
-              style={{ backgroundColor: item.bg }}
-            >
-              <span>{item.name}</span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-            </a>
-          ))}
-        </div>
-
         {/* Copy Website Download Link */}
         <div
           className="rounded-2xl p-3 space-y-2"
