@@ -5,7 +5,7 @@ function vibrateNative(mode) {
   const plugin = window.Capacitor?.Plugins?.DhikrOverlay;
   if (plugin?.vibrate) {
     plugin.vibrate({ mode }).catch(() => {
-      Haptics.vibrate({ duration: mode === 'complete' ? 36 : 20 }).catch(() => {});
+      Haptics.vibrate({ duration: mode === 'complete' ? 50 : 32 }).catch(() => {});
     });
     return true;
   }
@@ -18,12 +18,12 @@ export function triggerTapHaptic(enabled) {
 
   if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
     try {
-      navigator.vibrate(18);
+      navigator.vibrate(28);
     } catch {
       // Ignore on unsupported devices
     }
   }
-  Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
+  Haptics.impact({ style: ImpactStyle.Medium }).catch(() => {});
 }
 
 export function triggerCompleteHaptic(enabled) {
@@ -32,10 +32,10 @@ export function triggerCompleteHaptic(enabled) {
 
   if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
     try {
-      navigator.vibrate([26, 35, 36]);
+      navigator.vibrate([38, 40, 50]);
     } catch {
       // Ignore on unsupported devices
     }
   }
-  Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
+  Haptics.impact({ style: ImpactStyle.Medium }).catch(() => {});
 }
