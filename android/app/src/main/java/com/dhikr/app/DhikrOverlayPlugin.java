@@ -63,18 +63,17 @@ public class DhikrOverlayPlugin extends Plugin {
             }
 
             if (vibrator != null && vibrator.hasVibrator()) {
-                int amp = VibrationEffect.DEFAULT_AMPLITUDE;
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && vibrator.hasAmplitudeControl()) {
-                    amp = 255;
-                }
+                boolean hasAmp = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && vibrator.hasAmplitudeControl();
+                int tapAmp = hasAmp ? 65 : VibrationEffect.DEFAULT_AMPLITUDE;
+                int completeAmp = hasAmp ? 90 : VibrationEffect.DEFAULT_AMPLITUDE;
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     VibrationEffect effect = "complete".equals(mode)
                         ? VibrationEffect.createWaveform(
-                            new long[] { 0, 75, 45, 110 },
-                            new int[] { 0, amp, 0, amp },
+                            new long[] { 0, 26, 35, 36 },
+                            new int[] { 0, completeAmp, 0, completeAmp },
                             -1
                         )
-                        : VibrationEffect.createOneShot(60, amp);
+                        : VibrationEffect.createOneShot(20, tapAmp);
 
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                         VibrationAttributes attrs = new VibrationAttributes.Builder()
@@ -90,9 +89,9 @@ public class DhikrOverlayPlugin extends Plugin {
                     }
                 } else {
                     if ("complete".equals(mode)) {
-                        vibrator.vibrate(new long[] { 0, 75, 45, 110 }, -1);
+                        vibrator.vibrate(new long[] { 0, 26, 35, 36 }, -1);
                     } else {
-                        vibrator.vibrate(60);
+                        vibrator.vibrate(20);
                     }
                 }
             }

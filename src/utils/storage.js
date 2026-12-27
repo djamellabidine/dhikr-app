@@ -52,7 +52,7 @@ export const DEFAULT_SETTINGS = {
   floatingOverlayEnabled: true,
   permissionsCompleted: false,
   fontSize: 22,
-  hapticsEnabled: true,
+  hapticsEnabled: false,
   showTransliteration: true,
   showSurahTranslation: true,
   periodicInterval: 30, // 0 | 15 | 30 | 60 | 120
