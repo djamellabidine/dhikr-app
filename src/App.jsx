@@ -13,7 +13,7 @@ import {
   ChevronDown,
   CheckCircle2,
   Check,
-  Globe,
+  Languages,
   PictureInPicture2,
   ShieldCheck,
 } from 'lucide-react';
@@ -91,6 +91,7 @@ export default function App() {
     return true;
   });
   const [isPermissionsGateOpen, setIsPermissionsGateOpen] = useState(false);
+  const [permissionsVerified, setPermissionsVerified] = useState(() => !isNativeAndroid());
   const [exitToast, setExitToast] = useState(false);
   const [updateInfo, setUpdateInfo] = useState(null);
   const [dismissedCornerKeys, setDismissedCornerKeys] = useState(
@@ -150,6 +151,33 @@ export default function App() {
     return () => controller.abort();
   }, []);
 
+  // Verify native Android permissions on mount so main page is never accessible without them
+  useEffect(() => {
+    if (!isNativeAndroid()) return;
+    let cancelled = false;
+    checkOverlayPermissionsStatus()
+      .then((res) => {
+        if (cancelled) return;
+        const allOk =
+          res.notifications === 'granted' &&
+          res.overlay === 'granted' &&
+          Boolean(res.batteryIgnored);
+        setPermissionsVerified(allOk);
+        if (!allOk) {
+          setIsPermissionsGateOpen(true);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setPermissionsVerified(false);
+          setIsPermissionsGateOpen(true);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const handleSplashFinish = useCallback(() => {
     if (typeof window !== 'undefined') {
       window.__DHIKR_SPLASH_SHOWN__ = true;
@@ -162,12 +190,13 @@ export default function App() {
           res.notifications === 'granted' &&
           res.overlay === 'granted' &&
           Boolean(res.batteryIgnored);
-        if (!allOk || !settings.permissionsCompleted) {
+        setPermissionsVerified(allOk);
+        if (!allOk) {
           setIsPermissionsGateOpen(true);
         }
       });
     }
-  }, [settings.permissionsCompleted]);
+  }, []);
 
   useEffect(() => {
     document.getElementById('pre-splash')?.remove();
@@ -257,7 +286,7 @@ export default function App() {
         return;
       }
       if (s.isPermissionsGateOpen) {
-        setIsPermissionsGateOpen(false);
+        // Mandatory permissions gate cannot be bypassed via back button
         return;
       }
       if (s.isSettingsOpen) {
@@ -792,7 +821,7 @@ export default function App() {
             />
             <div className="min-w-0">
               <div
-                className="text-base sm:text-lg font-extrabold leading-tight truncate"
+                className="text-lg sm:text-xl font-extrabold leading-tight truncate"
                 style={{ color: 'var(--text-primary)' }}
               >
                 {t.appName}
@@ -826,7 +855,7 @@ export default function App() {
                 }}
                 title={t.settingsModal.language}
               >
-                <Globe className="w-3.5 h-3.5" style={{ color: 'var(--accent-gold)' }} />
+                <Languages className="w-4 h-4" style={{ color: 'var(--accent-gold)' }} />
                 <span className="uppercase">{language}</span>
                 <ChevronDown className="w-3 h-3 opacity-70" />
               </button>
@@ -1232,12 +1261,13 @@ export default function App() {
       {/* Opening Islamic Greeting Splash Screen */}
       {showSplash && <GreetingSplash onComplete={handleSplashFinish} t={t} />}
 
-      {/* Mandatory Permissions Setup Modal */}
+      {/* Mandatory Permissions Setup Modal (blocks main page until all permissions are granted) */}
       <PermissionsGateModal
-        isOpen={!showSplash && isPermissionsGateOpen}
+        isOpen={!showSplash && (isPermissionsGateOpen || (isNativeAndroid() && !permissionsVerified))}
         t={t}
         onConfirmed={() => {
           updateSettings({ ...settings, permissionsCompleted: true });
+          setPermissionsVerified(true);
           setIsPermissionsGateOpen(false);
         }}
       />
