@@ -4,7 +4,6 @@ import android.Manifest;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import androidx.core.content.ContextCompat;
 import android.content.SharedPreferences;
 import android.media.AudioAttributes;
 import android.net.Uri;
@@ -212,14 +211,11 @@ public class DhikrOverlayPlugin extends Plugin {
             }
             editor.commit();
 
-            // Always reschedule native AlarmManager + JobScheduler notifications
+            // Always reschedule native AlarmManager + JobScheduler notifications (no persistent foreground notification)
             DhikrReminderReceiver.rescheduleAll(ctx);
         }
-        // Keep silent START_STICKY service running so OEMs do not kill alarms when swiped from RAM
         try {
-            Intent svcIntent = new Intent(ctx, FloatingDhikrService.class);
-            svcIntent.setAction(FloatingDhikrService.ACTION_START_KEEP_ALIVE);
-            ContextCompat.startForegroundService(ctx, svcIntent);
+            ctx.stopService(new Intent(ctx, FloatingDhikrService.class));
         } catch (Exception ignored) {}
         call.resolve();
     }
