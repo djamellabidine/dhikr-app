@@ -17,6 +17,7 @@ export default function PermissionsGateModal({
     platform: 'web',
     notifications: 'default',
     overlay: 'prompt',
+    batteryIgnored: false,
     overlaySupported: false,
   });
   const [attemptedGrant, setAttemptedGrant] = useState(false);
@@ -47,7 +48,7 @@ export default function PermissionsGateModal({
     status.notifications === 'denied' || status.notifications === 'unsupported';
 
   const allRequiredSatisfied = isAndroid
-    ? notifGranted && status.overlay === 'granted'
+    ? notifGranted && status.overlay === 'granted' && Boolean(status.batteryIgnored)
     : notifGranted || (attemptedGrant && notifDeniedOrBlocked);
 
   const handleGrantNotifications = async () => {
@@ -64,15 +65,20 @@ export default function PermissionsGateModal({
 
   const handleActivateAll = async () => {
     setAttemptedGrant(true);
-    await requestSystemNotificationPermission();
+    let latest = await requestSystemNotificationPermission();
     if (isAndroid) {
-      await requestSystemOverlayPermission();
+      if (latest.overlay !== 'granted') {
+        latest = await requestSystemOverlayPermission();
+      }
+      if (!latest.batteryIgnored) {
+        latest = await requestBatteryOptimizationExemption();
+      }
     }
-    const latest = await checkOverlayPermissionsStatus();
+    latest = await checkOverlayPermissionsStatus();
     setStatus(latest);
     if (
       latest.notifications === 'granted' &&
-      (!isAndroid || latest.overlay === 'granted')
+      (!isAndroid || (latest.overlay === 'granted' && Boolean(latest.batteryIgnored)))
     ) {
       onConfirmed();
     }
@@ -249,8 +255,8 @@ export default function PermissionsGateModal({
           )}
         </div>
 
-        {/* Warning if user clicked & browser denied */}
-        {attemptedGrant && !notifGranted && (
+        {/* Warning if user clicked & permissions are still incomplete */}
+        {attemptedGrant && !allRequiredSatisfied && (
           <div
             className="rounded-xl p-3 flex items-start gap-2 text-xs"
             style={{

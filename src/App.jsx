@@ -22,6 +22,7 @@ import periodicAdhkar from './data/periodic_adhkar.json';
 import { SUPPORTED_LANGUAGES, translations } from './i18n/translations';
 import { getPeriodicCardTheme } from './utils/cardThemes';
 import {
+  checkOverlayPermissionsStatus,
   dismissNativeCornerReminder,
   isNativeAndroid,
   showFloatingPiPCard,
@@ -156,8 +157,16 @@ export default function App() {
       document.getElementById('pre-splash')?.remove();
     }
     setShowSplash(false);
-    if (isNativeAndroid() && !settings.permissionsCompleted) {
-      setIsPermissionsGateOpen(true);
+    if (isNativeAndroid()) {
+      checkOverlayPermissionsStatus().then((res) => {
+        const allOk =
+          res.notifications === 'granted' &&
+          res.overlay === 'granted' &&
+          Boolean(res.batteryIgnored);
+        if (!allOk || !settings.permissionsCompleted) {
+          setIsPermissionsGateOpen(true);
+        }
+      });
     }
   }, [settings.permissionsCompleted]);
 
