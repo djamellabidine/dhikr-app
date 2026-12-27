@@ -1,0 +1,9 @@
+{
+  "defaultPlatform": "android",
+  "platforms": {
+    "android": {
+      "appId": "dhikr-8t8dbxim",
+      "deviceCategory": "phone"
+    }
+  }
+}
