@@ -318,17 +318,17 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
         String morning, duha, evening, wird, sleep;
 
         if ((month == 11 && day >= 15) || month == 12 || month == 1) {
-            morning = "06:40"; duha = "08:20"; evening = "16:00"; wird = "18:30"; sleep = "22:00";
+            morning = "06:40"; duha = "10:20"; evening = "16:00"; wird = "18:30"; sleep = "22:00";
         } else if (month == 2 || (month == 3 && day <= 14)) {
-            morning = "06:25"; duha = "08:10"; evening = "16:30"; wird = "19:10"; sleep = "22:15";
+            morning = "06:25"; duha = "10:10"; evening = "16:30"; wird = "19:10"; sleep = "22:15";
         } else if ((month == 3 && day >= 15) || month == 4) {
-            morning = "05:45"; duha = "07:20"; evening = "16:45"; wird = "19:50"; sleep = "22:30";
+            morning = "05:45"; duha = "09:20"; evening = "16:45"; wird = "19:50"; sleep = "22:30";
         } else if ((month >= 5 && month <= 7) || (month == 8 && day <= 14)) {
-            morning = "04:40"; duha = "06:25"; evening = "17:00"; wird = "20:30"; sleep = "22:45";
+            morning = "04:40"; duha = "08:25"; evening = "17:00"; wird = "20:30"; sleep = "22:45";
         } else if ((month == 8 && day >= 15) || month == 9) {
-            morning = "05:25"; duha = "07:05"; evening = "16:50"; wird = "20:00"; sleep = "22:30";
+            morning = "05:25"; duha = "09:05"; evening = "16:50"; wird = "20:00"; sleep = "22:30";
         } else {
-            morning = "06:05"; duha = "07:45"; evening = "16:15"; wird = "18:50"; sleep = "22:15";
+            morning = "06:05"; duha = "09:45"; evening = "16:15"; wird = "18:50"; sleep = "22:15";
         }
 
         if ("morning".equals(key)) return morning;
