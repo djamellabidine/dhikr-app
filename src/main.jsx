@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App.jsx';
 
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+const isCapacitorNative =
+  typeof window !== 'undefined' && Boolean(window.Capacitor?.isNativePlatform?.());
+
+if ('serviceWorker' in navigator && import.meta.env.PROD && !isCapacitorNative) {
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('/sw.js')
@@ -13,13 +16,6 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
       .catch(() => {
         // Service worker registration failed silently
       });
-  });
-
-  let refreshing = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return;
-    refreshing = true;
-    window.location.reload();
   });
 }
 

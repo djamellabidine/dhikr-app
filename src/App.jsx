@@ -152,12 +152,17 @@ export default function App() {
   const handleSplashFinish = useCallback(() => {
     if (typeof window !== 'undefined') {
       window.__DHIKR_SPLASH_SHOWN__ = true;
+      document.getElementById('pre-splash')?.remove();
     }
     setShowSplash(false);
     if (isNativeAndroid() && !settings.permissionsCompleted) {
       setIsPermissionsGateOpen(true);
     }
   }, [settings.permissionsCompleted]);
+
+  useEffect(() => {
+    document.getElementById('pre-splash')?.remove();
+  }, []);
 
   // Scroll to top whenever entering a section or subcategory
   useEffect(() => {
@@ -381,6 +386,7 @@ export default function App() {
       if (typeof window !== 'undefined') {
         window.__DHIKR_SPLASH_SHOWN__ = true;
         window.__DHIKR_PENDING_SECTION__ = null;
+        document.getElementById('pre-splash')?.remove();
       }
       setShowSplash(false);
       setIsSettingsOpen(false);
