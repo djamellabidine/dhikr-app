@@ -114,7 +114,7 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
         }
     }
 
-    public static void rescheduleAll(Context context) {
+    public static synchronized void rescheduleAll(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
         ensureChannel(context);
 
@@ -196,12 +196,23 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);
 
-        if (forceTomorrow || cal.getTimeInMillis() <= System.currentTimeMillis() + 2000L) {
+        long nowMs = System.currentTimeMillis();
+        long triggerMs = cal.getTimeInMillis();
+        if (forceTomorrow) {
             cal.add(Calendar.DAY_OF_YEAR, 1);
+            triggerMs = cal.getTimeInMillis();
+        } else if (triggerMs <= nowMs + 1500L) {
+            if (nowMs - triggerMs <= 45_000L) {
+                triggerMs = nowMs + 3000L;
+            } else {
+                cal.add(Calendar.DAY_OF_YEAR, 1);
+                triggerMs = cal.getTimeInMillis();
+            }
         }
 
         Intent intent = new Intent(context, DhikrReminderReceiver.class);
         intent.setAction(ACTION_DAILY_REMINDER);
+        intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
         intent.putExtra("key", key);
         intent.putExtra("title", title);
         intent.putExtra("body", body);
@@ -213,7 +224,7 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        scheduleCompat(context, am, cal.getTimeInMillis(), pi, true);
+        scheduleCompat(context, am, triggerMs, pi, true);
     }
 
     private static void schedulePeriodicAlarm(Context context, int intervalMinutes) {
@@ -223,6 +234,7 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
         long triggerAt = System.currentTimeMillis() + Math.max(1, intervalMinutes) * 60L * 1000L;
         Intent intent = new Intent(context, DhikrReminderReceiver.class);
         intent.setAction(ACTION_PERIODIC_REMINDER);
+        intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
         PendingIntent pi = PendingIntent.getBroadcast(
             context, PERIODIC_REQUEST_CODE, intent,
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE

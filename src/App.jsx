@@ -119,7 +119,6 @@ export default function App() {
       setSettings(nextSettings);
       saveSettings(nextSettings);
       setDismissedCornerKeys([...loadDismissedCornerReminders().keys]);
-      syncNativeOverlayConfig(nextSettings, translations[nextSettings.language || 'ar'] || translations.ar);
     },
     []
   );

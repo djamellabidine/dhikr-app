@@ -188,29 +188,31 @@ public class DhikrOverlayPlugin extends Plugin {
 
     @PluginMethod
     public void configureService(PluginCall call) {
-        Context ctx = getContext();
-        SharedPreferences prefs = ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.putBoolean("enabled", call.getBoolean("enabled", true));
-        editor.putInt("intervalMinutes", call.getInt("intervalMinutes", 30));
-        editor.putString("themeKey", call.getString("themeKey", "classic"));
-        editor.putString("language", call.getString("language", "ar"));
-        editor.putBoolean("autoSeasonalTimes", call.getBoolean("autoSeasonalTimes", true));
-        editor.putBoolean("quietHoursEnabled", call.getBoolean("quietHoursEnabled", true));
-        editor.putString("quietStart", call.getString("quietStart", "23:00"));
-        editor.putString("quietEnd", call.getString("quietEnd", "05:00"));
-        String adhkarJson = call.getString("adhkarJson");
-        if (adhkarJson != null) {
-            editor.putString("adhkarJson", adhkarJson);
-        }
-        String schedulesJson = call.getString("schedulesJson");
-        if (schedulesJson != null) {
-            editor.putString("schedulesJson", schedulesJson);
-        }
-        editor.apply();
+        Context ctx = getContext().getApplicationContext();
+        synchronized (DhikrOverlayPlugin.class) {
+            SharedPreferences prefs = ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+            SharedPreferences.Editor editor = prefs.edit();
+            editor.putBoolean("enabled", call.getBoolean("enabled", true));
+            editor.putInt("intervalMinutes", call.getInt("intervalMinutes", 30));
+            editor.putString("themeKey", call.getString("themeKey", "classic"));
+            editor.putString("language", call.getString("language", "ar"));
+            editor.putBoolean("autoSeasonalTimes", call.getBoolean("autoSeasonalTimes", true));
+            editor.putBoolean("quietHoursEnabled", call.getBoolean("quietHoursEnabled", true));
+            editor.putString("quietStart", call.getString("quietStart", "23:00"));
+            editor.putString("quietEnd", call.getString("quietEnd", "05:00"));
+            String adhkarJson = call.getString("adhkarJson");
+            if (adhkarJson != null) {
+                editor.putString("adhkarJson", adhkarJson);
+            }
+            String schedulesJson = call.getString("schedulesJson");
+            if (schedulesJson != null) {
+                editor.putString("schedulesJson", schedulesJson);
+            }
+            editor.commit();
 
-        // Always reschedule native AlarmManager notifications (works with zero persistent foreground notification)
-        DhikrReminderReceiver.rescheduleAll(ctx);
+            // Always reschedule native AlarmManager notifications (works with zero persistent foreground notification)
+            DhikrReminderReceiver.rescheduleAll(ctx);
+        }
         // Stop any legacy foreground service notification if running from an earlier install
         try {
             ctx.stopService(new Intent(ctx, FloatingDhikrService.class));
