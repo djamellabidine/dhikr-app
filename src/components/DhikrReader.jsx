@@ -2,16 +2,14 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
-  RotateCcw,
   CheckCircle2,
   Sparkles,
   BookOpen,
   Repeat,
-  Vibrate,
+  Hand,
   Minus,
   Plus,
 } from 'lucide-react';
-import CircularCounter from './CircularCounter';
 import GoldenNumberBadge from './GoldenNumberBadge';
 import JawamiQuranCard from './JawamiQuranCard';
 import SurahMulkReader from './SurahMulkReader';
@@ -293,29 +291,6 @@ export default function DhikrReader({
           >
             <Plus className="w-4 h-4" />
           </button>
-          {showCounter && (
-            <button
-              type="button"
-              onClick={() =>
-                onUpdateSettings({
-                  ...settings,
-                  hapticsEnabled: !settings.hapticsEnabled,
-                })
-              }
-              aria-label={t.settingsModal.haptics}
-              title={t.settingsModal.haptics}
-              className="p-2 rounded-xl transition-colors cursor-pointer"
-              style={{
-                backgroundColor: settings.hapticsEnabled
-                  ? 'var(--accent-gold-soft)'
-                  : 'var(--bg-card)',
-                color: settings.hapticsEnabled ? 'var(--accent-gold)' : 'var(--text-muted)',
-                border: '1px solid var(--border-color)',
-              }}
-            >
-              <Vibrate className="w-4 h-4" />
-            </button>
-          )}
         </div>
       </div>
 
@@ -615,14 +590,9 @@ export default function DhikrReader({
 
           {currentItem && !currentItem.isSurahMulk && !currentItem.is_quran_card && (
             <div
-              role={showCounter ? 'button' : undefined}
               tabIndex={0}
-              onClick={showCounter ? handleCardTap : undefined}
               onKeyDown={(e) => {
-                if (showCounter && (e.key === ' ' || e.key === 'Enter')) {
-                  e.preventDefault();
-                  handleCardTap();
-                } else if (e.key === 'ArrowLeft') {
+                if (e.key === 'ArrowLeft') {
                   goToIndex(isRtl ? currentIndex + 1 : currentIndex - 1);
                 } else if (e.key === 'ArrowRight') {
                   goToIndex(isRtl ? currentIndex - 1 : currentIndex + 1);
@@ -630,14 +600,10 @@ export default function DhikrReader({
               }}
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className={`rounded-3xl p-4 sm:p-7 shadow-sm flex flex-col gap-5 outline-none ${
-                showCounter ? 'select-none cursor-pointer transition-transform active:scale-[0.992]' : ''
-              }`}
+              className="rounded-3xl p-4 sm:p-7 shadow-sm flex flex-col gap-5 outline-none"
               style={{
                 backgroundColor: 'var(--bg-card)',
-                border: isCurrentDone
-                  ? '1.5px solid var(--accent-gold)'
-                  : '1px solid var(--border-color)',
+                border: '1px solid var(--border-color)',
               }}
             >
               {/* Card Top Meta Row */}
@@ -648,10 +614,8 @@ export default function DhikrReader({
                     <span
                       className="text-xs font-bold px-2.5 py-1 rounded-full"
                       style={{
-                        backgroundColor: isCurrentDone
-                          ? 'var(--accent-gold-soft)'
-                          : 'var(--bg-subtle)',
-                        color: isCurrentDone ? 'var(--accent-gold)' : 'var(--text-secondary)',
+                        backgroundColor: 'var(--accent-gold-soft)',
+                        color: 'var(--accent-gold)',
                       }}
                     >
                       {currentTarget} {currentTarget === 1 ? t.reader.time : t.reader.times}
@@ -670,49 +634,31 @@ export default function DhikrReader({
                   )}
                 </div>
 
-                {showCounter && (
-                  <div className="flex items-center gap-2">
-                    {currentItem.alt_count && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          const nextTarget =
-                            currentTarget === currentItem.count
-                              ? currentItem.alt_count
-                              : currentItem.count;
-                          onToggleCustomTarget(currentItem.id, nextTarget);
-                        }}
-                        className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full cursor-pointer transition-colors"
-                        style={{
-                          backgroundColor: 'var(--accent-gold-soft)',
-                          color: 'var(--accent-gold)',
-                        }}
-                      >
-                        <Repeat className="w-3 h-3" />
-                        <span>
-                          {t.reader.switchCountTo}{' '}
-                          {currentTarget === currentItem.count
-                            ? currentItem.alt_count
-                            : currentItem.count}
-                        </span>
-                      </button>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={handleResetItem}
-                      aria-label={t.reader.resetCounter}
-                      title={t.reader.resetCounter}
-                      className="p-1.5 rounded-full transition-colors cursor-pointer"
-                      style={{
-                        backgroundColor: 'var(--bg-subtle)',
-                        color: 'var(--text-muted)',
-                      }}
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+                {showCounter && currentItem.alt_count && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      const nextTarget =
+                        currentTarget === currentItem.count
+                          ? currentItem.alt_count
+                          : currentItem.count;
+                      onToggleCustomTarget(currentItem.id, nextTarget);
+                    }}
+                    className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full cursor-pointer transition-colors"
+                    style={{
+                      backgroundColor: 'var(--accent-gold-soft)',
+                      color: 'var(--accent-gold)',
+                    }}
+                  >
+                    <Repeat className="w-3 h-3" />
+                    <span>
+                      {t.reader.switchCountTo}{' '}
+                      {currentTarget === currentItem.count
+                        ? currentItem.alt_count
+                        : currentItem.count}
+                    </span>
+                  </button>
                 )}
               </div>
 
@@ -769,20 +715,19 @@ export default function DhikrReader({
                 </div>
               )}
 
-              {/* Interactive Circular Progress Counter (only when showCounter === true) */}
-              {showCounter && (
-                <div className="flex flex-col items-center justify-center pt-1 gap-2">
-                  <CircularCounter
-                    current={currentCount}
-                    target={currentTarget}
-                    isCompleted={isCurrentDone}
-                    pulseKey={pulseKey}
-                  />
-                  <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                    {isCurrentDone ? t.reader.completed : t.reader.tapToCount}
-                  </span>
-                </div>
-              )}
+              {/* Sunnah Fingertip Counting Hint (replaces interactive tap counter) */}
+              <div
+                className="flex items-center justify-center gap-2 rounded-2xl px-3.5 py-2.5 text-center"
+                style={{
+                  backgroundColor: 'var(--accent-gold-soft)',
+                  border: '1px solid var(--border-color)',
+                }}
+              >
+                <Hand className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-gold)' }} />
+                <span className="text-xs font-bold leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  {t.reader.fingerCountHint}
+                </span>
+              </div>
 
               {/* Authentic Evidence Box — Always Visible at Bottom */}
               <div

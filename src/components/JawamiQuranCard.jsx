@@ -1,6 +1,5 @@
 import React from 'react';
-import { BookOpen, Repeat, RotateCcw } from 'lucide-react';
-import CircularCounter from './CircularCounter';
+import { BookOpen, Hand, Repeat } from 'lucide-react';
 import GoldenNumberBadge from './GoldenNumberBadge';
 
 function toArabicDigits(num) {
@@ -139,28 +138,11 @@ export default function JawamiQuranCard({
 
   return (
     <article
-      role={showCounter ? 'button' : undefined}
-      tabIndex={showCounter ? 0 : undefined}
-      onClick={showCounter ? onCardTap : undefined}
-      onKeyDown={
-        showCounter
-          ? (e) => {
-              if (e.key === ' ' || e.key === 'Enter') {
-                e.preventDefault();
-                onCardTap?.();
-              }
-            }
-          : undefined
-      }
-      className={`rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col gap-4 transition-all ${
-        showCounter ? 'select-none cursor-pointer active:scale-[0.992]' : ''
-      }`}
+      className="rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col gap-4 transition-all"
       style={{
         backgroundColor: 'var(--bg-card)',
         color: 'var(--text-primary)',
-        border: isCurrentDone
-          ? '1.5px solid var(--accent-gold)'
-          : '1px solid var(--border-color)',
+        border: '1px solid var(--border-color)',
       }}
     >
       {/* Top Header Bar + Golden Number Badge + Riwayah Toggle (matches regular Adhkar) */}
@@ -257,22 +239,6 @@ export default function JawamiQuranCard({
               </span>
             </button>
           )}
-
-          {showCounter && (
-            <button
-              type="button"
-              onClick={onResetItem}
-              aria-label={t.reader.resetCounter}
-              title={t.reader.resetCounter}
-              className="p-1.5 rounded-full cursor-pointer"
-              style={{
-                backgroundColor: 'var(--bg-subtle)',
-                color: 'var(--text-muted)',
-              }}
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-            </button>
-          )}
         </div>
       </div>
 
@@ -307,17 +273,18 @@ export default function JawamiQuranCard({
         </div>
       )}
 
-      {/* Optional Interactive Tap Counter */}
+      {/* Sunnah Fingertip Counting Hint */}
       {showCounter && (
-        <div className="flex flex-col items-center gap-1.5 py-1">
-          <CircularCounter
-            current={currentCount}
-            target={currentTarget}
-            isCompleted={isCurrentDone}
-            pulseKey={pulseKey}
-          />
-          <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-            {isCurrentDone ? t.reader.completed : t.reader.tapToCount}
+        <div
+          className="flex items-center justify-center gap-2 rounded-2xl px-3.5 py-2 text-center"
+          style={{
+            backgroundColor: 'var(--accent-gold-soft)',
+            border: '1px solid var(--border-color)',
+          }}
+        >
+          <Hand className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-gold)' }} />
+          <span className="text-xs font-bold leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            {t.reader.fingerCountHint}
           </span>
         </div>
       )}

@@ -115,5 +115,14 @@
       "fr": "Demande de protection (Ta'awwoudh)"
     },
     "icon": "Shield"
+  },
+  {
+    "id": "baqiyat-salihat",
+    "title": {
+      "ar": "الباقيات الصالحات والتسبيح بالأنامل",
+      "en": "Al-Baqiyat As-Salihat & Finger Counting",
+      "fr": "Al-Baqiyat As-Salihat et comptage sur les doigts"
+    },
+    "icon": "Sparkles"
   }
 ]

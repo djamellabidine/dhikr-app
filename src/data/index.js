@@ -14,6 +14,7 @@ import sneezeSalamIllness from './other_sneeze_salam_illness.json';
 import distressCalamity from './other_distress_calamity.json';
 import gatheringIstikhara from './other_gathering_istikhara.json';
 import taawudh from './other_taawudh.json';
+import baqiyatSalihat from './other_baqiyat.json';
 
 const adhkarData = [
   ...morning,
@@ -32,6 +33,7 @@ const adhkarData = [
   ...distressCalamity,
   ...gatheringIstikhara,
   ...taawudh,
+  ...baqiyatSalihat,
 ];
 
 export default adhkarData;
