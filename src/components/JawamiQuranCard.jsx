@@ -2,6 +2,81 @@ import React from 'react';
 import { Repeat, RotateCcw } from 'lucide-react';
 import CircularCounter from './CircularCounter';
 
+function toArabicDigits(num) {
+  return String(num).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+}
+
+function AyahEndOrnament({ number }) {
+  const displayNum = toArabicDigits(number);
+  const isThreeDigits = displayNum.length >= 3;
+  return (
+    <span
+      className="inline-flex items-center justify-center relative w-[1.45em] h-[1.45em] mx-1 align-middle select-none"
+      aria-label={`آية ${displayNum}`}
+    >
+      <svg
+        viewBox="0 0 36 36"
+        fill="none"
+        className="absolute inset-0 w-full h-full"
+        aria-hidden="true"
+      >
+        <circle
+          cx="18"
+          cy="18"
+          r="13.5"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          opacity="0.78"
+        />
+        <circle
+          cx="18"
+          cy="18"
+          r="10.2"
+          stroke="currentColor"
+          strokeWidth="0.9"
+          opacity="0.48"
+        />
+        <path
+          d="M18 1.5 L20.4 5 L15.6 5 Z M18 34.5 L20.4 31 L15.6 31 Z M1.5 18 L5 20.4 L5 15.6 Z M34.5 18 L31 20.4 L31 15.6 Z"
+          fill="currentColor"
+          opacity="0.78"
+        />
+      </svg>
+      <span
+        className={`relative z-10 font-arabic-script font-bold leading-none ${
+          isThreeDigits ? 'text-[0.44em]' : 'text-[0.54em]'
+        }`}
+        style={{ color: 'var(--text-primary)' }}
+      >
+        {displayNum}
+      </span>
+    </span>
+  );
+}
+
+function renderLineWithOrnaments(trimmed, lineIdx) {
+  const parts = trimmed.split(/(\u06DD[٠-٩0-9]*)/g);
+  let autoCounter = 0;
+
+  return (
+    <div
+      key={`line-${lineIdx}`}
+      className="text-center font-arabic-script font-bold leading-[2.15] break-words"
+      style={{ color: 'var(--text-primary)' }}
+    >
+      {parts.map((part, idx) => {
+        if (part && part.startsWith('\u06DD')) {
+          const explicit = part.slice(1).trim();
+          autoCounter += 1;
+          const ayahNum = explicit || autoCounter;
+          return <AyahEndOrnament key={`orn-${lineIdx}-${idx}`} number={ayahNum} />;
+        }
+        return <React.Fragment key={`txt-${lineIdx}-${idx}`}>{part}</React.Fragment>;
+      })}
+    </div>
+  );
+}
+
 function renderColoredQuranText(text) {
   if (!text) return null;
   const lines = text.split('\n');
@@ -30,15 +105,7 @@ function renderColoredQuranText(text) {
       );
     }
 
-    return (
-      <div
-        key={`line-${lineIdx}`}
-        className="text-center font-arabic-script font-bold leading-[2.1] break-words"
-        style={{ color: 'var(--text-primary)' }}
-      >
-        {trimmed}
-      </div>
-    );
+    return renderLineWithOrnaments(trimmed, lineIdx);
   });
 }
 
