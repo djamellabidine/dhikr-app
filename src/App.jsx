@@ -146,7 +146,7 @@ export default function App() {
 
   const handleSplashFinish = useCallback(() => {
     setShowSplash(false);
-    if (!settings.permissionsCompleted) {
+    if (isNativeAndroid() && !settings.permissionsCompleted) {
       setIsPermissionsGateOpen(true);
     }
   }, [settings.permissionsCompleted]);

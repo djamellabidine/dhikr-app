@@ -14,7 +14,7 @@ export default function GreetingSplash({ onComplete, t }) {
   useEffect(() => {
     const timer = setTimeout(() => {
       handleContinue();
-    }, 2400);
+    }, 2800);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -27,7 +27,7 @@ export default function GreetingSplash({ onComplete, t }) {
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') handleContinue();
       }}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-center cursor-pointer transition-opacity duration-400 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-center cursor-pointer transition-opacity duration-500 ${
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
       style={{
@@ -37,7 +37,7 @@ export default function GreetingSplash({ onComplete, t }) {
     >
       {/* Subtle geometric golden frame lines */}
       <div
-        className="w-full max-w-lg rounded-3xl p-8 sm:p-12 flex flex-col items-center gap-6 splash-reveal"
+        className="w-full max-w-lg rounded-3xl p-8 sm:p-12 flex flex-col items-center gap-6"
         style={{
           border: '1px solid rgba(212, 175, 106, 0.32)',
           backgroundColor: 'rgba(6, 28, 24, 0.38)',
