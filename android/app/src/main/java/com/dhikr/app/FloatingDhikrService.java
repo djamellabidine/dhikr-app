@@ -144,7 +144,7 @@ public class FloatingDhikrService extends Service {
 
         TextView dhikrTv = new TextView(appCtx);
         dhikrTv.setText(arabicText);
-        dhikrTv.setTextSize(13.5f);
+        dhikrTv.setTextSize(16f);
         dhikrTv.setTypeface(null, Typeface.BOLD);
         dhikrTv.setTextColor(textColor);
         dhikrTv.setTextDirection(View.TEXT_DIRECTION_RTL);

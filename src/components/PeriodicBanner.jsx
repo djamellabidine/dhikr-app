@@ -76,7 +76,7 @@ export default function PeriodicBanner({
       >
         <p
           dir="rtl"
-          className="font-arabic-script font-bold text-xs sm:text-sm leading-snug text-center"
+          className="font-arabic-script font-bold text-sm sm:text-base leading-relaxed text-center"
           style={{ color: theme.textColor }}
         >
           {reminder.arabic_text}

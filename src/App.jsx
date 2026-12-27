@@ -871,8 +871,8 @@ export default function App() {
                 dir="rtl"
                 className="font-arabic-script text-center py-1 break-words font-bold"
                 style={{
-                  fontSize: '15px',
-                  lineHeight: 1.75,
+                  fontSize: '18px',
+                  lineHeight: 1.85,
                   color: activeCardTheme.textColor,
                 }}
               >

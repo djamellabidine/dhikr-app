@@ -194,8 +194,8 @@ export async function showFloatingPiPCard(dhikr, language, themeKey, t) {
     const arabic = doc.createElement('p');
     arabic.dir = 'rtl';
     arabic.textContent = dhikr.arabic_text;
-    arabic.style.fontSize = '15px';
-    arabic.style.lineHeight = '1.6';
+    arabic.style.fontSize = '17px';
+    arabic.style.lineHeight = '1.7';
     arabic.style.textAlign = 'center';
     arabic.style.margin = '6px 0';
     arabic.style.fontWeight = '700';
