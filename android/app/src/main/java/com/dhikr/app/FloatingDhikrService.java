@@ -138,8 +138,9 @@ public class FloatingDhikrService extends Service {
 
         LinearLayout container = new LinearLayout(appCtx);
         container.setOrientation(LinearLayout.VERTICAL);
+        container.setGravity(Gravity.CENTER);
         container.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        container.setPadding(dp(appCtx, 14), dp(appCtx, 9), dp(appCtx, 14), dp(appCtx, 9));
+        container.setPadding(dp(appCtx, 16), dp(appCtx, 12), dp(appCtx, 16), dp(appCtx, 12));
 
         GradientDrawable shape = new GradientDrawable(
             GradientDrawable.Orientation.TL_BR,
@@ -153,13 +154,18 @@ public class FloatingDhikrService extends Service {
         }
 
         TextView dhikrTv = new TextView(appCtx);
+        dhikrTv.setLayoutParams(new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        ));
         dhikrTv.setText(arabicText);
-        dhikrTv.setTextSize(16f);
+        dhikrTv.setTextSize(18f);
         dhikrTv.setTypeface(null, Typeface.BOLD);
         dhikrTv.setTextColor(textColor);
         dhikrTv.setTextDirection(View.TEXT_DIRECTION_RTL);
+        dhikrTv.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         dhikrTv.setGravity(Gravity.CENTER);
-        dhikrTv.setLineSpacing(dp(appCtx, 2), 1.08f);
+        dhikrTv.setLineSpacing(dp(appCtx, 2), 1.12f);
         container.addView(dhikrTv);
 
         if (!transText.isEmpty()) {

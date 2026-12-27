@@ -56,7 +56,7 @@ export default function PeriodicBanner({
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         aria-label={t.periodicBanner.dismiss}
-        className="pointer-events-auto cursor-pointer select-none outline-none rounded-2xl px-4 py-2.5 floating-card-enter"
+        className="pointer-events-auto cursor-pointer select-none outline-none rounded-2xl px-5 py-3 flex flex-col items-center justify-center text-center floating-card-enter"
         style={{
           background: theme.background,
           border: `2px solid ${theme.borderColor}`,
@@ -67,7 +67,7 @@ export default function PeriodicBanner({
       >
         <p
           dir="rtl"
-          className="font-arabic-script font-bold text-sm sm:text-base leading-relaxed text-center"
+          className="font-arabic-script font-bold text-base sm:text-lg leading-relaxed text-center w-full"
           style={{ color: theme.textColor }}
         >
           {reminder.arabic_text}

@@ -206,7 +206,9 @@ export async function showFloatingPiPCard(dhikr, language, themeKey, t) {
     doc.body.style.fontFamily = "'Cairo', system-ui, sans-serif";
     doc.body.style.display = 'flex';
     doc.body.style.flexDirection = 'column';
-    doc.body.style.justifyContent = 'space-between';
+    doc.body.style.justifyContent = 'center';
+    doc.body.style.alignItems = 'center';
+    doc.body.style.gap = '6px';
     doc.body.style.border = `2px solid ${theme.borderColor}`;
 
     const badge = doc.createElement('div');
@@ -218,8 +220,8 @@ export async function showFloatingPiPCard(dhikr, language, themeKey, t) {
     const arabic = doc.createElement('p');
     arabic.dir = 'rtl';
     arabic.textContent = dhikr.arabic_text;
-    arabic.style.fontSize = '17px';
-    arabic.style.lineHeight = '1.7';
+    arabic.style.fontSize = '19px';
+    arabic.style.lineHeight = '1.75';
     arabic.style.textAlign = 'center';
     arabic.style.margin = '6px 0';
     arabic.style.fontWeight = '700';
