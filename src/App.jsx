@@ -747,17 +747,17 @@ export default function App() {
     t.settingsModal.sleepReminderBody,
   ]);
 
+  // Keep native corner reminder hidden while the user is inside the app
   useEffect(() => {
-    if (activeCornerReminder) {
-      showNativeCornerReminder(
-        activeCornerReminder.key,
-        activeCornerReminder.label,
-        activeCornerReminder.body
-      );
-    } else {
-      dismissNativeCornerReminder();
-    }
-  }, [activeCornerReminder]);
+    dismissNativeCornerReminder();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        dismissNativeCornerReminder();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden">
@@ -1211,16 +1211,6 @@ export default function App() {
         t={t}
         onDismiss={() => setActiveReminder(null)}
       />
-
-      {/* Persistent Corner-of-Screen App-Logo Reminder (Morning / Evening / Sleep) */}
-      {activeCornerReminder && view !== activeCornerReminder.key && !showSplash && (
-        <CornerAdhkarReminder
-          sectionKey={activeCornerReminder.key}
-          label={activeCornerReminder.label}
-          onOpenSection={openAdhkarSectionDirectly}
-          onDismiss={handleDismissCornerReminder}
-        />
-      )}
 
       {/* Exit Confirmation Toast on Home */}
       {exitToast && (

@@ -48,7 +48,11 @@ public class FloatingDhikrService extends Service {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(appCtx)) {
             return;
         }
-        MAIN_HANDLER.post(() -> renderFloatingCardOnMain(appCtx));
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            renderFloatingCardOnMain(appCtx);
+        } else {
+            MAIN_HANDLER.post(() -> renderFloatingCardOnMain(appCtx));
+        }
     }
 
     public static void showCornerBadge(final Context context, final String sectionKey, final String title) {
@@ -56,16 +60,22 @@ public class FloatingDhikrService extends Service {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(appCtx)) {
             return;
         }
-        MAIN_HANDLER.post(() -> renderCornerBadgeOnMain(
-            appCtx,
-            sectionKey != null ? sectionKey : "morning",
-            title != null ? title : "أذكار الصباح"
-        ));
+        final String safeKey = sectionKey != null ? sectionKey : "morning";
+        final String safeTitle = title != null ? title : "أذكار الصباح";
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            renderCornerBadgeOnMain(appCtx, safeKey, safeTitle);
+        } else {
+            MAIN_HANDLER.post(() -> renderCornerBadgeOnMain(appCtx, safeKey, safeTitle));
+        }
     }
 
     public static void dismissCornerBadge(final Context context) {
         final Context appCtx = context.getApplicationContext();
-        MAIN_HANDLER.post(() -> removeCornerBadgeOnMain(appCtx));
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            removeCornerBadgeOnMain(appCtx);
+        } else {
+            MAIN_HANDLER.post(() -> removeCornerBadgeOnMain(appCtx));
+        }
     }
 
     private static void renderFloatingCardOnMain(final Context appCtx) {
