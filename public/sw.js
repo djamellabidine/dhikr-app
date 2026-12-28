@@ -1,8 +1,9 @@
-const CACHE_NAME = 'dhikr-offline-v50';
+const CACHE_NAME = 'dhikr-offline-v51';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
+  '/fonts/original-hafs.woff2',
   '/logo.jpg',
   '/icon-192.png',
 ];

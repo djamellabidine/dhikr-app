@@ -61,8 +61,12 @@ function renderLineWithOrnaments(trimmed, lineIdx) {
   return (
     <div
       key={`line-${lineIdx}`}
-      className="text-center font-quran font-normal leading-[2.35] break-words"
-      style={{ color: 'var(--text-primary)' }}
+      dir="rtl"
+      className="text-justify font-quran font-normal leading-[2.35] break-words"
+      style={{
+        color: 'var(--text-primary)',
+        textAlignLast: 'center',
+      }}
     >
       {parts.map((part, idx) => {
         if (part && part.startsWith('\u06DD')) {

@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'OriginalHafs';
+  src: url('/fonts/original-hafs.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg-page: #FAF9F6;
   --bg-card: #FFFFFF;
@@ -65,7 +73,7 @@ html[dir="ltr"] body {
 }
 
 .font-quran {
-  font-family: 'Amiri Quran', 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+  font-family: 'OriginalHafs', 'Amiri Quran', 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
   font-weight: 400;
   line-height: 2.35;
   font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1, 'mark' 1, 'mkmk' 1;
