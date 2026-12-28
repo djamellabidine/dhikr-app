@@ -380,6 +380,18 @@ export default function DhikrReader({
           onUpdateSettings={onUpdateSettings}
           mulkRead={mulkRead}
           onToggleMulkRead={onToggleMulkRead}
+          onFinishMulk={() => {
+            if (!mulkRead) {
+              onToggleMulkRead?.();
+            }
+            setSleepTab('adhkar');
+            const mulkIdx = effectiveItems.findIndex((item) => item.isSurahMulk);
+            const targetIdx =
+              mulkIdx !== -1 && mulkIdx + 1 < effectiveItems.length
+                ? mulkIdx + 1
+                : Math.min(currentIndex + 1, effectiveItems.length - 1);
+            goToIndex(targetIdx);
+          }}
           embedded
         />
       )}

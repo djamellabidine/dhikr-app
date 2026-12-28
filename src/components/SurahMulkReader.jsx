@@ -21,6 +21,7 @@ export default function SurahMulkReader({
   onUpdateSettings,
   mulkRead,
   onToggleMulkRead,
+  onFinishMulk,
   onBack,
   embedded = false,
 }) {
@@ -97,24 +98,40 @@ export default function SurahMulkReader({
         showCounter={false}
         currentTarget={1}
         isCurrentDone={mulkRead}
+        onCardTap={onFinishMulk || undefined}
         subGroupLabel={t.mulk.versesCount}
       />
 
-      {/* Mark Read Today Button */}
-      <div className="flex justify-center">
-        <button
-          type="button"
-          onClick={onToggleMulkRead}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold transition-all cursor-pointer"
-          style={{
-            backgroundColor: mulkRead ? 'var(--accent-gold-soft)' : 'var(--accent-primary)',
-            color: mulkRead ? 'var(--accent-gold)' : '#FFFFFF',
-            border: mulkRead ? '1px solid var(--accent-gold)' : '1px solid transparent',
-          }}
-        >
-          <CheckCircle2 className="w-4 h-4" />
-          <span>{mulkRead ? t.mulk.readCompleted : t.mulk.readDone}</span>
-        </button>
+      {/* Next / Complete Button */}
+      <div className="flex flex-col items-center gap-2">
+        {onFinishMulk ? (
+          <button
+            type="button"
+            onClick={onFinishMulk}
+            className="w-full sm:w-auto min-w-[220px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-sm font-bold transition-all cursor-pointer shadow-sm"
+            style={{
+              backgroundColor: 'var(--accent-primary)',
+              color: '#FFFFFF',
+            }}
+          >
+            <span>{t.reader.next}</span>
+            {isRtl ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={onToggleMulkRead}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold transition-all cursor-pointer"
+            style={{
+              backgroundColor: mulkRead ? 'var(--accent-gold-soft)' : 'var(--accent-primary)',
+              color: mulkRead ? 'var(--accent-gold)' : '#FFFFFF',
+              border: mulkRead ? '1px solid var(--accent-gold)' : '1px solid transparent',
+            }}
+          >
+            <CheckCircle2 className="w-4 h-4" />
+            <span>{mulkRead ? t.mulk.readCompleted : t.mulk.readDone}</span>
+          </button>
+        )}
       </div>
     </div>
   );
