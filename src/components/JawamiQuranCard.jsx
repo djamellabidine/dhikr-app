@@ -61,7 +61,7 @@ function renderLineWithOrnaments(trimmed, lineIdx) {
   return (
     <div
       key={`line-${lineIdx}`}
-      className="text-center font-arabic-script font-bold leading-[2.15] break-words"
+      className="text-center font-quran font-normal leading-[2.35] break-words"
       style={{ color: 'var(--text-primary)' }}
     >
       {parts.map((part, idx) => {
@@ -94,10 +94,10 @@ function renderColoredQuranText(text) {
       return (
         <div
           key={`line-${lineIdx}`}
-          className="text-center font-arabic-script font-bold mb-2"
+          className="text-center font-quran font-normal mb-2"
           style={{
             color: 'var(--text-primary)',
-            fontSize: '0.84em',
+            fontSize: '0.86em',
           }}
         >
           {trimmed}

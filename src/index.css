@@ -58,12 +58,18 @@ html[dir="ltr"] body {
 }
 
 .font-arabic-script {
-  font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
-  line-height: 2.05;
+  font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+  line-height: 2.15;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1, 'mark' 1, 'mkmk' 1;
+  text-rendering: optimizeLegibility;
 }
 
 .font-quran {
-  font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+  font-family: 'Amiri Quran', 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+  font-weight: 400;
+  line-height: 2.35;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1, 'mark' 1, 'mkmk' 1;
+  text-rendering: optimizeLegibility;
 }
 
 .font-greeting-calligraphy {
