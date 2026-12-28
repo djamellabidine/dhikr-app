@@ -135,11 +135,13 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
             prefs.edit().putLong("last_periodic_ms", nowMs).commit();
             boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
             if (overlayGranted) {
-                FloatingDhikrService.showFloatingCard(context);
+                FloatingDhikrService.showFloatingCard(context.getApplicationContext());
             }
         }
 
         if (enabled) {
+            long nextAt = System.currentTimeMillis() + Math.max(1, intervalMin) * 60L * 1000L;
+            prefs.edit().putLong("next_periodic_ms", nextAt).commit();
             schedulePeriodicAlarm(context, intervalMin);
         }
     }
@@ -183,6 +185,20 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
                     }
                 }
             } catch (Exception ignored) {}
+        }
+
+        // Also verify whether the periodic renewing dhikr card is due
+        boolean periodicEnabled = prefs.getBoolean("enabled", true);
+        int intervalMin = prefs.getInt("intervalMinutes", 30);
+        if (periodicEnabled && intervalMin > 0 && !isInQuietHours(prefs)) {
+            long nowMs = System.currentTimeMillis();
+            long nextPeriodicMs = prefs.getLong("next_periodic_ms", 0L);
+            long lastPeriodicMs = prefs.getLong("last_periodic_ms", 0L);
+            long minSpacingMs = Math.max(45_000L, intervalMin * 60L * 1000L - 60_000L);
+            if ((nextPeriodicMs > 0L && nowMs >= nextPeriodicMs) ||
+                (lastPeriodicMs > 0L && nowMs - lastPeriodicMs >= minSpacingMs)) {
+                deliverPeriodicReminder(context);
+            }
         }
     }
 
@@ -310,8 +326,23 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
         AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
 
-        long delayMs = Math.max(1, intervalMinutes) * 60L * 1000L;
-        long triggerAt = System.currentTimeMillis() + delayMs;
+        SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
+        long intervalMs = Math.max(1, intervalMinutes) * 60L * 1000L;
+        long nowMs = System.currentTimeMillis();
+        int prevInterval = prefs.getInt("scheduled_periodic_interval", -1);
+        long storedNext = prefs.getLong("next_periodic_ms", 0L);
+        long triggerAt;
+        if (prevInterval == intervalMinutes && storedNext > nowMs + 5_000L && storedNext <= nowMs + intervalMs + 60_000L) {
+            triggerAt = storedNext;
+        } else {
+            triggerAt = nowMs + intervalMs;
+            prefs.edit()
+                .putLong("next_periodic_ms", triggerAt)
+                .putInt("scheduled_periodic_interval", intervalMinutes)
+                .commit();
+        }
+        long delayMs = Math.max(5_000L, triggerAt - nowMs);
+
         Intent intent = new Intent(context, DhikrReminderReceiver.class);
         intent.setAction(ACTION_PERIODIC_REMINDER);
         intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
@@ -320,7 +351,7 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        scheduleCompat(context, am, triggerAt, pi, false);
+        scheduleCompat(context, am, triggerAt, pi, true);
         DhikrReminderJobService.schedulePeriodicJob(context, delayMs);
     }
 
