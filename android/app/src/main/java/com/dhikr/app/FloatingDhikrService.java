@@ -325,10 +325,14 @@ public class FloatingDhikrService extends Service {
         closeBtn.setTypeface(null, Typeface.BOLD);
         closeBtn.setTextColor(Color.parseColor("#475569"));
         closeBtn.setPadding(dp(appCtx, 10), dp(appCtx, 4), dp(appCtx, 4), dp(appCtx, 4));
-        closeBtn.setOnClickListener(v -> removeCornerBadgeOnMain(appCtx));
+        closeBtn.setOnClickListener(v -> {
+            DhikrReminderReceiver.clearActiveCornerBadgeState(appCtx);
+            removeCornerBadgeOnMain(appCtx);
+        });
         pill.addView(closeBtn);
 
         pill.setOnClickListener(v -> {
+            DhikrReminderReceiver.clearActiveCornerBadgeState(appCtx);
             removeCornerBadgeOnMain(appCtx);
             Intent openIntent = new Intent(appCtx, MainActivity.class);
             openIntent.putExtra("openSection", sectionKey);

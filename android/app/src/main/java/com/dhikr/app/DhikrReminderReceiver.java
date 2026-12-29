@@ -65,6 +65,11 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
             return;
         }
 
+        if (Intent.ACTION_USER_PRESENT.equals(action)) {
+            restoreActiveCornerBadgeIfAny(context);
+            return;
+        }
+
         if (ACTION_DAILY_REMINDER.equals(action)) {
             String key = intent.getStringExtra("key");
             String title = intent.getStringExtra("title");
@@ -100,9 +105,16 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
         }
 
         if ("morning".equals(key) || "evening".equals(key) || "sleep".equals(key)) {
+            String safeTitle = title != null ? title : key;
+            SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
+            prefs.edit()
+                .putString("active_corner_key", key)
+                .putString("active_corner_title", safeTitle)
+                .putLong("active_corner_ts", System.currentTimeMillis())
+                .commit();
             boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
             if (overlayGranted) {
-                FloatingDhikrService.showCornerBadge(context.getApplicationContext(), key, title != null ? title : key);
+                FloatingDhikrService.showCornerBadge(context.getApplicationContext(), key, safeTitle);
             }
         }
 
@@ -118,6 +130,32 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
             }
             scheduleDailyReminder(context, key, title, body, nextTime, reqCode, true);
         }
+    }
+
+    public static void restoreActiveCornerBadgeIfAny(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
+        String key = prefs.getString("active_corner_key", null);
+        String title = prefs.getString("active_corner_title", null);
+        long ts = prefs.getLong("active_corner_ts", 0L);
+        if (key == null || key.isEmpty()) return;
+        // Expire after 8 hours so stale badges from previous day don't linger
+        if (System.currentTimeMillis() - ts > 8L * 60L * 60L * 1000L) {
+            clearActiveCornerBadgeState(context);
+            return;
+        }
+        boolean overlayGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context);
+        if (overlayGranted) {
+            FloatingDhikrService.showCornerBadge(context.getApplicationContext(), key, title != null ? title : key);
+        }
+    }
+
+    public static void clearActiveCornerBadgeState(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(DhikrOverlayPlugin.PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit()
+            .remove("active_corner_key")
+            .remove("active_corner_title")
+            .remove("active_corner_ts")
+            .commit();
     }
 
     public static synchronized void deliverPeriodicReminder(Context context) {
@@ -148,6 +186,7 @@ public class DhikrReminderReceiver extends BroadcastReceiver {
 
     public static synchronized void runWatchdogCheck(Context context) {
         checkDueSchedulesNow(context);
+        restoreActiveCornerBadgeIfAny(context);
         rescheduleAll(context);
     }
 
