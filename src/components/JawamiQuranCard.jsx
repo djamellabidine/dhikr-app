@@ -128,6 +128,7 @@ export default function JawamiQuranCard({
   isCurrentDone = false,
   pulseKey = 0,
   onCardTap,
+  tapHintText,
   onResetItem,
   onSwitchTarget,
   subGroupLabel,
@@ -313,11 +314,11 @@ export default function JawamiQuranCard({
         </div>
       )}
 
-      {/* Small tap-to-advance reminder */}
-      {showCounter && onCardTap && (
+      {/* Small tap-to-advance / tap-to-finish reminder */}
+      {showCounter && onCardTap && (tapHintText !== null) && (
         <div className="text-center">
           <span className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
-            {t.reader.tapToNext}
+            {tapHintText || t.reader.tapToNext}
           </span>
         </div>
       )}

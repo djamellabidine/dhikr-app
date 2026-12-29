@@ -631,6 +631,13 @@ export default function DhikrReader({
                 isCurrentDone={isCurrentDone}
                 pulseKey={pulseKey}
                 onCardTap={handleAdvanceFromCard}
+                tapHintText={
+                  isLastItem
+                    ? isAutoExitSection
+                      ? t.reader.tapToFinish
+                      : null
+                    : t.reader.tapToNext
+                }
                 onSwitchTarget={() => {
                   const nextTarget =
                     currentTarget === currentItem.count
@@ -794,11 +801,11 @@ export default function DhikrReader({
                 </div>
               )}
 
-              {/* Small tap-to-advance reminder */}
-              {showCounter && (
+              {/* Small tap-to-advance / tap-to-finish reminder */}
+              {showCounter && (!isLastItem || isAutoExitSection) && (
                 <div className="text-center">
                   <span className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
-                    {t.reader.tapToNext}
+                    {isLastItem ? t.reader.tapToFinish : t.reader.tapToNext}
                   </span>
                 </div>
               )}
