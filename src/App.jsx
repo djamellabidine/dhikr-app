@@ -1144,7 +1144,7 @@ export default function App() {
             customTargets={progress.customTargets}
             onUpdateCount={handleUpdateCount}
             onToggleCustomTarget={handleToggleCustomTarget}
-            initialIndex={positions.morning || 0}
+            initialIndex={0}
             onSavePosition={handleSavePosition}
             onBack={() => setView('home')}
           />
@@ -1164,7 +1164,7 @@ export default function App() {
             customTargets={progress.customTargets}
             onUpdateCount={handleUpdateCount}
             onToggleCustomTarget={handleToggleCustomTarget}
-            initialIndex={positions.evening || 0}
+            initialIndex={0}
             onSavePosition={handleSavePosition}
             onBack={() => setView('home')}
           />
@@ -1184,7 +1184,7 @@ export default function App() {
             customTargets={progress.customTargets}
             onUpdateCount={handleUpdateCount}
             onToggleCustomTarget={handleToggleCustomTarget}
-            initialIndex={positions.sleep || 0}
+            initialIndex={0}
             onSavePosition={handleSavePosition}
             onBack={() => setView('home')}
             isSleepSection

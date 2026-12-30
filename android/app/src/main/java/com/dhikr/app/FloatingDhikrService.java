@@ -40,6 +40,7 @@ public class FloatingDhikrService extends Service {
     private static final Random RANDOM = new Random();
     private static View overlayView;
     private static View cornerBadgeView;
+    private static String currentCornerKey;
     private static boolean isDismissing = false;
     private static Runnable activeAutoDismiss;
 
@@ -288,7 +289,12 @@ public class FloatingDhikrService extends Service {
         WindowManager wm = (WindowManager) appCtx.getSystemService(WINDOW_SERVICE);
         if (wm == null) return;
 
+        if (cornerBadgeView != null && cornerBadgeView.isAttachedToWindow() && sectionKey.equals(currentCornerKey)) {
+            return;
+        }
+
         removeCornerBadgeOnMain(appCtx);
+        currentCornerKey = sectionKey;
 
         LinearLayout pill = new LinearLayout(appCtx);
         pill.setOrientation(LinearLayout.HORIZONTAL);
@@ -371,6 +377,7 @@ public class FloatingDhikrService extends Service {
             } catch (Exception ignored) {}
             cornerBadgeView = null;
         }
+        currentCornerKey = null;
     }
 
     private static int dp(Context ctx, int v) {
