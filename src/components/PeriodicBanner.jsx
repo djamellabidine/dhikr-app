@@ -56,7 +56,7 @@ export default function PeriodicBanner({
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         aria-label={t.periodicBanner.dismiss}
-        className="pointer-events-auto cursor-pointer select-none outline-none rounded-2xl px-5 py-3 flex flex-col items-center justify-center text-center floating-card-enter"
+        className="pointer-events-auto cursor-pointer select-none outline-none rounded-2xl px-5 pt-2.5 pb-2 flex flex-col items-center justify-center text-center floating-card-enter"
         style={{
           background: theme.background,
           border: `2px solid ${theme.borderColor}`,
