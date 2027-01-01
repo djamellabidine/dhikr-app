@@ -966,14 +966,14 @@ export default function App() {
 
             {/* Renewing Dhikr Card (Customizable Theme + Floating Overlay) */}
             <div
-              className="rounded-3xl px-4 pt-4 pb-2.5 sm:px-6 sm:pt-5 sm:pb-3.5 shadow-md transition-all"
+              className="rounded-3xl px-4 pt-3.5 pb-1.5 sm:px-6 sm:pt-4 sm:pb-2 shadow-md transition-all"
               style={{
                 background: activeCardTheme.background,
                 border: `1.5px solid ${activeCardTheme.borderColor}`,
                 color: activeCardTheme.textColor,
               }}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                 <span
                   className="text-xs font-bold px-2.5 py-1 rounded-full"
                   style={{
@@ -989,7 +989,7 @@ export default function App() {
                     type="button"
                     onClick={handlePopOutFloatingCard}
                     title={t.settingsModal.popOutFloatingBtn}
-                    className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-lg cursor-pointer transition-colors"
                     style={{
                       backgroundColor: activeCardTheme.buttonBg,
                       color: activeCardTheme.accentColor,
@@ -1003,7 +1003,7 @@ export default function App() {
                     onClick={() =>
                       setFeaturedDhikr((prev) => getRandomPeriodicDhikr(prev?.id))
                     }
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-0.5 rounded-lg cursor-pointer transition-colors"
                     style={{
                       backgroundColor: activeCardTheme.buttonBg,
                       color: activeCardTheme.textColor,
@@ -1020,7 +1020,7 @@ export default function App() {
                 className="font-arabic-script text-center pt-0.5 pb-0 break-words font-bold"
                 style={{
                   fontSize: '18px',
-                  lineHeight: 1.85,
+                  lineHeight: 1.6,
                   color: activeCardTheme.textColor,
                 }}
               >

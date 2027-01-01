@@ -87,7 +87,7 @@ export default function PermissionsGateModal({
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto">
       <div
-        className="w-full max-w-lg rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 my-auto"
+        className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4 my-auto"
         style={{
           backgroundColor: 'var(--bg-card)',
           color: 'var(--text-primary)',

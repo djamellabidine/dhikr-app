@@ -42,7 +42,7 @@ export default function PeriodicBanner({
   };
 
   return (
-    <div className="fixed top-20 right-3 sm:right-5 z-[60] max-w-[88vw] sm:max-w-sm pointer-events-none">
+    <div className="fixed bottom-4 right-3 sm:right-5 z-[60] max-w-[88vw] sm:max-w-sm pointer-events-none">
       <div
         role="button"
         tabIndex={0}
@@ -56,7 +56,7 @@ export default function PeriodicBanner({
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         aria-label={t.periodicBanner.dismiss}
-        className="pointer-events-auto cursor-pointer select-none outline-none rounded-2xl px-5 pt-2.5 pb-2 flex flex-col items-center justify-center text-center floating-card-enter"
+        className="pointer-events-auto cursor-pointer select-none outline-none rounded-2xl px-4 pt-2 pb-1.5 flex flex-col items-center justify-center text-center floating-card-enter"
         style={{
           background: theme.background,
           border: `2px solid ${theme.borderColor}`,

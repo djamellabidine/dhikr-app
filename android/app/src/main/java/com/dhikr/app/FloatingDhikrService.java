@@ -141,7 +141,7 @@ public class FloatingDhikrService extends Service {
         container.setOrientation(LinearLayout.VERTICAL);
         container.setGravity(Gravity.CENTER);
         container.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        container.setPadding(dp(appCtx, 16), dp(appCtx, 10), dp(appCtx, 16), dp(appCtx, 8));
+        container.setPadding(dp(appCtx, 16), dp(appCtx, 8), dp(appCtx, 16), dp(appCtx, 4));
 
         GradientDrawable shape = new GradientDrawable(
             GradientDrawable.Orientation.TL_BR,
