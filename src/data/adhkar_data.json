@@ -170,23 +170,6 @@
     }
   },
   {
-    "id": "morning-11",
-    "category": "morning",
-    "sub_category": "morning",
-    "count": 3,
-    "arabic_text": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.",
-    "transliteration": "Raḍītu billāhi rabban, wa bil-islāmi dīnan, wa bi-Muḥammadin ṣallallāhu ʿalayhi wa sallama nabiyyā.",
-    "translations": {
-      "en": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings of Allah be upon him) as my Prophet.",
-      "fr": "Je suis satisfait d'Allah comme Seigneur, de l'Islam comme religion et de Mouhammad (paix et bénédictions d'Allah sur lui) comme Prophète."
-    },
-    "evidence": {
-      "ar": "قال رسول الله ﷺ: «ما من عبد مسلم يقول إذا أمسى وإذا أصبح ثلاثًا: رضيت بالله ربًا وبالإسلام دينًا وبمحمد ﷺ نبيًا إلا كان حقًا على الله أن يرضيه يوم القيامة» (قال الترمذي: حسن صحيح، وصححه الحاكم، وضعّف بعض المحدثين إسناد بعض طرقه).",
-      "en": "The Messenger of Allah ﷺ said: \"Whoever says three times in the morning and evening: 'Raditu billahi rabban...', it is incumbent upon Allah to please him on the Day of Resurrection.\" (At-Tirmidhi: Hasan Sahih; authenticated by Al-Hakim; some scholars graded certain chains weak).",
-      "fr": "Le Messager d'Allah ﷺ dit : « Tout serviteur musulman qui dit trois fois le soir et le matin : 'Raditou billahi rabban...', il sera un devoir pour Allah de le satisfaire le Jour de la Résurrection. » (At-Tirmidhi : hassan sahih, authentifié par Al-Hakim ; certaines chaînes sont discutées)."
-    }
-  },
-  {
     "id": "morning-12",
     "category": "morning",
     "sub_category": "morning",
@@ -508,23 +491,6 @@
       "ar": "قال ﷺ: «من قال حين يمسي ثلاث مرات لم يصبه فجأة بلاء حتى يصبح» (رواه أبو داود والترمذي).",
       "en": "He ﷺ said: \"Whoever says it three times in the evening will not be afflicted by a sudden calamity until morning.\" (Abu Dawud & At-Tirmidhi).",
       "fr": "Il ﷺ a dit : « Quiconque le dit trois fois le soir ne sera frappé par aucune calamité soudaine jusqu'au matin. » (Abou Dawoud et At-Tirmidhi)."
-    }
-  },
-  {
-    "id": "evening-10",
-    "category": "evening",
-    "sub_category": "evening",
-    "count": 3,
-    "arabic_text": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.",
-    "transliteration": "Raḍītu billāhi rabban, wa bil-islāmi dīnan, wa bi-Muḥammadin ṣallallāhu ʿalayhi wa sallama nabiyyā.",
-    "translations": {
-      "en": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings of Allah be upon him) as my Prophet.",
-      "fr": "Je suis satisfait d'Allah comme Seigneur, de l'Islam comme religion et de Mouhammad (paix et bénédictions d'Allah sur lui) comme Prophète."
-    },
-    "evidence": {
-      "ar": "قال رسول الله ﷺ: «ما من عبد مسلم يقول إذا أمسى وإذا أصبح ثلاثًا: رضيت بالله ربًا وبالإسلام دينًا وبمحمد ﷺ نبيًا إلا كان حقًا على الله أن يرضيه يوم القيامة» (قال الترمذي: حسن صحيح، وصححه الحاكم، وضعّف بعض المحدثين إسناد بعض طرقه).",
-      "en": "The Messenger of Allah ﷺ said: \"Whoever says three times in the morning and evening: 'Raditu billahi rabban...', it is incumbent upon Allah to please him on the Day of Resurrection.\" (At-Tirmidhi: Hasan Sahih; authenticated by Al-Hakim).",
-      "fr": "Le Messager d'Allah ﷺ dit : « Tout serviteur musulman qui dit trois fois le soir et le matin : 'Raditou billahi rabban...', il sera un devoir pour Allah de le satisfaire le Jour de la Résurrection. » (At-Tirmidhi : hassan sahih, authentifié par Al-Hakim)."
     }
   },
   {
