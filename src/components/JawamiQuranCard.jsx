@@ -281,7 +281,7 @@ export default function JawamiQuranCard({
       )}
 
       {/* Prominent Repetition Count Below Verse Text */}
-      <div className="flex justify-center">
+      <div className="flex flex-col items-center justify-center gap-2">
         <span
           className="inline-flex items-center justify-center text-base sm:text-lg font-extrabold px-5 py-2 rounded-full"
           style={{
@@ -292,6 +292,18 @@ export default function JawamiQuranCard({
         >
           {currentTarget} {currentTarget === 1 ? t.reader.time : t.reader.times}
         </span>
+        {item.count_note && (
+          <span
+            className="text-xs sm:text-sm font-bold text-center px-3.5 py-1.5 rounded-full leading-relaxed"
+            style={{
+              backgroundColor: 'var(--bg-subtle)',
+              color: 'var(--text-primary)',
+              border: '1px solid var(--border-color)',
+            }}
+          >
+            {item.count_note?.[language] || item.count_note?.ar}
+          </span>
+        )}
       </div>
 
       {/* Sunnah Finger Counting Hint (shown ONLY when repetition count >= 33) */}
