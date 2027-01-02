@@ -266,23 +266,6 @@
     }
   },
   {
-    "id": "sleep-14",
-    "category": "sleep",
-    "sub_category": "duas",
-    "count": 1,
-    "arabic_text": "اللَّهُمَّ إِنِّي أَعُوذُ بِوَجْهِكَ الْكَرِيمِ وَكَلِمَاتِكَ التَّامَّاتِ مِنْ شَرِّ مَا أَنْتَ آخِذٌ بِنَاصِيَتِهِ، اللَّهُمَّ أَنْتَ تَكْشِفُ الْمَغْرَمَ وَالْمَأْثَمَ، اللَّهُمَّ لَا يُهْزَمُ جُنْدُكَ وَلَا يُخْلَفُ وَعْدُكَ وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ، سُبْحَانَكَ وَبِحَمْدِكَ.",
-    "transliteration": "Allāhumma innī aʿūdhu biwajhikal-karīmi wa kalimātikat-tāmmāti min sharri mā anta ākhidhun bināṣiyatih, Allāhumma anta takshiful-maghrama wal-maʾtham, Allāhumma lā yuhzamu junduka wa lā yukhlafu waʿduka wa lā yanfaʿu dhal-jaddi minkal-jadd, subḥānaka wa biḥamdik.",
-    "translations": {
-      "en": "O Allah, I seek refuge in Your noble Face and Your perfect words from the evil of everything whose forelock You hold. O Allah, You remove debt and sin. O Allah, Your army is never defeated, Your promise is never broken, and no wealth or fortune can benefit anyone against You. Glory and praise be to You.",
-      "fr": "Ô Allah, je cherche refuge auprès de Ta noble Face et de Tes paroles parfaites contre le mal de tout être que Tu tiens par le toupet. Ô Allah, c'est Toi qui dissipes la dette et le péché. Ton armée n'est jamais vaincue, Ta promesse n'est jamais trahie, et la richesse du fortuné ne lui sert à rien face à Toi. Gloire et louange à Toi."
-    },
-    "evidence": {
-      "ar": "رواه أبو داود والنسائي، واختلف في إسناده.",
-      "en": "Narrated by Abu Dawud & An-Nasa'i; its chain is a matter of scholarly discussion.",
-      "fr": "Rapporté par Abou Dawoud et An-Nasa'i ; sa chaîne de transmission fait l'objet de discussions."
-    }
-  },
-  {
     "id": "sleep-15",
     "category": "sleep",
     "sub_category": "duas",
