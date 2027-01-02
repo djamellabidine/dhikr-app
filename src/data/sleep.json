@@ -317,23 +317,6 @@
     }
   },
   {
-    "id": "sleep-18",
-    "category": "sleep",
-    "sub_category": "duas",
-    "count": 1,
-    "arabic_text": "بِسْمِ اللَّهِ، أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ.",
-    "transliteration": "Bismillāh, aʿūdhu bikalimātillāhit-tāmmāti min ghaḍabihi wa ʿiqābihi wa sharri ʿibādih, wa min hamazātish-shayāṭīni wa an yaḥḍurūn.",
-    "translations": {
-      "en": "In the name of Allah, I seek refuge in the perfect words of Allah from His anger, His punishment, the evil of His servants, and from the whisperings of devils and their presence.",
-      "fr": "Au nom d'Allah, je cherche refuge dans les paroles parfaites d'Allah contre Sa colère, Son châtiment, le mal de Ses serviteurs, et contre les suggestions des démons et leur présence."
-    },
-    "evidence": {
-      "ar": "دعاء الفزع في النوم: كان ﷺ يعلمها عبد الله بن عمرو رضي الله عنهما، واختلف في درجتها.",
-      "en": "Supplication for fear/alarm in sleep: The Prophet ﷺ taught it to Abdullah bin Amr (may Allah be pleased with them); scholars differed on its grading.",
-      "fr": "Invocation contre l'effroi durant le sommeil : le Prophète ﷺ l'enseigna à Abdullah ibn Amr (qu'Allah les agrée) ; son degré est discuté."
-    }
-  },
-  {
     "id": "sleep-19",
     "category": "sleep",
     "sub_category": "duas",
