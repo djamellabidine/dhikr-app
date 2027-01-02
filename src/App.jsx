@@ -966,7 +966,7 @@ export default function App() {
 
             {/* Renewing Dhikr Card (Customizable Theme + Floating Overlay) */}
             <div
-              className="rounded-3xl px-4 pt-3.5 pb-1.5 sm:px-6 sm:pt-4 sm:pb-2 shadow-md transition-all"
+              className="rounded-3xl px-4 py-3 sm:px-6 sm:py-3.5 shadow-md transition-all"
               style={{
                 background: activeCardTheme.background,
                 border: `1.5px solid ${activeCardTheme.borderColor}`,
@@ -1015,17 +1015,19 @@ export default function App() {
                 </div>
               </div>
 
-              <p
-                dir="rtl"
-                className="font-arabic-script text-center pt-0.5 pb-0 break-words font-bold"
-                style={{
-                  fontSize: '18px',
-                  lineHeight: 1.6,
-                  color: activeCardTheme.textColor,
-                }}
-              >
-                {featuredDhikr.arabic_text}
-              </p>
+              <div className="flex flex-col items-center justify-center min-h-[54px] py-1.5">
+                <p
+                  dir="rtl"
+                  className="font-arabic-script text-center w-full break-words font-extrabold"
+                  style={{
+                    fontSize: '22px',
+                    lineHeight: 1.75,
+                    color: activeCardTheme.textColor,
+                  }}
+                >
+                  {featuredDhikr.arabic_text}
+                </p>
+              </div>
 
               {language !== 'ar' && (
                 <div
