@@ -774,7 +774,7 @@ export default function DhikrReader({
               {/* Prominent Repetition Count Below Dhikr Text */}
               <div className="flex justify-center">
                 <span
-                  className="inline-flex items-center justify-center text-base sm:text-lg font-extrabold px-5 py-2 rounded-full"
+                  className="inline-flex items-center justify-center text-center text-base sm:text-lg font-extrabold px-5 py-2 rounded-full"
                   style={{
                     backgroundColor: 'var(--accent-gold-soft)',
                     color: 'var(--accent-gold)',
@@ -782,6 +782,11 @@ export default function DhikrReader({
                   }}
                 >
                   {currentTarget} {currentTarget === 1 ? t.reader.time : t.reader.times}
+                  {currentItem.count_note && (
+                    <>
+                      {currentItem.count_note?.[language] || currentItem.count_note?.ar}
+                    </>
+                  )}
                 </span>
               </div>
 

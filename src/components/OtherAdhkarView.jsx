@@ -340,7 +340,7 @@ export default function OtherAdhkarView({
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <GoldenNumberBadge number={idx + 1} size={34} />
-                  {item.count > 1 && (
+                  {item.count > 1 && item.sub_category !== 'after-prayer' && (
                     <span
                       className="text-xs font-bold px-2.5 py-1 rounded-full"
                       style={{
@@ -403,6 +403,26 @@ export default function OtherAdhkarView({
                       {item.translations?.[language] || item.translations?.en}
                     </p>
                   </div>
+                </div>
+              )}
+
+              {item.sub_category === 'after-prayer' && (
+                <div className="flex justify-center">
+                  <span
+                    className="inline-flex items-center justify-center text-center text-base sm:text-lg font-extrabold px-5 py-2 rounded-full"
+                    style={{
+                      backgroundColor: 'var(--accent-gold-soft)',
+                      color: 'var(--accent-gold)',
+                      border: '1px solid var(--border-color)',
+                    }}
+                  >
+                    {item.count}
+                    {item.alt_count ? ` / ${item.alt_count}` : ''}{' '}
+                    {item.count === 1 ? t.reader.time : t.reader.times}
+                    {item.count_note && (
+                      <>{item.count_note?.[language] || item.count_note?.ar}</>
+                    )}
+                  </span>
                 </div>
               )}
 

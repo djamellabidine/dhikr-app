@@ -72,7 +72,12 @@
     "category": "other",
     "sub_category": "after-prayer",
     "count": 10,
-    "arabic_text": "عشر مرات بعد صلاتي الفجر والمغرب:\nلَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+    "count_note": {
+      "ar": "، بعد الفجر والمغرب",
+      "en": ", after Fajr & Maghrib",
+      "fr": ", après le Fajr et le Maghrib"
+    },
+    "arabic_text": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
     "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu, yuḥyī wa yumītu wa huwa ʿalā kulli shayʾin qadīr.",
     "translations": {
       "en": "After Fajr and Maghrib (10 times before speaking): None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise; He gives life and causes death, and He is over all things omnipotent.",
